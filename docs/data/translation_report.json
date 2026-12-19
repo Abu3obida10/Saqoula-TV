@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-19T12:23:42+02:00",
+  "updated_at": "2026-12-19T13:35:15+02:00",
   "engine": "scripts/translate.py",
   "sources_used": {
-    "mymemory": 9
+    "google": 22
   },
   "providers_order": [
     "google_unofficial",
@@ -17,15 +17,15 @@
     "الكشف من النص: نسبة الحروف العربية أقل من 20% = أجنبي"
   ],
   "totals": {
-    "texts_considered": 529,
-    "translated_now": 9,
-    "from_cache": 520,
+    "texts_considered": 570,
+    "translated_now": 22,
+    "from_cache": 548,
     "from_official_names": 1,
     "skipped_already_arabic": 0,
     "failed": 0,
-    "http_requests": 9,
-    "cache_entries": 3491,
-    "seconds": 48.4
+    "http_requests": 22,
+    "cache_entries": 3513,
+    "seconds": 27.9
   },
   "files": {
     "match_previews.json": {
@@ -40,20 +40,20 @@
       "items": 432
     },
     "fixtures.json": {
-      "translated": 9,
-      "from_cache": 520,
+      "translated": 22,
+      "from_cache": 548,
       "official": 0,
       "failed": 0,
       "skipped_arabic": 0,
       "ar_fields_fixed": 185,
       "ar_fields_left": 1,
       "fields": {
-        "name_ar": 442,
+        "name_ar": 483,
         "referee_ar": 30,
         "venue_ar": 42,
         "platform_ar": 15
       },
-      "items": 2177
+      "items": 2221
     },
     "results_recent.json": {
       "translated": 0,

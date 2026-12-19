@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:18:23.365709+02:00",
+  "generated_at": "2026-12-19T13:30:25.421683+02:00",
   "competitions": [
     {
       "competition_id": 11,
@@ -9,7 +9,7 @@
       "is_current_season": true,
       "file": "scorers_11.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 17,
@@ -19,7 +19,7 @@
       "is_current_season": true,
       "file": "scorers_17.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 25,
@@ -29,7 +29,7 @@
       "is_current_season": true,
       "file": "scorers_25.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 35,
@@ -39,7 +39,7 @@
       "is_current_season": true,
       "file": "scorers_35.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 552,
@@ -49,7 +49,7 @@
       "is_current_season": true,
       "file": "scorers_552.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 565,
@@ -59,7 +59,7 @@
       "is_current_season": true,
       "file": "scorers_565.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 568,
@@ -69,7 +69,17 @@
       "is_current_season": false,
       "file": "scorers_568.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
+    },
+    {
+      "competition_id": 572,
+      "competition": "UEFA Champions League",
+      "name_ar": "دوري أبطال أوروبا",
+      "season": 74,
+      "is_current_season": true,
+      "file": "scorers_572.json",
+      "players": 15,
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 573,
@@ -79,7 +89,7 @@
       "is_current_season": true,
       "file": "scorers_573.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 588,
@@ -89,7 +99,7 @@
       "is_current_season": true,
       "file": "scorers_588.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 623,
@@ -99,7 +109,7 @@
       "is_current_season": true,
       "file": "scorers_623.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 624,
@@ -109,7 +119,7 @@
       "is_current_season": true,
       "file": "scorers_624.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 627,
@@ -119,7 +129,7 @@
       "is_current_season": true,
       "file": "scorers_627.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 649,
@@ -129,7 +139,7 @@
       "is_current_season": true,
       "file": "scorers_649.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 5096,
@@ -139,7 +149,7 @@
       "is_current_season": false,
       "file": "scorers_5096.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 5452,
@@ -149,7 +159,7 @@
       "is_current_season": false,
       "file": "scorers_5452.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 5930,
@@ -159,7 +169,7 @@
       "is_current_season": false,
       "file": "scorers_5930.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 6196,
@@ -169,7 +179,7 @@
       "is_current_season": true,
       "file": "scorers_6196.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 7016,
@@ -179,7 +189,7 @@
       "is_current_season": false,
       "file": "scorers_7016.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     },
     {
       "competition_id": 7685,
@@ -189,17 +199,7 @@
       "is_current_season": false,
       "file": "scorers_7685.json",
       "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
-    },
-    {
-      "competition_id": 7808,
-      "competition": "Egypt League Cup",
-      "name_ar": "كأس أندية مصر",
-      "season": 6,
-      "is_current_season": true,
-      "file": "scorers_7808.json",
-      "players": 15,
-      "updated_at": "2026-12-19T12:18:23.365709+02:00"
+      "updated_at": "2026-12-19T13:30:25.421683+02:00"
     }
   ]
 }

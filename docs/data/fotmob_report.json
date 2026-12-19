@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T12:19:22.664055+02:00",
+  "updated_at": "2026-12-19T13:30:50.873969+02:00",
   "source": "fotmob",
   "window_days": {
     "back": 1,
@@ -376,8 +376,8 @@
   "lineups_any": 0,
   "lineups_complete": 0,
   "referees": 31,
-  "venues": 67,
-  "venues_ar": 28,
+  "venues": 68,
+  "venues_ar": 29,
   "channels": 67,
   "attendance": 0,
   "var": 0,
@@ -491,13 +491,6 @@
       "reason": "اليوم مش في نافذة فوتموب"
     },
     {
-      "home": "Durban City",
-      "away": "Al Ahli Tripoli",
-      "kickoff": "2026-12-19T18:00:00+02:00",
-      "competition": "CAF Confederation Cup",
-      "reason": "اليوم مش في نافذة فوتموب"
-    },
-    {
       "home": "Primeiro De Agosto",
       "away": "ASKO Kara",
       "kickoff": "2026-12-19T18:00:00+02:00",
@@ -549,6 +542,13 @@
     {
       "home": "AS Far Rabat",
       "away": "Azam FC",
+      "kickoff": "2026-12-19T21:00:00+02:00",
+      "competition": "CAF Confederation Cup",
+      "reason": "اليوم مش في نافذة فوتموب"
+    },
+    {
+      "home": "Durban City",
+      "away": "Al Ahli Tripoli",
       "kickoff": "2026-12-19T21:00:00+02:00",
       "competition": "CAF Confederation Cup",
       "reason": "اليوم مش في نافذة فوتموب"

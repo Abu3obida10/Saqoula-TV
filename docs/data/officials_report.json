@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-19T12:21:59.939261+02:00",
+  "updated_at": "2026-12-19T13:33:41.427641+02:00",
   "matches_total": 75,
   "commentator_before": 36,
   "commentator_after": 36,
   "referee_before": 31,
   "referee_after": 31,
-  "referee_arabic_before": 0,
+  "referee_arabic_before": 1,
   "referee_arabic_after": 1,
   "venue_before": 68,
   "venue_after": 68,
@@ -13,7 +13,7 @@
   "venue_arabic_after": 29,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 73,
+  "game_details_fields_filled": 0,
   "added_this_run": {
     "commentator_ar": 1,
     "referee_ar": 1,
@@ -22,14 +22,6 @@
   "conflicts_skipped": [],
   "skipped_unmatched": [],
   "telegram_samples": [
-    {
-      "channel": "RealMadridWorldHD",
-      "post": "https://t.me/RealMadridWorldHD/75328",
-      "name": "حسن العيدروس",
-      "field": "commentator",
-      "matched": true,
-      "text": "📆   #الــمــباراة_الــقــادمــة | #NEXT_MATCH [ ⚽️ ] ريال مدريد 🆚 ديبورتيفو لاكورونيا [ ⚽️ ].                      • ⚽️ "
-    },
     {
       "channel": "Akhbar_Alkora",
       "post": "https://t.me/Akhbar_Alkora/240579",
@@ -65,7 +57,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 447 بوست، 9 فيهم كلمة معلق/حكم، 3 فيهم اسم، 3 اتطبقوا"
+      "note": "26 قناة، 435 بوست، 8 فيهم كلمة معلق/حكم، 2 فيهم اسم، 2 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -76,15 +68,6 @@
   ],
   "evidence": [
     {
-      "game_id": 4750748,
-      "match": "Deportivo A Coruña x Real Madrid",
-      "kickoff": "2026-12-20T22:00:00+02:00",
-      "field": "commentator_ar",
-      "value": "حسن العيدروس",
-      "source": "telegram:@RealMadridWorldHD",
-      "proof": "https://t.me/RealMadridWorldHD/75328"
-    },
-    {
       "game_id": 4750747,
       "match": "FC Barcelona x Real Sociedad",
       "kickoff": "2026-12-19T22:00:00+02:00",
@@ -92,6 +75,15 @@
       "value": "فرانسيسكو خوسيه هيرنانديز",
       "source": "telegram:@Akhbar_Alkora",
       "proof": "https://t.me/Akhbar_Alkora/240579"
+    },
+    {
+      "game_id": 4750748,
+      "match": "Deportivo A Coruña x Real Madrid",
+      "kickoff": "2026-12-20T22:00:00+02:00",
+      "field": "commentator_ar",
+      "value": "حسن العيدروس",
+      "source": "telegram:@RealMadridNewsHD",
+      "proof": "https://t.me/RealMadridNewsHD/30548"
     }
   ],
   "blocked_sources": [

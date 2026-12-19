@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T12:19:16.371349+02:00",
+  "updated_at": "2026-12-19T13:30:50.687496+02:00",
   "games": {
     "4741924": {
       "status": "scheduled",
@@ -457,7 +457,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "علي سعيد الكعبي",
@@ -2457,7 +2457,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حسن العيدروس",
@@ -5274,7 +5274,7 @@
         "home_status": null,
         "away_status": "confirmed",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com"
     },
@@ -5295,64 +5295,14 @@
         "formation": "4-2-3-1",
         "home": [
           {
-            "id": 72966,
-            "name": "Igor Thiago",
-            "name_ar": "تياغو",
-            "number": 9,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/74557",
-            "rating": 6.7
-          },
-          {
-            "id": 61456616,
-            "name": "Dango Ouattara",
-            "name_ar": "دانجو واتارا",
-            "number": 11,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100597",
-            "rating": 7.1
-          },
-          {
-            "id": 3460314,
-            "name": "Mikkel Damsgaard",
-            "name_ar": "ميكيل دامسجارد",
-            "number": 24,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55934",
+            "id": 556319,
+            "name": "Caoimhin Kelleher",
+            "name_ar": "كاومهين كيليهر",
+            "number": 1,
+            "position": "Goalkeeper",
+            "position_ar": "حارس مرمى",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/61951",
             "rating": 6.9
-          },
-          {
-            "id": 51263915,
-            "name": "Jaidon Anthony",
-            "name_ar": "جيدون أنتوني",
-            "number": 19,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80907",
-            "rating": 7.0
-          },
-          {
-            "id": 66306372,
-            "name": "Mamadou Sangaré",
-            "name_ar": "مامادو سانغاري",
-            "number": 18,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/114872",
-            "rating": 6.7
-          },
-          {
-            "id": 668558,
-            "name": "Vitaly Janelt",
-            "name_ar": "فيتالي يانلت",
-            "number": 27,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48272",
-            "rating": 7.0
           },
           {
             "id": 32237766,
@@ -5395,76 +5345,76 @@
             "rating": 6.7
           },
           {
-            "id": 556319,
-            "name": "Caoimhin Kelleher",
-            "name_ar": "كاومهين كيليهر",
-            "number": 1,
-            "position": "Goalkeeper",
-            "position_ar": "حارس مرمى",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/61951",
+            "id": 668558,
+            "name": "Vitaly Janelt",
+            "name_ar": "فيتالي يانلت",
+            "number": 27,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48272",
+            "rating": 7.0
+          },
+          {
+            "id": 66306372,
+            "name": "Mamadou Sangaré",
+            "name_ar": "مامادو سانغاري",
+            "number": 18,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/114872",
+            "rating": 6.7
+          },
+          {
+            "id": 51263915,
+            "name": "Jaidon Anthony",
+            "name_ar": "جيدون أنتوني",
+            "number": 19,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80907",
+            "rating": 7.0
+          },
+          {
+            "id": 3460314,
+            "name": "Mikkel Damsgaard",
+            "name_ar": "ميكيل دامسجارد",
+            "number": 24,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/55934",
             "rating": 6.9
+          },
+          {
+            "id": 61456616,
+            "name": "Dango Ouattara",
+            "name_ar": "دانجو واتارا",
+            "number": 11,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100597",
+            "rating": 7.1
+          },
+          {
+            "id": 72966,
+            "name": "Igor Thiago",
+            "name_ar": "تياغو",
+            "number": 9,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/74557",
+            "rating": 6.7
           }
         ],
         "away": [
           {
-            "id": 67761276,
-            "name": "Matias Fernandez-Pardo",
-            "name_ar": "ماتياس باردو",
-            "number": 20,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/127249",
-            "rating": 6.7
-          },
-          {
-            "id": 3153841,
-            "name": "Harvey Barnes",
-            "name_ar": "هارفي بارينيس",
-            "number": 11,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
-            "rating": 7.3
-          },
-          {
-            "id": 481823,
-            "name": "Joelinton",
-            "name_ar": "جويلاينتون",
-            "number": 7,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3038",
+            "id": 63157356,
+            "name": "Lukas Hornicek",
+            "name_ar": "لوكاش هورنيتشيك",
+            "number": 21,
+            "position": "Goalkeeper",
+            "position_ar": "حارس مرمى",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105152",
             "rating": 6.5
-          },
-          {
-            "id": 402279,
-            "name": "Jacob Murphy",
-            "name_ar": "جاكوب ميرفي",
-            "number": 23,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4102",
-            "rating": 7.0
-          },
-          {
-            "id": 51262445,
-            "name": "Jacob Ramsey",
-            "name_ar": "جاكوب رمزي",
-            "number": 41,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80785",
-            "rating": 6.5
-          },
-          {
-            "id": 60982502,
-            "name": "Nico González",
-            "name_ar": "نيكولاس جونزاليس",
-            "number": 6,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/98922",
-            "rating": 6.7
           },
           {
             "id": 63092591,
@@ -5507,14 +5457,64 @@
             "rating": 6.6
           },
           {
-            "id": 63157356,
-            "name": "Lukas Hornicek",
-            "name_ar": "لوكاش هورنيتشيك",
-            "number": 21,
-            "position": "Goalkeeper",
-            "position_ar": "حارس مرمى",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/105152",
+            "id": 51262445,
+            "name": "Jacob Ramsey",
+            "name_ar": "جاكوب رمزي",
+            "number": 41,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/80785",
             "rating": 6.5
+          },
+          {
+            "id": 60982502,
+            "name": "Nico González",
+            "name_ar": "نيكولاس جونزاليس",
+            "number": 6,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/98922",
+            "rating": 6.7
+          },
+          {
+            "id": 3153841,
+            "name": "Harvey Barnes",
+            "name_ar": "هارفي بارينيس",
+            "number": 11,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50605",
+            "rating": 7.3
+          },
+          {
+            "id": 481823,
+            "name": "Joelinton",
+            "name_ar": "جويلاينتون",
+            "number": 7,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/3038",
+            "rating": 6.5
+          },
+          {
+            "id": 402279,
+            "name": "Jacob Murphy",
+            "name_ar": "جاكوب ميرفي",
+            "number": 23,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/4102",
+            "rating": 7.0
+          },
+          {
+            "id": 67761276,
+            "name": "Matias Fernandez-Pardo",
+            "name_ar": "ماتياس باردو",
+            "number": 20,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/127249",
+            "rating": 6.7
           }
         ],
         "home_formation": "4-2-3-1",
@@ -5531,6 +5531,16 @@
             "rating": null
           },
           {
+            "id": 66184090,
+            "name": "Kim Ji-Soo",
+            "name_ar": "كيم جي سو",
+            "number": 36,
+            "position": "Defender",
+            "position_ar": "الدفاع",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/114297",
+            "rating": null
+          },
+          {
             "id": 71010985,
             "name": "El Hadji Malick Diouf",
             "name_ar": "الحاج مالك ضيوف",
@@ -5538,26 +5548,6 @@
             "position": "Defender",
             "position_ar": "الدفاع",
             "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/142899",
-            "rating": null
-          },
-          {
-            "id": 49513842,
-            "name": "Yegor Yarmolyuk",
-            "name_ar": "يهور يارموليوك",
-            "number": 6,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78348",
-            "rating": null
-          },
-          {
-            "id": 3517523,
-            "name": "Mathias Jensen",
-            "name_ar": "ماثياس ينسين",
-            "number": 8,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/49732",
             "rating": null
           },
           {
@@ -5571,6 +5561,26 @@
             "rating": null
           },
           {
+            "id": 3517523,
+            "name": "Mathias Jensen",
+            "name_ar": "ماثياس ينسين",
+            "number": 8,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/49732",
+            "rating": null
+          },
+          {
+            "id": 49513842,
+            "name": "Yegor Yarmolyuk",
+            "name_ar": "يهور يارموليوك",
+            "number": 6,
+            "position": "Midfielder",
+            "position_ar": "الوسط",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/78348",
+            "rating": null
+          },
+          {
             "id": 54711561,
             "name": "Fabio Carvalho",
             "name_ar": "فابيو كارفالو",
@@ -5581,13 +5591,13 @@
             "rating": null
           },
           {
-            "id": 60207701,
-            "name": "Antoni Milambo",
-            "name_ar": "أنتوني ميلامبو",
-            "number": 17,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100341",
+            "id": 70797623,
+            "name": "Gustavo Nunes",
+            "name_ar": "جوستافو نونيس",
+            "number": 39,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/135423",
             "rating": null
           },
           {
@@ -5598,16 +5608,6 @@
             "position": "Attacker",
             "position_ar": "الهجوم",
             "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/100680",
-            "rating": null
-          },
-          {
-            "id": 70797623,
-            "name": "Gustavo Nunes",
-            "name_ar": "جوستافو نونيس",
-            "number": 39,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/135423",
             "rating": null
           }
         ],
@@ -5643,16 +5643,6 @@
             "rating": null
           },
           {
-            "id": 55401980,
-            "name": "Amar Dedić",
-            "name_ar": "عمار ديديتش",
-            "number": 37,
-            "position": "Defender",
-            "position_ar": "الدفاع",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/88635",
-            "rating": null
-          },
-          {
             "id": 75535506,
             "name": "Aladji Bamba",
             "name_ar": "ألادجي بامبا",
@@ -5663,13 +5653,23 @@
             "rating": null
           },
           {
-            "id": 72591454,
-            "name": "Sean Steur",
-            "name_ar": "شون ستور",
-            "number": 14,
+            "id": 3659747,
+            "name": "Joe Willock",
+            "name_ar": "جوزيف ويلوك",
+            "number": 28,
             "position": "Midfielder",
             "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/159331",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/50421",
+            "rating": null
+          },
+          {
+            "id": 57787354,
+            "name": "Anthony Elanga",
+            "name_ar": "أنثوني إيلانجا",
+            "number": 19,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/91025",
             "rating": null
           },
           {
@@ -5683,16 +5683,6 @@
             "rating": null
           },
           {
-            "id": 906906,
-            "name": "Yoane Wissa",
-            "name_ar": "ويسا يوان",
-            "number": 9,
-            "position": "Attacker",
-            "position_ar": "الهجوم",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/43328",
-            "rating": null
-          },
-          {
             "id": 67900851,
             "name": "William Osula",
             "name_ar": "ويليام أوسولا",
@@ -5701,16 +5691,27 @@
             "position_ar": "الهجوم",
             "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/129925",
             "rating": null
+          },
+          {
+            "id": 906906,
+            "name": "Yoane Wissa",
+            "name_ar": "ويسا يوان",
+            "number": 9,
+            "position": "Attacker",
+            "position_ar": "الهجوم",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/43328",
+            "rating": null
           }
         ],
-        "home_status": "ليس مؤكد",
-        "away_status": "ليس مؤكد",
+        "home_status": "مؤكد",
+        "away_status": "مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عصام الشوالي",
-      "commentator_ar": "عصام الشوالي"
+      "commentator_ar": "عصام الشوالي",
+      "espn_id": "401879203"
     },
     "4741951": {
       "status": "scheduled",
@@ -6160,7 +6161,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "باسم الزير",
@@ -6604,7 +6605,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عبدالله الغامدي",
@@ -7048,7 +7049,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حسن العيدروس",
@@ -7317,16 +7318,6 @@
             "rating": null
           },
           {
-            "id": 450199,
-            "name": "Fabio Cardoso",
-            "name_ar": "فابيو كاردوسو",
-            "number": 15,
-            "position": "Defender",
-            "position_ar": "الدفاع",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/15418",
-            "rating": null
-          },
-          {
             "id": 3078136,
             "name": "Marcão",
             "name_ar": "مركاو",
@@ -7364,16 +7355,6 @@
             "position": "Midfielder",
             "position_ar": "الوسط",
             "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/48022",
-            "rating": null
-          },
-          {
-            "id": 76708558,
-            "name": "Nico Guillén",
-            "name_ar": "نيكو غيلين",
-            "number": 27,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/188133",
             "rating": null
           },
           {
@@ -7532,7 +7513,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -7973,16 +7954,6 @@
             "rating": null
           },
           {
-            "id": 76776961,
-            "name": "Sascha Britschgi",
-            "name_ar": "ساشا بريتشج",
-            "number": 27,
-            "position": "Defender",
-            "position_ar": "الدفاع",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/189333",
-            "rating": null
-          },
-          {
             "id": 64392751,
             "name": "Franco Carboni",
             "name_ar": "فرانكو كاربوني",
@@ -8076,7 +8047,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد الخير",
@@ -8490,7 +8461,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -8944,7 +8915,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد الخامسي",
@@ -9378,7 +9349,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -9792,7 +9763,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -10242,7 +10213,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حفيظ دراجي",
@@ -10756,7 +10727,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "منتصر الأزهري",
@@ -11270,7 +11241,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد السعدي",
@@ -11774,7 +11745,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "علي سعيد الكعبي",
@@ -12288,7 +12259,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد الشامسي",
@@ -12742,7 +12713,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "فارس عوض",
@@ -13196,7 +13167,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد حسين",
@@ -13640,7 +13611,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "علي محمد علي",
@@ -14064,7 +14035,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد فوزي",
@@ -14488,7 +14459,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -14902,7 +14873,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "جواد بدة",
@@ -15352,7 +15323,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "فهد العتيبي",
@@ -15786,7 +15757,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد الشامسي",
@@ -16252,7 +16223,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -16686,7 +16657,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد المبروكي",
@@ -17110,7 +17081,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد المبروكي",
@@ -17594,7 +17565,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد بركات",
@@ -18068,7 +18039,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "نوفل باشي",
@@ -18542,7 +18513,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عبدالله الغامدي",
@@ -18976,7 +18947,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "سمير اليعقوبي",
@@ -19490,7 +19461,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد الحامد",
@@ -20044,7 +20015,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -20588,7 +20559,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "فيصل الهندي",
@@ -21052,7 +21023,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عيسى الحربي",
@@ -21496,7 +21467,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد النفيسة",
@@ -21920,7 +21891,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد إبراهيم",
@@ -22354,7 +22325,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -22788,7 +22759,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -23242,7 +23213,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -23698,7 +23669,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حفيظ دراجي",
@@ -24122,7 +24093,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -24546,7 +24517,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": null,
@@ -24960,7 +24931,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "مشاري القرني",
@@ -25458,7 +25429,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T12:19:41.996635+02:00"
+        "checked_at": "2026-12-19T13:31:15.563722+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "باسم الزير",

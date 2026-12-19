@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T12:23:43.374356+02:00",
+  "updated_at": "2026-12-19T13:35:17.247689+02:00",
   "fixtures_total": 75,
   "lineups_complete": 46,
   "lineups_complete_pct": 61.3,
@@ -14,13 +14,13 @@
   "referee_ar": 31,
   "venue": 68,
   "venue_ar": 71,
-  "attendance": 6,
+  "attendance": 7,
   "channel": 67,
   "channels_list": 67,
   "var_referees": 0,
   "commentator": 72,
   "fotmob_id": 0,
-  "espn_id": 0,
+  "espn_id": 1,
   "per_competition": {
     "الدوري الإنجليزي": {
       "total": 17,
