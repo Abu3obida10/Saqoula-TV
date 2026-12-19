@@ -112,9 +112,53 @@ def strip_diacritics(value: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+PLACEHOLDER_VALUES = {
+    "", "-", "--", "—", "–", "؟", "?", "null", "none", "n/a", "nan", "0",
+    "لم يحدد", "لم يعلن", "لم تحدد", "لم يحدد", "لم يُحدد", "لم يُعلن",
+    "غير معروف", "غير محدد", "غير معلن", "بدون", "لا يوجد",
+}
+
+
+def norm_label(value: object) -> str:
+    """تطبيع للمقارنة فقط: همزات وألف مقصورة وتاء مربوطة وتشكيل وطول وحروف صغيرة."""
+    text = strip_diacritics(str(value or ""))
+    text = re.sub(r"[أإآٱ]", "ا", text)
+    text = re.sub(r"[ىي]", "ي", text)
+    text = re.sub(r"[ةه]", "ه", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+PLACEHOLDER_NORM = {norm_label(item) for item in PLACEHOLDER_VALUES}
+VAR_LABEL_HINTS = ("var", "فار", "فيديو", "فديو", "تقني", "مساعد", "رابع")
+
+
+def is_placeholder(value: object) -> bool:
+    """أي نص بديل ممنوع يتكتب في الداتا: لم يحدد/لم يُعلن/—/-/null/0..."""
+    if value is None:
+        return True
+    if not isinstance(value, str):
+        return False
+    text = strip_diacritics(value).strip(" \t\u200f\u200e-–—|:")
+    if not text:
+        return True
+    if text.lower() in ("null", "none", "n/a", "nan"):
+        return True
+    if re.fullmatch(r"0+(?:[.,]0+)?", text):
+        return True
+    return norm_label(text) in PLACEHOLDER_NORM
+
+
+def is_var_label(label: str) -> bool:
+    """«حكم الـVAR» / «حكم الفار» / «حكم الفيديو» / مساعد / رابع — مش حكم المباراة."""
+    normalized = norm_label(label)
+    if "var" in normalized:
+        return True
+    return any(hint in normalized for hint in VAR_LABEL_HINTS if hint != "var")
+
+
 def is_arabic_name(value: str | None) -> bool:
-    """اسم شخص عربي معقول: عربي بالكامل، من كلمتين لأربع."""
-    if not value or not has_arabic(value):
+    """اسم شخص عربي معقول: عربي بالكامل، من كلمتين لأربع، ومش قيمة بديلة."""
+    if is_placeholder(value) or not value or not has_arabic(value):
         return False
     if re.search(r"[A-Za-z]{3,}", value):
         return False
@@ -189,7 +233,7 @@ def kooora_rows(page: str, url: str, date: tuple[int, int] | None) -> list[dict]
             if len(parts) != 2:
                 continue
             name = None
-            if (raw_name or "").strip() not in EMPTY_VALUES:
+            if (raw_name or "").strip() not in EMPTY_VALUES and not is_placeholder(raw_name):
                 candidate = strip_diacritics(clean(raw_name) or "")
                 name = candidate if is_arabic_name(candidate) else None
             rows.append(
@@ -198,7 +242,7 @@ def kooora_rows(page: str, url: str, date: tuple[int, int] | None) -> list[dict]
                     "home": parts[0],
                     "away": parts[1],
                     "commentator": name,
-                    "channel": None if (channel or "").strip() in EMPTY_VALUES else clean(channel),
+                    "channel": None if (channel or "").strip() in EMPTY_VALUES or is_placeholder(channel) else clean(channel),
                     "date": date,
                     "url": url,
                 }
@@ -412,6 +456,7 @@ COMMENTATOR_RES = [
 ]
 
 REFEREE_RES = [
+    re.compile(r"([\w\u0600-\u06ff]+(?:\s+[\w\u0600-\u06ff]+){1,3})\s+(?:ال)?حكم\s*(?:ال)?(?:مباراه|مباراة|لقاء)"),
     re.compile(r"يدير\s+(?:المباراه|المباراة|اللقاء)\s+(?:ال)?حكم\s+([^|\n•]{3,40})"),
     re.compile(r"اداره\s+(?:المباراه|المباراة|اللقاء)\s+(?:لل)?حكم\s+([^|\n•]{3,40})"),
     re.compile(r"تعيين\s+(?:ال)?حكم\s+([^|\n•]{3,40})"),
@@ -423,7 +468,7 @@ NAME_STOPS = {
     "لقاء", "اللقاء", "ضد", "امام", "اليوم", "غدا", "يوم", "في", "مع", "عبر", "من", "الى",
     "قناه", "قناة", "شاهد", "ثمانيه", "ثمانية", "بث", "مباشر", "و", "او", "ثم",
 }
-REFEREE_STOPS = NAME_STOPS | {"مساعد", "المساعد", "رابع", "الرابع", "الفار", "فار", "تقنيه", "تقنية"}
+REFEREE_STOPS = NAME_STOPS | {"مساعد", "المساعد", "رابع", "الرابع", "الفار", "فار", "var", "فيديو", "تقنيه", "تقنية"}
 LEAD_DROP = {"تعيين", "تم", "قد", "كما", "و", "ال", "يتولى", "اداره", "إدارة"}
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27bf\ufe0f\u200d]+")
 WORD_RE = re.compile(r"[\w\u0600-\u06ff']+")
@@ -434,14 +479,14 @@ def name_from_words(raw: str, stops: set[str]) -> str | None:
     words = WORD_RE.findall(raw or "")
     cut: list[str] = []
     for word in words:
-        norm = strip_diacritics(word).lower()
+        norm = norm_label(word)
         if norm in stops or norm.startswith("معلق") or norm.startswith("حكم") or "http" in norm:
             break
         cut.append(word)
-    while cut and strip_diacritics(cut[0]).lower() in LEAD_DROP:
+    while cut and norm_label(cut[0]) in LEAD_DROP:
         cut.pop(0)
     candidate = " ".join(cut).strip()
-    return candidate if is_arabic_name(candidate) else None
+    return candidate if is_arabic_name(candidate) and not is_placeholder(candidate) else None
 
 
 def extract_name(text: str, patterns: list[re.Pattern], stops: set[str]) -> str | None:
@@ -452,17 +497,23 @@ def extract_name(text: str, patterns: list[re.Pattern], stops: set[str]) -> str 
         if ":" not in clause:
             continue
         left, right = clause.split(":", 1)
-        left_norm = strip_diacritics(left)
-        if keyword not in left_norm:
+        left_norm = norm_label(left)
+        if norm_label(keyword) not in left_norm:
             continue
-        if keyword == "حكم" and any(bad in left_norm for bad in ("مساعد", "رابع", "الفار", "تقني")):
+        if keyword == "حكم" and is_var_label(left):
             continue
         found = name_from_words(right, stops)
         if found:
             return found
     for pattern in patterns:
         for match in pattern.finditer(plain):
+            if keyword == "حكم":
+                label_context = plain[max(0, match.start() - 20):match.start(1)]
+                if is_var_label(label_context):
+                    continue
             found = name_from_words(match.group(1), stops)
+            if is_placeholder(found):
+                continue
             if found:
                 return found
     return None
@@ -614,7 +665,7 @@ def main() -> int:
     skipped: list[dict] = []
 
     def add(target: int, field: str, value: str | None, source: str, proof: str | None) -> None:
-        if not value:
+        if not value or is_placeholder(value):
             return
         bucket = claims.setdefault(target, {}).setdefault(field, [])
         item = (value, source, proof or "")
@@ -789,7 +840,9 @@ def main() -> int:
                 )
                 continue
             value, proofs = ranked[0]
-            if cache_entry.get(field) and cache_entry[field] != value:
+            if is_placeholder(value):
+                continue
+            if cache_entry.get(field) and not is_placeholder(cache_entry.get(field)) and cache_entry[field] != value:
                 continue
             cache_entry[field] = value
             source_name, proof = proofs[0]
@@ -814,16 +867,19 @@ def main() -> int:
         key = str(entry.get("game_id")) if entry.get("game_id") else ""
         cached = cache.get(key, {})
         for field in ("commentator", "commentator_ar", "referee", "referee_ar", "venue_ar"):
-            if not entry.get(field) and cached.get(field):
+            if is_placeholder(entry.get(field)):
+                entry[field] = None
+            if not entry.get(field) and cached.get(field) and not is_placeholder(cached.get(field)):
                 entry[field] = cached[field]
         # المعلق العربي هو اللي عندنا، فبيظهر كمان في الحقل الأساسي عشان الشاشة تقراه
-        if not entry.get("commentator") and entry.get("commentator_ar"):
+        if not entry.get("commentator") and entry.get("commentator_ar") and not is_placeholder(entry.get("commentator_ar")):
             entry["commentator"] = entry["commentator_ar"]
         # الحكم العربي لما مفيش حكم إنجليزي من 365scores
-        if not entry.get("referee") and entry.get("referee_ar"):
+        if not entry.get("referee") and entry.get("referee_ar") and not is_placeholder(entry.get("referee_ar")):
             entry["referee"] = entry["referee_ar"]
         if not entry.get("venue_ar"):
-            entry["venue_ar"] = venue_name_ar(entry.get("venue"))
+            venue_ar = venue_name_ar(entry.get("venue"))
+            entry["venue_ar"] = None if is_placeholder(venue_ar) else venue_ar
     # فحص أخير: أي اسم حكم/معلق مشبه للجملة أو رقم يتشال قبل الكتابة
     removed = sanitize_fixture_doc(payload)
     if removed:
@@ -846,7 +902,7 @@ def main() -> int:
             if source is None:
                 continue
             for field in OFFICIAL_FIELDS:
-                if source.get(field):
+                if source.get(field) and not is_placeholder(source.get(field)):
                     card[field] = source[field]
             card_hits += 1
         write_json(MATCHES_PATH, cards)
@@ -863,7 +919,9 @@ def main() -> int:
             if not isinstance(detail, dict) or source is None:
                 continue
             for field in OFFICIAL_FIELDS:
-                if source.get(field) and not detail.get(field):
+                if is_placeholder(detail.get(field)):
+                    detail[field] = None
+                if source.get(field) and not is_placeholder(source.get(field)) and not detail.get(field):
                     detail[field] = source[field]
                     detail_hits += 1
         write_json(DETAILS_PATH, details)
