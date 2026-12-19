@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T08:27:53.540791+02:00",
+  "updated_at": "2026-12-19T15:23:16.710001+02:00",
   "source": "espn.com",
   "mode": "full",
   "window_days": 15,
@@ -189,13 +189,13 @@
     }
   },
   "fixtures": {
-    "updated": 54,
-    "added": 5,
-    "total": 80
+    "updated": 55,
+    "added": 4,
+    "total": 79
   },
   "upcoming": {
     "updated": 31,
-    "added": 2
+    "added": 5
   },
   "results": {
     "updated": 32,
@@ -217,8 +217,8 @@
     "leagues": 14,
     "teams": 447,
     "players": 0,
-    "logos_updated": 1,
-    "clubs_added": 231
+    "logos_updated": 0,
+    "clubs_added": 0
   },
   "scorers": {
     "competitions": 0,

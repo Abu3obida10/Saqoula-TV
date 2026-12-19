@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-19T13:30:21.994742+02:00",
+  "updated_at": "2026-12-19T15:23:16.710001+02:00",
   "window_days": 7,
   "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
-  "count": 61,
+  "count": 79,
   "competitions": [
     "الدوري المصري",
     "الدوري الإنجليزي",
@@ -41,6 +41,27 @@
   ],
   "matches": [
     {
+      "game_id": "espn-401938809",
+      "espn_id": "401938809",
+      "competition": "MLS",
+      "competition_ar": "الدوري الأمريكي لكرة القدم",
+      "country_ar": "الولايات المتحدة",
+      "home": "Vancouver Whitecaps",
+      "away": "New England Revolution",
+      "home_ar": "فانكوفر وايتكابس",
+      "away_ar": "نيو إنجلاند ريفولوشن",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
+      "kickoff": "2026-12-19T02:00:00+00:00",
+      "status": "finished",
+      "home_score": 1,
+      "away_score": 0,
+      "venue": "BC Place",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn"
+    },
+    {
       "game_id": 4741949,
       "competition": "Premier League",
       "competition_ar": "الدوري الإنجليزي",
@@ -50,9 +71,9 @@
       "home_ar": "برينتفورد",
       "away_ar": "نيوكاسل يونايتد",
       "kickoff": "2026-12-19T14:30:00+02:00",
-      "status": "scheduled",
-      "home_score": 0,
-      "away_score": 0,
+      "status": "halftime",
+      "home_score": 1,
+      "away_score": 1,
       "channel": "بي إن سبورت 1",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
@@ -1790,7 +1811,26 @@
         "away": 20,
         "source": "sportmonks"
       },
-      "goals": [],
+      "goals": [
+        {
+          "minute": 4,
+          "team": "home",
+          "player": "Dango Ouattara",
+          "player_ar": null,
+          "assist": "Igor Thiago",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 34,
+          "team": "away",
+          "player": "Harvey Barnes",
+          "player_ar": null,
+          "assist": "Lewis Hall",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "lineups": {
         "home": [
           {
@@ -2164,7 +2204,6 @@
         ]
       },
       "espn_id": "401879203",
-      "attendance": 0,
       "satellites_source": "channels.json — صف القناة نفسها بس"
     },
     {
@@ -2177,9 +2216,9 @@
       "home_ar": "إشبيلية",
       "away_ar": "راسينج سانتاندير",
       "kickoff": "2026-12-19T15:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "live",
+      "home_score": 1,
+      "away_score": 0,
       "channel": "بى ان سبورت 1HD",
       "channel_ar": "بي إن سبورت 1 HD",
       "channel_en": "beIN Sports MENA 1",
@@ -2647,10 +2686,22 @@
       },
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
-      "goals": [],
+      "goals": [
+        {
+          "minute": 14,
+          "team": "home",
+          "player": "Robbie Ure",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882758",
+      "minute": 21
     },
     {
       "game_id": 4886717,
@@ -2662,9 +2713,9 @@
       "home_ar": "ريد أروس",
       "away_ar": "سينجيدا بلاك ستارز",
       "kickoff": "2026-12-19T15:00:00+02:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
+      "status": "live",
+      "home_score": 0,
+      "away_score": 0,
       "channel": "beIN SPORTS 5",
       "channel_ar": "بي إن سبورت 5",
       "channel_en": "beIN Sports MENA 5",
@@ -2877,7 +2928,7 @@
         "away": 11,
         "source": "worker:expected_lineups"
       },
-      "lineup_source": "365scores.com",
+      "lineup_source": "espn",
       "last5_home": [
         {
           "game_id": 4904317,
@@ -3038,11 +3089,395 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82536",
       "referee": null,
       "referee_ar": null,
-      "lineups_available": null,
-      "goals": [],
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 23,
+          "team": "away",
+          "player": "Ibrahim Imoro",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932116",
+      "minute": 23,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "337303",
+            "name": "Charles Kalumba",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "386142",
+            "name": "Owen Mwamba",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "3122542",
+            "name": "Malonga Gesimo",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "374176",
+            "name": "Zephaniah Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "386179",
+            "name": "Brian Chilimina",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "349147",
+            "name": "Saddam Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "3122541",
+            "name": "Alassane Diarra",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "LM",
+            "grid": "8"
+          },
+          {
+            "player_id": "230104",
+            "name": "Paul Katema",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "5335337",
+            "name": "John Pweto Kanyembo",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "257587",
+            "name": "Godfrey Ngwenya",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "LF",
+            "grid": "11"
+          },
+          {
+            "player_id": "315419",
+            "name": "Ackim Mumba",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "RF",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "5334687",
+            "name": "Yonna Geoffrey Amosi",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "317046",
+            "name": "Abdulimalik Zakaria",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "5334688",
+            "name": "Hussein Rashid Bakari",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "301005",
+            "name": "Ibrahim Imoro",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "5334691",
+            "name": "Said Hemed",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "5334692",
+            "name": "James Mwashinga",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "396753",
+            "name": "Shekhani Khamis",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "LM",
+            "grid": "8"
+          },
+          {
+            "player_id": "382537",
+            "name": "Benjamin Tanimu",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "370026",
+            "name": "Jonathan Sowah",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "396822",
+            "name": "Jeancy Mboma",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "LF",
+            "grid": "11"
+          },
+          {
+            "player_id": "414897",
+            "name": "Emmanuel Keyekeh",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RF",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-3-3",
+        "formation_away": "4-3-3",
+        "subs_home": [
+          {
+            "player_id": "414703",
+            "name": "Eliya Mandanji",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "308388",
+            "name": "Joseph Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "289071",
+            "name": "Kebson Kamanga",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3122533",
+            "name": "Onyumbe Cedrick",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "421216",
+            "name": "Luka Mainza",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "391145",
+            "name": "Angel Lubamba",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3122537",
+            "name": "Lazarous Chishimba",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5335336",
+            "name": "Munda Field Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5335338",
+            "name": "John Kabwe",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "5334690",
+            "name": "Henry David",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "273106",
+            "name": "Deus Kaseke David",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "414811",
+            "name": "Frank Assinki",
+            "name_ar": null,
+            "image": null,
+            "number": "36",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "287126",
+            "name": "Metacha Mnata",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403474",
+            "name": "Exaucé Nzaou",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "377176",
+            "name": "Andé Cirille",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5335024",
+            "name": "Abdulanasir Muhamed",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "401614",
+            "name": "Mirajy Hassan",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "418128",
+            "name": "Adam Yusuph",
+            "name_ar": null,
+            "image": null,
+            "number": "39",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      }
     },
     {
       "game_id": 4732583,
@@ -4102,7 +4537,8 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "referee_ar": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401874973"
     },
     {
       "game_id": 4755300,
@@ -4311,7 +4747,8 @@
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884692"
     },
     {
       "game_id": 4755303,
@@ -4520,7 +4957,8 @@
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884695"
     },
     {
       "game_id": 4755304,
@@ -4727,7 +5165,8 @@
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884696"
     },
     {
       "game_id": 4755306,
@@ -5302,7 +5741,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884698"
     },
     {
       "game_id": 4741944,
@@ -7034,7 +7474,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401879199"
     },
     {
       "game_id": 4741946,
@@ -8608,7 +9049,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401879201"
     },
     {
       "game_id": 4741951,
@@ -9715,7 +10157,8 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/50",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/24",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401878740"
     },
     {
       "game_id": 4750742,
@@ -10224,7 +10667,29 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882757"
+    },
+    {
+      "game_id": "espn-401879200",
+      "espn_id": "401879200",
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "country_ar": "إنجلترا",
+      "home": "Liverpool",
+      "away": "Tottenham Hotspur",
+      "home_ar": "ليفربول",
+      "away_ar": "توتنهام",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "kickoff": "2026-12-19T17:30:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "Anfield",
+      "venue_ar": "أنفيلد",
+      "channel": null,
+      "source": "espn"
     },
     {
       "game_id": 4876356,
@@ -10886,7 +11351,8 @@
       "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Young_Africans.svg",
       "referee": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932152"
     },
     {
       "game_id": 4886675,
@@ -11102,7 +11568,8 @@
       "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/algeria/MC_Alger.svg",
       "referee": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932153"
     },
     {
       "game_id": 4886721,
@@ -11476,7 +11943,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932100"
     },
     {
       "game_id": 4732585,
@@ -12697,7 +13165,8 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/227",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/6117",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401875044"
     },
     {
       "game_id": 4741945,
@@ -13507,7 +13976,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882760"
     },
     {
       "game_id": 4755307,
@@ -13830,7 +14300,8 @@
       },
       "goals": [],
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884699"
     },
     {
       "game_id": 4886671,
@@ -14042,7 +14513,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932149"
     },
     {
       "game_id": 4886672,
@@ -14509,7 +14981,8 @@
       "away_logo": "https://raw.githubusercontent.com/JoseArroyave/football-logos/main/logos/tanzania/Simba_SC.svg",
       "referee": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932150"
     },
     {
       "game_id": 4886718,
@@ -14705,7 +15178,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932098"
     },
     {
       "game_id": 4886719,
@@ -15151,7 +15625,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932117"
     },
     {
       "game_id": 4732584,
@@ -16352,7 +16827,8 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/225",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/226",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401874813"
     },
     {
       "game_id": 4750747,
@@ -17513,7 +17989,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882762"
     },
     {
       "game_id": 4732589,
@@ -17621,7 +18098,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401874836"
     },
     {
       "game_id": 4750744,
@@ -17950,7 +18428,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882759"
     },
     {
       "game_id": 4732581,
@@ -18003,7 +18482,8 @@
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401875118"
     },
     {
       "game_id": 4732582,
@@ -18111,7 +18591,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401874785"
     },
     {
       "game_id": 4741942,
@@ -18544,7 +19025,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401878738"
     },
     {
       "game_id": 4741943,
@@ -19005,7 +19487,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401879198"
     },
     {
       "game_id": 4741948,
@@ -19303,7 +19786,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401878739"
     },
     {
       "game_id": 4755305,
@@ -19363,7 +19847,8 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/338",
       "goals": [],
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884697"
     },
     {
       "game_id": 4750749,
@@ -19695,7 +20180,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882764"
     },
     {
       "game_id": 4876357,
@@ -19960,7 +20446,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932151"
     },
     {
       "game_id": 4886677,
@@ -20096,7 +20583,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932155"
     },
     {
       "game_id": 4886716,
@@ -20297,7 +20785,8 @@
       "referee_ar": null,
       "lineups_available": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932097"
     },
     {
       "game_id": 4886720,
@@ -20600,7 +21089,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932099"
     },
     {
       "game_id": 4741950,
@@ -21155,7 +21645,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401879204"
     },
     {
       "game_id": 4755302,
@@ -21303,7 +21794,8 @@
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/392",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/351",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884694"
     },
     {
       "game_id": 4732587,
@@ -21412,7 +21904,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401875045"
     },
     {
       "game_id": 4750746,
@@ -21755,7 +22248,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882761"
     },
     {
       "game_id": 4750752,
@@ -22084,7 +22578,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882766"
     },
     {
       "game_id": 4755301,
@@ -22389,7 +22884,8 @@
       "commentator": null,
       "commentator_ar": null,
       "satellites": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401884693"
     },
     {
       "game_id": 4886715,
@@ -22783,7 +23279,8 @@
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8232",
       "lineups_available": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401932115"
     },
     {
       "game_id": 4732590,
@@ -22892,7 +23389,8 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401874777"
     },
     {
       "game_id": 4750748,
@@ -23074,7 +23572,8 @@
       "referee": null,
       "referee_ar": null,
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401882763"
     },
     {
       "game_id": 4876161,
@@ -23205,7 +23704,8 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401900900"
     },
     {
       "game_id": 4876160,
@@ -23336,7 +23836,29 @@
       "goals": [],
       "commentator": null,
       "commentator_ar": null,
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401900903"
+    },
+    {
+      "game_id": "espn-401882765",
+      "espn_id": "401882765",
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "country_ar": "إسبانيا",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "home_ar": null,
+      "away_ar": "ريال بيتيس",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "kickoff": "2026-12-21T20:00:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "San Mamés",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn"
     },
     {
       "game_id": 4741947,
@@ -23891,7 +24413,8 @@
         "source": "sportmonks"
       },
       "goals": [],
-      "satellites_source": "channels.json — صف القناة نفسها بس"
+      "satellites_source": "channels.json — صف القناة نفسها بس",
+      "espn_id": "401879202"
     },
     {
       "game_id": 4750750,
@@ -25890,7 +26413,6 @@
           "image_path": "https://cdn.sportmonks.com/images/core/venues/5/5.png"
         }
       },
-      "attendance": 0,
       "commentator": null,
       "commentator_ar": null,
       "referee": null,
@@ -26161,7 +26683,29 @@
       "satellites_source": "channels.json — صف القناة نفسها بس",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
-      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795575/Aston-Villa-vs-Leeds-United"
+      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795575/Aston-Villa-vs-Leeds-United",
+      "espn_id": "401878737"
+    },
+    {
+      "game_id": "espn-401878731",
+      "espn_id": "401878731",
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "country_ar": "إنجلترا",
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "home_ar": "توتنهام",
+      "away_ar": "بورنموث",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "Tottenham Hotspur Stadium",
+      "venue_ar": "ملعب توتنهام هوتسبير",
+      "channel": null,
+      "source": "espn"
     },
     {
       "game_id": 4741932,
@@ -26200,7 +26744,6 @@
           "image_path": "https://cdn.sportmonks.com/images/core/venues/1/281313.png"
         }
       },
-      "attendance": 0,
       "commentator": null,
       "commentator_ar": null,
       "referee": null,
@@ -26668,7 +27211,8 @@
       "satellites_source": "channels.json — صف القناة نفسها بس",
       "channel_ar": "بي إن سبورت 4",
       "channel_en": "beIN Sports MENA 4",
-      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795581/Ipswich-Town-vs-Brentford-FC"
+      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795581/Ipswich-Town-vs-Brentford-FC",
+      "espn_id": "401879196"
     },
     {
       "game_id": 4741937,
@@ -26709,7 +27253,6 @@
           "image_path": "https://cdn.sportmonks.com/images/soccer/venues/5/485.png"
         }
       },
-      "attendance": 0,
       "commentator": null,
       "commentator_ar": null,
       "referee": null,
@@ -26980,7 +27523,8 @@
       "satellites_source": "channels.json — صف القناة نفسها بس",
       "channel_ar": "بي إن سبورت 2",
       "channel_en": "beIN Sports MENA 2",
-      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795579/Fulham-FC-vs-Brighton-Hove-Albion"
+      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795579/Fulham-FC-vs-Brighton-Hove-Albion",
+      "espn_id": "401878734"
     },
     {
       "game_id": 4741938,
@@ -27020,7 +27564,6 @@
           "image_path": "https://cdn.sportmonks.com/images/core/venues/18/343762.png"
         }
       },
-      "attendance": 0,
       "commentator": null,
       "commentator_ar": null,
       "referee": null,
@@ -27169,7 +27712,8 @@
       "satellites_source": "channels.json — صف القناة نفسها بس",
       "channel_ar": "بي إن سبورت 3",
       "channel_en": "beIN Sports MENA 3",
-      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795578/Everton-FC-vs-Sunderland-AFC"
+      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795578/Everton-FC-vs-Sunderland-AFC",
+      "espn_id": "401879197"
     },
     {
       "game_id": 4892092,
@@ -27328,7 +27872,6 @@
           "image_path": "https://cdn.sportmonks.com/images/soccer/venues/7/199.png"
         }
       },
-      "attendance": 0,
       "commentator": null,
       "commentator_ar": null,
       "referee": null,
@@ -27711,7 +28254,8 @@
       "satellites_source": "channels.json — صف القناة نفسها بس",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
-      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795580/Hull-City-vs-Liverpool-FC"
+      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795580/Hull-City-vs-Liverpool-FC",
+      "espn_id": "401878733"
     },
     {
       "game_id": 4741933,
@@ -27752,7 +28296,6 @@
           "image_path": "https://cdn.sportmonks.com/images/soccer/venues/1/449.png"
         }
       },
-      "attendance": 0,
       "commentator": null,
       "commentator_ar": null,
       "referee": null,
@@ -28023,7 +28566,8 @@
       "satellites_source": "channels.json — صف القناة نفسها بس",
       "channel_ar": "بي إن سبورت 1",
       "channel_en": "beIN Sports MENA 1",
-      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795583/Newcastle-United-vs-Manchester-City"
+      "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795583/Newcastle-United-vs-Manchester-City",
+      "espn_id": "401878732"
     }
   ],
   "field_sources": {

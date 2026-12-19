@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-19T13:34:47.779421+02:00",
+  "updated_at": "2026-12-19T15:23:16.710001+02:00",
   "window_days": 7,
   "window_from": "2026-12-20",
   "window_to": "2026-12-26",
   "source": "365scores.com + yallakora.com + live-feed.net + madrid-live worker (channels)",
-  "count": 49,
+  "count": 54,
   "competitions": [
     "الدوري الإنجليزي",
     "الدوري المصري",
     "الدوري الإسباني",
     "الدوري الإيطالي",
     "الدوري الأردني",
-    "الدوري الألماني",
     "كأس الكونفدرالية الأفريقية",
+    "الدوري الألماني",
     "دوري أبطال أفريقيا",
     "الدوري السعودي",
     "كأس السوبر السعودي"
@@ -20,7 +20,7 @@
   "by_competition": [
     {
       "competition_ar": "الدوري الإنجليزي",
-      "count": 12
+      "count": 14
     },
     {
       "competition_ar": "الدوري المصري",
@@ -28,7 +28,7 @@
     },
     {
       "competition_ar": "الدوري الإسباني",
-      "count": 6
+      "count": 8
     },
     {
       "competition_ar": "الدوري الإيطالي",
@@ -39,11 +39,11 @@
       "count": 5
     },
     {
-      "competition_ar": "الدوري الألماني",
-      "count": 3
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "count": 4
     },
     {
-      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "competition_ar": "الدوري الألماني",
       "count": 3
     },
     {
@@ -61,6 +61,96 @@
   ],
   "note_ar": "countdown_seconds محسوب وقت بناء الملف — التطبيق يحسبه من kickoff عشان يفضل صح.",
   "matches": [
+    {
+      "game_id": "espn-401879203",
+      "espn_id": "401879203",
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "country_ar": "إنجلترا",
+      "home": "Brentford",
+      "away": "Newcastle United",
+      "home_ar": "برينتفورد",
+      "away_ar": "نيوكاسل يونايتد",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "status": "halftime",
+      "home_score": 1,
+      "away_score": 1,
+      "venue": "Gtech Community Stadium",
+      "venue_ar": "جيتك كوميونيتي ستاديوم",
+      "channel": null,
+      "source": "espn",
+      "countdown_seconds": 0,
+      "channel_ar": null,
+      "channel_en": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "channels": [],
+      "referee": null,
+      "lineups_available": false
+    },
+    {
+      "game_id": "espn-401882758",
+      "espn_id": "401882758",
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "country_ar": "إسبانيا",
+      "home": "Sevilla",
+      "away": "Racing Santander",
+      "home_ar": "إشبيلية",
+      "away_ar": "راسينج سانتاندير",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+      "kickoff": "2026-12-19T13:00:00+00:00",
+      "status": "live",
+      "home_score": 1,
+      "away_score": 0,
+      "venue": "Ramón Sánchez Pizjuán Stadium",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn",
+      "countdown_seconds": 0,
+      "channel_ar": null,
+      "channel_en": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "channels": [],
+      "referee": null,
+      "lineups_available": false
+    },
+    {
+      "game_id": "espn-401932116",
+      "espn_id": "401932116",
+      "competition": "CAF Confederation Cup",
+      "competition_ar": "كأس الكونفدرالية الأفريقية",
+      "country_ar": "أفريقيا",
+      "home": "Red Arrows",
+      "away": "Singida Black Stars",
+      "home_ar": "ريد أروس",
+      "away_ar": "سينجيدا بلاك ستارز",
+      "home_logo": null,
+      "away_logo": null,
+      "kickoff": "2026-12-19T13:00:00+00:00",
+      "status": "live",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "National Heroes Stadium",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn",
+      "countdown_seconds": 0,
+      "channel_ar": null,
+      "channel_en": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "channels": [],
+      "referee": null,
+      "lineups_available": false
+    },
     {
       "game_id": 4732589,
       "competition": "Serie A",
@@ -190,7 +280,8 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401874836"
     },
     {
       "game_id": 4750744,
@@ -542,7 +633,8 @@
       },
       "source": "365scores.com",
       "commentator_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401882759"
     },
     {
       "game_id": 4732581,
@@ -647,7 +739,8 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "same_venue:existing_row"
+      "venue_ar_source": "same_venue:existing_row",
+      "espn_id": "401875118"
     },
     {
       "game_id": 4732582,
@@ -779,7 +872,8 @@
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
       "referee_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401874785"
     },
     {
       "game_id": 4741942,
@@ -1236,7 +1330,8 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      }
+      },
+      "espn_id": "401878738"
     },
     {
       "game_id": 4741943,
@@ -1721,7 +1816,8 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      }
+      },
+      "espn_id": "401879198"
     },
     {
       "game_id": 4741948,
@@ -2046,7 +2142,8 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-18T04:06:15Z",
-      "venue_ar_source": "same_venue:existing_row"
+      "venue_ar_source": "same_venue:existing_row",
+      "espn_id": "401878739"
     },
     {
       "game_id": 4755305,
@@ -2227,7 +2324,8 @@
       "venue_ar_source": "same_venue:existing_row",
       "field_sources": {
         "commentator": "x:@Tv74194108 (post 2133650350867673105)"
-      }
+      },
+      "espn_id": "401884697"
     },
     {
       "game_id": 4750749,
@@ -2582,7 +2680,8 @@
       "venue_ar_source": "worker:match_center",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      }
+      },
+      "espn_id": "401882764"
     },
     {
       "game_id": 4876357,
@@ -2898,7 +2997,8 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "same_venue:existing_row"
+      "venue_ar_source": "same_venue:existing_row",
+      "espn_id": "401932151"
     },
     {
       "game_id": 4886677,
@@ -3061,7 +3161,8 @@
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
-      "venue_ar_source": "same_venue:existing_row"
+      "venue_ar_source": "same_venue:existing_row",
+      "espn_id": "401932155"
     },
     {
       "game_id": 4886716,
@@ -3246,7 +3347,8 @@
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
       "commentator_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401932097"
     },
     {
       "game_id": 4886720,
@@ -3535,7 +3637,8 @@
       "expected_lineups": null,
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z"
+      "channels_updated_at": "2026-12-17T21:15:00Z",
+      "espn_id": "401932099"
     },
     {
       "game_id": 4741950,
@@ -4113,7 +4216,8 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      }
+      },
+      "espn_id": "401879204"
     },
     {
       "game_id": 4755302,
@@ -4286,7 +4390,8 @@
       "channels_updated_at": "2026-12-18T04:06:15Z",
       "commentator_ar_source": "worker:match_center",
       "referee_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401884694"
     },
     {
       "game_id": 4732587,
@@ -4419,7 +4524,8 @@
       "channels_updated_at": "2026-12-17T21:15:00Z",
       "commentator_ar_source": "worker:match_center",
       "referee_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401875045"
     },
     {
       "game_id": 4750746,
@@ -4785,7 +4891,8 @@
       },
       "source": "365scores.com",
       "commentator_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401882761"
     },
     {
       "game_id": 4750752,
@@ -5137,7 +5244,8 @@
       },
       "source": "365scores.com",
       "commentator_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401882766"
     },
     {
       "game_id": 4755301,
@@ -5567,7 +5675,8 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      }
+      },
+      "espn_id": "401884693"
     },
     {
       "game_id": 4886715,
@@ -5944,7 +6053,8 @@
       "channel_source": "worker:match_center",
       "commentator_ar_source": "worker:match_center",
       "referee_ar_source": "worker:match_center",
-      "venue_ar_source": "worker:match_center"
+      "venue_ar_source": "worker:match_center",
+      "espn_id": "401932115"
     },
     {
       "game_id": 4732590,
@@ -6076,7 +6186,8 @@
       "channel_source": "history:b07fbf59f0",
       "channels_updated_at": "2026-12-17T21:15:00Z",
       "commentator_ar_source": "worker:match_center",
-      "referee_ar_source": "worker:match_center"
+      "referee_ar_source": "worker:match_center",
+      "espn_id": "401874777"
     },
     {
       "game_id": 4750748,
@@ -6280,7 +6391,8 @@
       "commentator_ar_source": "x:@mi2040mim (post 2133906836818370597)",
       "field_sources": {
         "commentator": "x:@mi2040mim (post 2133906836818370597)"
-      }
+      },
+      "espn_id": "401882763"
     },
     {
       "game_id": 4876161,
@@ -6432,7 +6544,8 @@
       },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z"
+      "channels_updated_at": "2026-12-17T21:15:00Z",
+      "espn_id": "401900900"
     },
     {
       "game_id": 4876160,
@@ -6584,7 +6697,38 @@
       },
       "source": "365scores.com",
       "channel_source": "history:b07fbf59f0",
-      "channels_updated_at": "2026-12-17T21:15:00Z"
+      "channels_updated_at": "2026-12-17T21:15:00Z",
+      "espn_id": "401900903"
+    },
+    {
+      "game_id": "espn-401882765",
+      "espn_id": "401882765",
+      "competition": "LaLiga",
+      "competition_ar": "الدوري الإسباني",
+      "country_ar": "إسبانيا",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "home_ar": null,
+      "away_ar": "ريال بيتيس",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "kickoff": "2026-12-21T20:00:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "San Mamés",
+      "venue_ar": null,
+      "channel": null,
+      "source": "espn",
+      "countdown_seconds": 196603,
+      "channel_ar": null,
+      "channel_en": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "channels": [],
+      "referee": null,
+      "lineups_available": false
     },
     {
       "game_id": 4741947,
@@ -7162,7 +7306,8 @@
         "home": 11,
         "away": 11,
         "source": "sportmonks"
-      }
+      },
+      "espn_id": "401879202"
     },
     {
       "game_id": 4750750,
@@ -9313,7 +9458,38 @@
         }
       },
       "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795575/Aston-Villa-vs-Leeds-United",
-      "channels_updated_at": "2026-12-19T12:30:00Z"
+      "channels_updated_at": "2026-12-19T12:30:00Z",
+      "espn_id": "401878737"
+    },
+    {
+      "game_id": "espn-401878731",
+      "espn_id": "401878731",
+      "competition": "Premier League",
+      "competition_ar": "الدوري الإنجليزي",
+      "country_ar": "إنجلترا",
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "home_ar": "توتنهام",
+      "away_ar": "بورنموث",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "status": "scheduled",
+      "home_score": 0,
+      "away_score": 0,
+      "venue": "Tottenham Hotspur Stadium",
+      "venue_ar": "ملعب توتنهام هوتسبير",
+      "channel": null,
+      "source": "espn",
+      "countdown_seconds": 610603,
+      "channel_ar": null,
+      "channel_en": null,
+      "commentator": null,
+      "commentator_ar": null,
+      "satellites": [],
+      "channels": [],
+      "referee": null,
+      "lineups_available": false
     },
     {
       "game_id": 4741932,
@@ -9823,7 +9999,8 @@
       "expected_lineups": null,
       "source": "365scores.com",
       "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795581/Ipswich-Town-vs-Brentford-FC",
-      "channels_updated_at": "2026-12-19T12:30:00Z"
+      "channels_updated_at": "2026-12-19T12:30:00Z",
+      "espn_id": "401879196"
     },
     {
       "game_id": 4741937,
@@ -10135,7 +10312,8 @@
         }
       },
       "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795579/Fulham-FC-vs-Brighton-Hove-Albion",
-      "channels_updated_at": "2026-12-19T12:30:00Z"
+      "channels_updated_at": "2026-12-19T12:30:00Z",
+      "espn_id": "401878734"
     },
     {
       "game_id": 4741938,
@@ -10325,7 +10503,8 @@
         }
       },
       "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795578/Everton-FC-vs-Sunderland-AFC",
-      "channels_updated_at": "2026-12-19T12:30:00Z"
+      "channels_updated_at": "2026-12-19T12:30:00Z",
+      "espn_id": "401879197"
     },
     {
       "game_id": 4892092,
@@ -10872,7 +11051,8 @@
         }
       },
       "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795580/Hull-City-vs-Liverpool-FC",
-      "channels_updated_at": "2026-12-19T12:30:00Z"
+      "channels_updated_at": "2026-12-19T12:30:00Z",
+      "espn_id": "401878733"
     },
     {
       "game_id": 4741933,
@@ -11184,7 +11364,8 @@
         }
       },
       "channel_source": "ysscores: https://www.ysscores.com/ar/match/5795583/Newcastle-United-vs-Manchester-City",
-      "channels_updated_at": "2026-12-19T12:30:00Z"
+      "channels_updated_at": "2026-12-19T12:30:00Z",
+      "espn_id": "401878732"
     }
   ]
 }

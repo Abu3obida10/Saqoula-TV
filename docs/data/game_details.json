@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:30:50.687496+02:00",
+  "updated_at": "2026-12-19T15:23:16.710001+02:00",
   "games": {
     "4741924": {
       "status": "scheduled",
@@ -5288,7 +5288,26 @@
       "referee": "Thomas Bramall",
       "referee_ar": null,
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 4,
+          "team": "home",
+          "player": "Dango Ouattara",
+          "player_ar": null,
+          "assist": "Igor Thiago",
+          "penalty": false,
+          "own_goal": false
+        },
+        {
+          "minute": 34,
+          "team": "away",
+          "player": "Harvey Barnes",
+          "player_ar": null,
+          "assist": "Lewis Hall",
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "source": "365scores.com",
       "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
@@ -7065,7 +7084,17 @@
       "referee": "César Soto",
       "referee_ar": null,
       "lineups_available": true,
-      "goals": [],
+      "goals": [
+        {
+          "minute": 14,
+          "team": "home",
+          "player": "Robbie Ure",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "source": "365scores.com",
       "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
@@ -9778,12 +9807,395 @@
       "venue_ar": null,
       "referee": null,
       "referee_ar": null,
-      "lineups_available": null,
-      "goals": [],
+      "lineups_available": true,
+      "goals": [
+        {
+          "minute": 23,
+          "team": "away",
+          "player": "Ibrahim Imoro",
+          "player_ar": null,
+          "assist": null,
+          "penalty": false,
+          "own_goal": false
+        }
+      ],
       "source": "365scores.com",
       "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "commentator": null,
-      "commentator_ar": null
+      "commentator_ar": null,
+      "lineups": {
+        "home": [
+          {
+            "player_id": "337303",
+            "name": "Charles Kalumba",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "386142",
+            "name": "Owen Mwamba",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "3122542",
+            "name": "Malonga Gesimo",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "374176",
+            "name": "Zephaniah Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "386179",
+            "name": "Brian Chilimina",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "349147",
+            "name": "Saddam Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "34",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "3122541",
+            "name": "Alassane Diarra",
+            "name_ar": null,
+            "image": null,
+            "number": "8",
+            "position": "LM",
+            "grid": "8"
+          },
+          {
+            "player_id": "230104",
+            "name": "Paul Katema",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "5335337",
+            "name": "John Pweto Kanyembo",
+            "name_ar": null,
+            "image": null,
+            "number": "9",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "257587",
+            "name": "Godfrey Ngwenya",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "LF",
+            "grid": "11"
+          },
+          {
+            "player_id": "315419",
+            "name": "Ackim Mumba",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "RF",
+            "grid": "10"
+          }
+        ],
+        "away": [
+          {
+            "player_id": "5334687",
+            "name": "Yonna Geoffrey Amosi",
+            "name_ar": null,
+            "image": null,
+            "number": "16",
+            "position": "G",
+            "grid": "1"
+          },
+          {
+            "player_id": "317046",
+            "name": "Abdulimalik Zakaria",
+            "name_ar": null,
+            "image": null,
+            "number": "13",
+            "position": "CD-L",
+            "grid": "6"
+          },
+          {
+            "player_id": "5334688",
+            "name": "Hussein Rashid Bakari",
+            "name_ar": null,
+            "image": null,
+            "number": "40",
+            "position": "CD-R",
+            "grid": "5"
+          },
+          {
+            "player_id": "301005",
+            "name": "Ibrahim Imoro",
+            "name_ar": null,
+            "image": null,
+            "number": "5",
+            "position": "LB",
+            "grid": "3"
+          },
+          {
+            "player_id": "5334691",
+            "name": "Said Hemed",
+            "name_ar": null,
+            "image": null,
+            "number": "2",
+            "position": "RB",
+            "grid": "2"
+          },
+          {
+            "player_id": "5334692",
+            "name": "James Mwashinga",
+            "name_ar": null,
+            "image": null,
+            "number": "18",
+            "position": "CM",
+            "grid": "4"
+          },
+          {
+            "player_id": "396753",
+            "name": "Shekhani Khamis",
+            "name_ar": null,
+            "image": null,
+            "number": "22",
+            "position": "LM",
+            "grid": "8"
+          },
+          {
+            "player_id": "382537",
+            "name": "Benjamin Tanimu",
+            "name_ar": null,
+            "image": null,
+            "number": "28",
+            "position": "RM",
+            "grid": "7"
+          },
+          {
+            "player_id": "370026",
+            "name": "Jonathan Sowah",
+            "name_ar": null,
+            "image": null,
+            "number": "3",
+            "position": "F",
+            "grid": "9"
+          },
+          {
+            "player_id": "396822",
+            "name": "Jeancy Mboma",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "LF",
+            "grid": "11"
+          },
+          {
+            "player_id": "414897",
+            "name": "Emmanuel Keyekeh",
+            "name_ar": null,
+            "image": null,
+            "number": "6",
+            "position": "RF",
+            "grid": "10"
+          }
+        ],
+        "formation_home": "4-3-3",
+        "formation_away": "4-3-3",
+        "subs_home": [
+          {
+            "player_id": "414703",
+            "name": "Eliya Mandanji",
+            "name_ar": null,
+            "image": null,
+            "number": "20",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "308388",
+            "name": "Joseph Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "10",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "289071",
+            "name": "Kebson Kamanga",
+            "name_ar": null,
+            "image": null,
+            "number": "30",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3122533",
+            "name": "Onyumbe Cedrick",
+            "name_ar": null,
+            "image": null,
+            "number": "4",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "421216",
+            "name": "Luka Mainza",
+            "name_ar": null,
+            "image": null,
+            "number": "1",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "391145",
+            "name": "Angel Lubamba",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "3122537",
+            "name": "Lazarous Chishimba",
+            "name_ar": null,
+            "image": null,
+            "number": "19",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5335336",
+            "name": "Munda Field Phiri",
+            "name_ar": null,
+            "image": null,
+            "number": "11",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5335338",
+            "name": "John Kabwe",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ],
+        "subs_away": [
+          {
+            "player_id": "5334690",
+            "name": "Henry David",
+            "name_ar": null,
+            "image": null,
+            "number": "14",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "273106",
+            "name": "Deus Kaseke David",
+            "name_ar": null,
+            "image": null,
+            "number": "27",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "414811",
+            "name": "Frank Assinki",
+            "name_ar": null,
+            "image": null,
+            "number": "36",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "287126",
+            "name": "Metacha Mnata",
+            "name_ar": null,
+            "image": null,
+            "number": "23",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "403474",
+            "name": "Exaucé Nzaou",
+            "name_ar": null,
+            "image": null,
+            "number": "7",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "377176",
+            "name": "Andé Cirille",
+            "name_ar": null,
+            "image": null,
+            "number": "21",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "5335024",
+            "name": "Abdulanasir Muhamed",
+            "name_ar": null,
+            "image": null,
+            "number": "37",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "401614",
+            "name": "Mirajy Hassan",
+            "name_ar": null,
+            "image": null,
+            "number": "33",
+            "position": "SUB",
+            "grid": "0"
+          },
+          {
+            "player_id": "418128",
+            "name": "Adam Yusuph",
+            "name_ar": null,
+            "image": null,
+            "number": "39",
+            "position": "SUB",
+            "grid": "0"
+          }
+        ]
+      },
+      "lineup_source": "espn"
     },
     "4741945": {
       "status": "scheduled",
