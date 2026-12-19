@@ -8204,8 +8204,8 @@
    ],
    "venue": "Estadio Abanca-Riazor",
    "venue_ar": "ملعب ريازور",
-   "referee": "لم يحدد",
-   "referee_ar": "لم يحدد",
+   "referee": null,
+   "referee_ar": null,
    "lineups_available": true,
    "expected_lineups": {
     "home": {
