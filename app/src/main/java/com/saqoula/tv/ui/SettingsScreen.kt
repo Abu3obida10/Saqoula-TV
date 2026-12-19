@@ -115,7 +115,7 @@ fun SettingsScreen(
                 onBack()
                 "main"
             }
-            "prayer_settings", "prayer_editor" -> "prayer"
+            "prayer_editor" -> "prayer"
             "hdmi", "island" -> "account"
             else -> "main"
         }
@@ -146,14 +146,12 @@ fun SettingsScreen(
                 note = note,
                 onNote = onNote,
                 onBack = { destination = "main" },
-                onOpenPrayerSettings = { destination = "prayer_settings" },
                 onOpenPrayer = { name ->
                     prayerEditorFor = name
                     destination = "prayer_editor"
                 },
                 listState = prayerListState,
             )
-            "prayer_settings" -> PrayerSettingsScreen(onBack = { destination = "prayer" })
             "prayer_editor" -> PrayerEditorScreen(
                 prayer = prayerEditorFor.ifBlank { PrayerSettings.PRAYERS.first() },
                 onBack = { destination = "prayer" },
@@ -217,7 +215,6 @@ private fun screenLabelFor(destination: String): String = when (destination) {
     "hdmi" -> "الإعدادات › HDMI"
     "island" -> "الإعدادات › الجزيرة الديناميكية"
     "prayer" -> "الإعدادات › الصلاة والأذان"
-    "prayer_settings" -> "الإعدادات › إعدادات الصلوات"
     "prayer_editor" -> "الإعدادات › إعدادات صلاة"
     "matches" -> "الإعدادات › المباريات والتنبيهات"
     "channels" -> "الإعدادات › القنوات و IPTV"
@@ -891,7 +888,6 @@ private fun PrayerSubScreen(
     note: String?,
     onNote: (String?) -> Unit,
     onBack: () -> Unit,
-    onOpenPrayerSettings: () -> Unit,
     onOpenPrayer: (String) -> Unit,
     listState: LazyListState = rememberLazyListState(),
 ) {
@@ -920,25 +916,16 @@ private fun PrayerSubScreen(
                 contentPadding = PaddingValues(top = 4.dp, bottom = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                item(key = "prayer_open") {
-                    SettingsRow(
-                        title = "إعدادات الصلوات والأذان",
-                        hint = "تنبيه قبل، أذان، إقامة، وصوت لكل صلاة",
-                        icon = "🕌",
-                        value = "5 صلوات",
-                        modifier = if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) {
-                            Modifier.focusRequester(firstFocus)
-                        } else {
-                            Modifier
-                        },
-                        onClick = onOpenPrayerSettings,
-                    )
-                }
                 item(key = "prayer_city") {
                     SettingsRow(
                         title = "مدينة المواقيت",
                         value = SaqoulaSettings.state.city.name,
                         hint = "مدينة واحدة ثابتة: بني مزار",
+                        modifier = if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) {
+                            Modifier.focusRequester(firstFocus)
+                        } else {
+                            Modifier
+                        },
                     )
                 }
                 item(key = "prayer_reschedule") {
