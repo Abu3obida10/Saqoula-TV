@@ -146,6 +146,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import com.saqoula.tv.ui.theme.SaqoulaMotion
+import com.saqoula.tv.ui.theme.SaqoulaEase
 
 private val arabicLocale = Locale("ar", "EG")
 
