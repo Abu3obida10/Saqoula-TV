@@ -9,6 +9,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 object PerfWatchdog {
     const val STALL_MS = 700L
+    const val SLOW_MS = 250L
     private const val DIR = "logs"
     private const val NAME = "freezes.log"
     private const val ROTATED = "freezes.old.log"
@@ -20,11 +21,13 @@ object PerfWatchdog {
         val maxMs: Long,
         val totalMs: Long,
         val lastAt: Long,
+        val slowCount: Int = 0,
     )
     private class Acc(var count: Int = 0, var maxMs: Long = 0L, var totalMs: Long = 0L, var lastAt: Long = 0L)
     private val lock = Any()
     private val ioLock = Any()
     private val stats = LinkedHashMap<String, Acc>()
+    private val slowStats = LinkedHashMap<String, Acc>()
     private val writer = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "perf-watchdog-io").apply { isDaemon = true }
     }
@@ -57,6 +60,7 @@ object PerfWatchdog {
                 if (foreground && previous > 0L) {
                     val gapMs = (frameTimeNanos - previous) / 1_000_000L
                     if (gapMs >= STALL_MS) record(gapMs)
+                    else if (gapMs >= SLOW_MS) recordSlow(gapMs)
                 }
                 if (foreground) {
                     runCatching { Choreographer.getInstance().postFrameCallback(this) }
@@ -83,6 +87,7 @@ object PerfWatchdog {
                         maxMs = acc.maxMs,
                         totalMs = acc.totalMs,
                         lastAt = acc.lastAt,
+                        slowCount = slowStats[screen]?.count ?: 0,
                     )
                 }
                 .sortedWith(compareByDescending<SlowScreen> { it.maxMs }.thenByDescending { it.count })
@@ -92,6 +97,7 @@ object PerfWatchdog {
     fun clear() {
         synchronized(lock) {
             stats.clear()
+            slowStats.clear()
             statsLoaded = true
         }
         val target = file ?: return
@@ -110,10 +116,8 @@ object PerfWatchdog {
     private fun record(durationMs: Long) {
         val screen = currentScreen
         val now = System.currentTimeMillis()
-        val stack = runCatching { captureStack() }.getOrDefault("")
-        val stamp = SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(Date(now))
-        val line = "$stamp FREEZE | screen=${screen.replace('|', '/').replace('\n', ' ')} | dur=${durationMs}ms" +
-            if (stack.isNotBlank()) " | stack=$stack" else ""
+        // 0.92.3: only grab the frame array on the main thread; formatting and file IO go to the writer thread.
+        val frames = runCatching { Thread.currentThread().stackTrace }.getOrNull()
         synchronized(lock) {
             val acc = stats.getOrPut(screen) { Acc() }
             acc.count += 1
@@ -122,10 +126,14 @@ object PerfWatchdog {
             acc.lastAt = now
             statsLoaded = true
         }
-        val short = stack.take(240)
         val target = file
         runCatching {
             writer.execute {
+                val stack = runCatching { formatStack(frames) }.getOrDefault("")
+                val stamp = SimpleDateFormat("dd/MM HH:mm:ss", Locale.US).format(Date(now))
+                val line = stamp + " FREEZE | screen=" + screen.replace('|', '/').replace('\n', ' ') +
+                    " | dur=" + durationMs + "ms" +
+                    if (stack.isNotBlank()) " | stack=" + stack else ""
                 if (target != null) {
                     synchronized(ioLock) {
                         runCatching {
@@ -136,17 +144,32 @@ object PerfWatchdog {
                     }
                 }
                 runCatching {
+                    val short = stack.take(240)
                     ErrorLog.log(
                         tag = "FREEZE",
-                        message = "$screen • ${formatMs(durationMs)}" + if (short.isBlank()) "" else " • $short",
+                        message = screen + " • " + formatMs(durationMs) +
+                            if (short.isBlank()) "" else " • " + short,
                     )
                 }
             }
         }
     }
-    private fun captureStack(): String {
-        val frames = Thread.currentThread().stackTrace ?: return ""
-        val picked = ArrayList<String>(10)
+
+    private fun recordSlow(durationMs: Long) {
+        val screen = currentScreen
+        val now = System.currentTimeMillis()
+        synchronized(lock) {
+            val acc = slowStats.getOrPut(screen) { Acc() }
+            acc.count += 1
+            acc.maxMs = maxOf(acc.maxMs, durationMs)
+            acc.totalMs += durationMs
+            acc.lastAt = now
+        }
+    }
+
+    private fun formatStack(frames: Array<StackTraceElement>?): String {
+        if (frames == null) return ""
+        val picked = ArrayList<String>(8)
         for (frame in frames) {
             val name = frame.className
             if (name.startsWith("com.saqoula.tv.diagnostics.PerfWatchdog") ||
@@ -155,11 +178,12 @@ object PerfWatchdog {
                 name.startsWith("android.os.Looper") ||
                 name.startsWith("android.app.ActivityThread")
             ) continue
-            picked += "${name.substringAfterLast('.')}.${frame.methodName}:${frame.lineNumber}"
+            picked += name.substringAfterLast('.') + "." + frame.methodName + ":" + frame.lineNumber
             if (picked.size >= 8) break
         }
         return picked.joinToString(" ← ").take(400)
     }
+
     private fun rotate(target: File) {
         val dir = target.parentFile ?: return
         val old = File(dir, ROTATED)

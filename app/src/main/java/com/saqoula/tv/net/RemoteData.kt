@@ -91,6 +91,19 @@ object RemoteData {
 
     private val recent = LinkedHashMap<String, Pair<Long, String>>()
 
+    // 0.92.3: last parsed value per file - large files are not parsed again when unchanged.
+    private val parsedLock = Any()
+    private val parsedCache = HashMap<String, Pair<Long, Any>>()
+    private const val PARSED_TTL_MS = 120_000L
+
+    // 0.92.3: ETag per URL - an unchanged file answers 304 with no download and no parse.
+    private val httpLock = Any()
+    private val httpEtags = HashMap<String, String>()
+    private val httpBodies = HashMap<String, String>()
+
+    @Volatile
+    private var lastPrefetchAt = 0L
+
     /** الملفات اللي بتتنزّل مرة واحدة بعد أول تشغيل عشان التطبيق يبقى كامل أوفلاين. */
     private val prefetchFiles = listOf(
         "matches.json",
@@ -240,6 +253,19 @@ object RemoteData {
     /** بينسى النسخ اللي في الذاكرة — بيتنادى من زرار «تحديث» عشان يجبر تحميل جديد. */
     fun forgetRecent() {
         synchronized(recent) { recent.clear() }
+        synchronized(parsedLock) { parsedCache.clear() }
+        synchronized(httpLock) { httpEtags.clear(); httpBodies.clear() }
+        lastPrefetchAt = 0L
+    }
+
+    private fun rememberParsed(file: String, value: Any, at: Long) {
+        synchronized(parsedLock) {
+            parsedCache[file] = at to value
+            if (parsedCache.size > 48) {
+                val oldest = parsedCache.entries.minByOrNull { it.value.first }?.key
+                if (oldest != null) parsedCache.remove(oldest)
+            }
+        }
     }
 
     /**
@@ -273,21 +299,28 @@ object RemoteData {
      * تنزيل كل الملفات الأساسية مرة واحدة (أول تشغيل، وبعد زرار «تحديث»).
      * الطلبات بتتوزّع بالتوازي لكن NetGate بيخلي الشغال 3 بس.
      */
-    suspend fun prefetch() = coroutineScope {
-        prefetchFiles.map { file -> async { fetch(file) { it } } }.forEach { it.await() }
-        val matchesText = withContext(Dispatchers.IO) { DataCache.read("matches.json") }
-            ?: return@coroutineScope
-        val ids = runCatching { SeedRepository.matchesFrom(matchesText) }.getOrNull()
-            ?.map { it.clubId }
-            ?.filter { it.isNotBlank() }
-            ?.distinct()
-            .orEmpty()
-        ids.flatMap { id ->
-            listOf(
-                async { fetch("team_$id.json") { it } },
-                async { fetch("scorers_$id.json") { it } },
-            )
-        }.forEach { it.await() }
+    suspend fun prefetch() {
+        val now = System.currentTimeMillis()
+        if (now - lastPrefetchAt < 120_000L) return
+        lastPrefetchAt = now
+        coroutineScope {
+            prefetchFiles.map { file -> async { fetch(file) { it } } }.forEach { it.await() }
+            val matchesText = withContext(Dispatchers.IO) { DataCache.read("matches.json") }
+                ?: return@coroutineScope
+            val ids = withContext(Dispatchers.IO) {
+                runCatching { SeedRepository.matchesFrom(matchesText) }.getOrNull()
+            }
+                ?.map { it.clubId }
+                ?.filter { it.isNotBlank() }
+                ?.distinct()
+                .orEmpty()
+            ids.flatMap { id ->
+                listOf(
+                    async { fetch("team_$id.json") { it } },
+                    async { fetch("scorers_$id.json") { it } },
+                )
+            }.forEach { it.await() }
+        }
     }
 
     /** أسماء المواقيت في aladhan إنجليزي، وهنا بتتحول لنفس مفاتيح prayer_times.json. */
@@ -339,52 +372,86 @@ object RemoteData {
      * بنكتب في الكاش بس لو التحليل نجح، فملف تالف عمره ما يبوّظ النسخة الحلوة.
      */
     private suspend fun <T> fetch(file: String, parse: (String) -> T): T? {
+        val now = System.currentTimeMillis()
+        val cached = synchronized(parsedLock) { parsedCache[file] }
+        if (cached != null && now - cached.first < PARSED_TTL_MS) {
+            @Suppress("UNCHECKED_CAST")
+            return cached.second as T
+        }
         val remembered = recentBody(file)
         if (remembered != null) {
-            // 0.90.30: التحليل على خيط IO — ملفات زي fixtures.json كانت بتتفسر على خيط الواجهة.
             val parsed = withContext(Dispatchers.IO) { runCatching { parse(remembered) }.getOrNull() }
-            if (parsed != null) return parsed
+            if (parsed != null) {
+                rememberParsed(file, parsed, now)
+                return parsed
+            }
         }
-        val body = readText(BASE_URL + file)
+        val reply = readTextReply(BASE_URL + file)
+        if (reply.notModified && cached != null) {
+            rememberParsed(file, cached.second, now)
+            @Suppress("UNCHECKED_CAST")
+            return cached.second as T
+        }
+        val body = reply.body
         if (body != null) {
             val parsed = withContext(Dispatchers.IO) { runCatching { parse(body) }.getOrNull() }
             if (parsed != null) {
                 withContext(Dispatchers.IO) { DataCache.write(file, body) }
                 rememberBody(file, body)
+                rememberParsed(file, parsed, now)
                 return parsed
             }
         }
         DataCache.markFailed()
         val saved = withContext(Dispatchers.IO) { DataCache.read(file) } ?: return null
-        return withContext(Dispatchers.IO) { runCatching { parse(saved) }.getOrNull() }
+        val parsedSaved = withContext(Dispatchers.IO) { runCatching { parse(saved) }.getOrNull() }
+        if (parsedSaved != null) rememberParsed(file, parsedSaved, now)
+        return parsedSaved
     }
 
-    private suspend fun readText(link: String): String? = withContext(Dispatchers.IO) {
+    private class HttpReply(val body: String?, val notModified: Boolean)
+
+    private suspend fun readText(link: String): String? = readTextReply(link).body
+
+    private suspend fun readTextReply(link: String): HttpReply = withContext(Dispatchers.IO) {
         NetGate.limit {
             var connection: HttpURLConnection? = null
             try {
+                val tag = synchronized(httpLock) { httpEtags[link] }
                 connection = (URL(link).openConnection() as HttpURLConnection).apply {
                     requestMethod = "GET"
                     connectTimeout = TIMEOUT_MS
                     readTimeout = TIMEOUT_MS
                     setRequestProperty("Cache-Control", "no-cache")
                     setRequestProperty("User-Agent", "SaqoulaTV")
-                    // 0.90.29: gzip — أحداث المباراة 125 كيلو بتبقى ~20 كيلو على جهاز 1GB.
                     setRequestProperty("Accept-Encoding", "gzip")
+                    if (!tag.isNullOrBlank()) setRequestProperty("If-None-Match", tag)
                 }
-                if (connection.responseCode !in 200..299) {
-                    null
+                val code = connection.responseCode
+                if (code == HttpURLConnection.HTTP_NOT_MODIFIED) {
+                    val saved = synchronized(httpLock) { httpBodies[link] }
+                    return@limit HttpReply(saved, saved != null)
+                }
+                if (code !in 200..299) {
+                    HttpReply(null, false)
                 } else {
                     val encoding = connection.getHeaderField("Content-Encoding").orEmpty()
                     val stream = connection.inputStream
-                    if (encoding.contains("gzip", ignoreCase = true)) {
+                    val text = if (encoding.contains("gzip", ignoreCase = true)) {
                         java.util.zip.GZIPInputStream(stream).bufferedReader().use { it.readText() }
                     } else {
                         stream.bufferedReader().use { it.readText() }
                     }
+                    val newTag = connection.getHeaderField("ETag")
+                    synchronized(httpLock) {
+                        if (!newTag.isNullOrBlank()) httpEtags[link] = newTag
+                        if (httpBodies.size > 32) httpBodies.clear()
+                        httpBodies[link] = text
+                    }
+                    HttpReply(text, false)
                 }
             } catch (error: Exception) {
-                null
+                HttpReply(null, false)
             } finally {
                 connection?.disconnect()
             }

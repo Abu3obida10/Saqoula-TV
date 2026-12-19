@@ -101,7 +101,7 @@ fun MediaContentScreen(onBack: () -> Unit) {
     // تحديث تلقائي هادي كل دقيقة طول ما الشاشة مفتوحة (أول تحميل بيحصل فوق على طول).
     LaunchedEffect(Unit) {
         while (true) {
-            delay(60_000L)
+            delay(15 * 60_000L)
             val fresh = MediaContentRepository.load(context, force = true) ?: continue
             val current = catalog
             if (current == null || current.updated != fresh.updated) {
@@ -161,7 +161,7 @@ fun MediaContentScreen(onBack: () -> Unit) {
                                 fontSize = SaqoulaType.caption,
                             )
                         }
-                        ChipButton(label = "تحديث", onAction = { reloadSeq += 1 })
+                        ChipButton(label = "تحديث", onAction = { reloadSeq += 1; MediaContentRepository.resetRemote() })
                     }
 
                     Spacer(Modifier.height(SaqoulaSpace.S8))
@@ -176,7 +176,7 @@ fun MediaContentScreen(onBack: () -> Unit) {
                         current == null -> EmptyCatalog(
                             title = "الفهرس مش متاح",
                             text = note ?: "مش قادر أجيب الفهرس دلوقتي — جرّب «تحديث»",
-                            onRetry = { reloadSeq += 1 },
+                            onRetry = { reloadSeq += 1; MediaContentRepository.resetRemote() },
                         )
 
                         else -> {
@@ -258,7 +258,7 @@ fun MediaContentScreen(onBack: () -> Unit) {
                                 EmptyCatalog(
                                     title = "مفيش محتوى في «$typeLabel»",
                                     text = "جرّب فئة تانية أو اضغط «تحديث»",
-                                    onRetry = { reloadSeq += 1 },
+                                    onRetry = { reloadSeq += 1; MediaContentRepository.resetRemote() },
                                 )
                             } else {
                                 LazyVerticalGrid(

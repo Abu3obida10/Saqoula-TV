@@ -65,20 +65,51 @@ object IslandFixtures {
         return out
     }
 
+    @Volatile
+    private var cachedList: List<IslandFixture> = emptyList()
+
+    @Volatile
+    private var cachedAt: Long = 0L
+
+    private val httpLock = Any()
+    private var etag: String? = null
+
+    private class Reply(val notModified: Boolean, val body: String?, val etag: String?)
+
     suspend fun load(context: Context): List<IslandFixture> {
         runCatching { DataCache.attach(context) }
-        val fresh = withContext(Dispatchers.IO) {
-            runCatching { NetGate.limit { readText(BASE_URL + FILE) } }.getOrNull()
+        val now = System.currentTimeMillis()
+        val memory = cachedList
+        if (memory.isNotEmpty() && now - cachedAt < 120_000L) return memory
+        val reply = withContext(Dispatchers.IO) {
+            runCatching { NetGate.limit { readText(BASE_URL + FILE, etag) } }.getOrNull()
         }
-        if (fresh != null) {
-            val parsed = runCatching { parse(fresh) }.getOrNull()
-            if (parsed != null && parsed.isNotEmpty()) {
-                withContext(Dispatchers.IO) { DataCache.write(FILE, fresh) }
-                return parsed
+        if (reply != null && !reply.notModified) {
+            val body = reply.body
+            if (body != null) {
+                // 0.92.3: parse fixtures.json (1.25MB) on IO - it used to parse on the main thread every 5 min.
+                val parsed = withContext(Dispatchers.IO) { runCatching { parse(body) }.getOrNull() }
+                if (parsed != null && parsed.isNotEmpty()) {
+                    withContext(Dispatchers.IO) { DataCache.write(FILE, body) }
+                    etag = reply.etag
+                    cachedList = parsed
+                    cachedAt = now
+                    return parsed
+                }
             }
         }
+        if (reply != null && reply.notModified && memory.isNotEmpty()) {
+            cachedAt = now
+            return memory
+        }
+        if (memory.isNotEmpty()) return memory
         val saved = withContext(Dispatchers.IO) { DataCache.read(FILE) } ?: return emptyList()
-        return runCatching { parse(saved) }.getOrDefault(emptyList())
+        val parsed = withContext(Dispatchers.IO) { runCatching { parse(saved) }.getOrDefault(emptyList()) }
+        if (parsed.isNotEmpty()) {
+            cachedList = parsed
+            cachedAt = now
+        }
+        return parsed
     }
 
     private fun goalsFrom(item: JSONObject): List<IslandGoal> {
@@ -120,7 +151,7 @@ object IslandFixtures {
         return null
     }
 
-    private fun readText(link: String): String? {
+    private fun readText(link: String, ifNoneMatch: String?): Reply {
         var connection: HttpURLConnection? = null
         return try {
             connection = (URL(link).openConnection() as HttpURLConnection).apply {
@@ -129,11 +160,22 @@ object IslandFixtures {
                 readTimeout = TIMEOUT_MS
                 instanceFollowRedirects = true
                 setRequestProperty("User-Agent", "SaqoulaTV")
+                setRequestProperty("Accept-Encoding", "gzip")
+                if (!ifNoneMatch.isNullOrBlank()) setRequestProperty("If-None-Match", ifNoneMatch)
             }
-            if (connection.responseCode !in 200..299) return null
-            connection.inputStream.bufferedReader().use { it.readText() }
+            val code = connection.responseCode
+            if (code == HttpURLConnection.HTTP_NOT_MODIFIED) return Reply(true, null, ifNoneMatch)
+            if (code !in 200..299) return Reply(false, null, null)
+            val encoding = connection.getHeaderField("Content-Encoding").orEmpty()
+            val stream = connection.inputStream
+            val text = if (encoding.contains("gzip", ignoreCase = true)) {
+                java.util.zip.GZIPInputStream(stream).bufferedReader().use { it.readText() }
+            } else {
+                stream.bufferedReader().use { it.readText() }
+            }
+            Reply(false, text, connection.getHeaderField("ETag"))
         } catch (error: Exception) {
-            null
+            Reply(false, null, null)
         } finally {
             connection?.disconnect()
         }

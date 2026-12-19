@@ -852,6 +852,18 @@ private fun BackdropWatermark() {
  * على اليمين، وعلى الشمال: القائمة، HDMI 1، HDMI 2، شريط الإذاعة (إذاعة القرآن + ⋮)،
  * البحث، التحديث.
  */
+/** 0.92.3: the clock ticks in its own scope so the header is not recomposed every second. */
+@Composable
+private fun HeaderClock() {
+    val tick = rememberSecondClock()
+    OneLineText(
+        text = remember(tick) { ltr(clockSecondsFormat.format(tick)) },
+        color = SoftWhite,
+        fontWeight = FontWeight.Bold,
+        size = 28.sp,
+    )
+}
+
 @Composable
 private fun HeaderBar(
     name: String,
@@ -864,7 +876,6 @@ private fun HeaderBar(
     onOpenRadios: () -> Unit,
 ) {
     val now = rememberMinuteClock()
-    val tick = rememberSecondClock()
     val today = now.toLocalDate()
     val dateLine = remember(today) {
         val gregorian = dateFormat.format(today)
@@ -890,12 +901,7 @@ private fun HeaderBar(
             // 0.91.0: عدّاد الصلاة، وبعده الساعة الكبيرة.
             PrayerCountdownBar(progress = progress)
             Spacer(Modifier.width(12.dp))
-            OneLineText(
-                text = remember(tick) { ltr(clockSecondsFormat.format(tick)) },
-                color = SoftWhite,
-                fontWeight = FontWeight.Bold,
-                size = 28.sp,
-            )
+            HeaderClock()
             Spacer(Modifier.width(12.dp))
             // الاسم (Madrid) والتاريخ — في النص، والاسم ذهبي.
             Column(modifier = Modifier.weight(1f)) {
@@ -1975,8 +1981,6 @@ private fun MarqueeNewsLine(items: List<String>, modifier: Modifier = Modifier) 
             ),
             label = "newsShift",
         )
-        val offsetX = -(shift % period)
-
         Box(
             modifier = Modifier.fillMaxSize().clipToBounds(),
             contentAlignment = Alignment.CenterStart,
@@ -1984,7 +1988,7 @@ private fun MarqueeNewsLine(items: List<String>, modifier: Modifier = Modifier) 
             Row(
                 modifier = Modifier
                     .wrapContentWidth(unbounded = true)
-                    .offset { IntOffset(offsetX.roundToInt(), 0) },
+                    .graphicsLayer { translationX = -(shift % period) },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 repeat(copies) { copy ->
@@ -2124,10 +2128,8 @@ private fun HomeMatchCard(
         // 1) 0.90.9: التاريخ الأصفر في النص من فوق (دايمًا)، وبعده العدّاد
         //    أو التايمر الأحمر؛ وتحته اسم البطولة والحالة.
         Column(modifier = Modifier.fillMaxWidth()) {
-            CardTopCenterLine(
-                date = data.topDate,
-                countdown = data.topCountdown,
-                liveTimer = data.topLiveTimer,
+            CardTopCenterLineLive(
+                data = data,
                 dateSize = 16.sp,
                 extraSize = 17.sp,
                 modifier = Modifier.fillMaxWidth(),

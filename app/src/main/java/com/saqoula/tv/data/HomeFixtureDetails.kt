@@ -62,20 +62,49 @@ object HomeFixtureDetails {
     }
 
     /** بيحمّل الملف من الشبكة (وبيكتبه في الكاش) ولو فشل بيقرا آخر نسخة محفوظة. */
+    @Volatile
+    private var cached: Map<String, HomeFixtureDetail> = emptyMap()
+
+    @Volatile
+    private var cachedAt: Long = 0L
+
+    private val httpLock = Any()
+    private var etag: String? = null
+
+    private class Reply(val notModified: Boolean, val body: String?, val etag: String?)
+
+    // 0.92.3: memory cache + ETag - the 1.25MB file is not downloaded and parsed on every Home open.
     suspend fun load(): Map<String, HomeFixtureDetail> {
-        val fresh = withContext(Dispatchers.IO) {
-            runCatching { NetGate.limit { readText(BASE_URL + FILE) } }.getOrNull()
+        val now = System.currentTimeMillis()
+        val memory = cached
+        if (memory.isNotEmpty() && now - cachedAt < 120_000L) return memory
+        val reply = withContext(Dispatchers.IO) {
+            runCatching { NetGate.limit { readText(BASE_URL + FILE, etag) } }.getOrNull()
         }
+        if (reply != null && reply.notModified && memory.isNotEmpty()) {
+            cachedAt = now
+            return memory
+        }
+        val fresh = if (reply != null && !reply.notModified) reply.body else null
         if (fresh != null) {
-            val parsed = runCatching { from(fresh) }.getOrNull()
+            val parsed = withContext(Dispatchers.IO) { runCatching { from(fresh) }.getOrNull() }
             if (parsed != null && parsed.isNotEmpty()) {
                 withContext(Dispatchers.IO) { DataCache.write(FILE, fresh) }
+                etag = reply?.etag
+                cached = parsed
+                cachedAt = now
                 return parsed
             }
         }
         DataCache.markFailed()
+        if (memory.isNotEmpty()) return memory
         val saved = withContext(Dispatchers.IO) { DataCache.read(FILE) } ?: return emptyMap()
-        return runCatching { from(saved) }.getOrDefault(emptyMap())
+        val parsed = withContext(Dispatchers.IO) { runCatching { from(saved) }.getOrDefault(emptyMap()) }
+        if (parsed.isNotEmpty()) {
+            cached = parsed
+            cachedAt = now
+        }
+        return parsed
     }
 
     private fun goalsFrom(item: JSONObject): List<MatchGoal> {
@@ -128,23 +157,31 @@ object HomeFixtureDetails {
         }
     }
 
-    private suspend fun readText(link: String): String? = withContext(Dispatchers.IO) {
+    private fun readText(link: String, ifNoneMatch: String?): Reply {
         var connection: HttpURLConnection? = null
-        try {
+        return try {
             connection = (URL(link).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = TIMEOUT_MS
                 readTimeout = TIMEOUT_MS
                 setRequestProperty("Cache-Control", "no-cache")
                 setRequestProperty("User-Agent", "SaqoulaTV")
+                setRequestProperty("Accept-Encoding", "gzip")
+                if (!ifNoneMatch.isNullOrBlank()) setRequestProperty("If-None-Match", ifNoneMatch)
             }
-            if (connection.responseCode !in 200..299) {
-                null
+            val code = connection.responseCode
+            if (code == HttpURLConnection.HTTP_NOT_MODIFIED) return Reply(true, null, ifNoneMatch)
+            if (code !in 200..299) return Reply(false, null, null)
+            val encoding = connection.getHeaderField("Content-Encoding").orEmpty()
+            val stream = connection.inputStream
+            val text = if (encoding.contains("gzip", ignoreCase = true)) {
+                java.util.zip.GZIPInputStream(stream).bufferedReader().use { it.readText() }
             } else {
-                connection.inputStream.bufferedReader().use { it.readText() }
+                stream.bufferedReader().use { it.readText() }
             }
+            Reply(false, text, connection.getHeaderField("ETag"))
         } catch (error: Exception) {
-            null
+            Reply(false, null, null)
         } finally {
             connection?.disconnect()
         }

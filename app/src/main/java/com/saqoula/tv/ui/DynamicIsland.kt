@@ -71,7 +71,9 @@ import com.saqoula.tv.ui.theme.Gold
 import com.saqoula.tv.ui.theme.Live
 import java.time.LocalDate
 import java.time.LocalDateTime
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /** 0.90.53: هوية الجزيرة — خلفية داكنة شفافة (#0E1626) وحد ذهبي رفيع ونص فاتح. */
 private val IslandNavy = Color(0xFF0E1626)
@@ -264,16 +266,19 @@ private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
     }
 
     LaunchedEffect(now, fixtures, ticks, events, prayer) {
-        alerts = IslandEngine.alerts(
-            context = app,
-            now = now,
-            fixtures = fixtures,
-            ticks = ticks.values.toList(),
-            prayer = prayer,
-            weather = weather,
-            events = events,
-            weatherUntil = weatherUntil,
-        )
+        // 0.92.3: computing alerts walks every fixture and parses kickoff times - keep it off the main thread.
+        alerts = withContext(Dispatchers.Default) {
+            IslandEngine.alerts(
+                context = app,
+                now = now,
+                fixtures = fixtures,
+                ticks = ticks.values.toList(),
+                prayer = prayer,
+                weather = weather,
+                events = events,
+                weatherUntil = weatherUntil,
+            )
+        }
     }
 
     return alerts

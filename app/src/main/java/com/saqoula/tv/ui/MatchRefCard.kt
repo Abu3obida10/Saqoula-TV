@@ -125,6 +125,12 @@ internal data class RefCardData(
     val topCountdown: String? = null,
     /** 0.90.9: تايمر أحمر للدقيقة الحية وقت المباراة «23'». */
     val topLiveTimer: String? = null,
+    /** 0.92.3: kickoff millis - the countdown runs in a tiny composable of its own. */
+    val kickoffMs: Long? = null,
+    /** 0.92.3: the match is live now (red timer). */
+    val liveNow: Boolean = false,
+    /** 0.92.3: the countdown is running (kickoff within two hours). */
+    val countdownActive: Boolean = false,
 )
 
 // ------------------------------------------------------------------
@@ -174,25 +180,7 @@ internal fun RefMatchCard(
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.End,
             )
-            val topExtra = data.topLiveTimer?.takeIf { it.isNotBlank() }
-                ?: data.topCountdown?.takeIf { it.isNotBlank() }
-            if (topExtra != null) {
-                RefLine(
-                    text = topExtra,
-                    color = if (!data.topLiveTimer.isNullOrBlank()) Live else Gold,
-                    size = RefDetailSize,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.End,
-                )
-            } else {
-                RefLine(
-                    text = data.stateLabel,
-                    color = data.stateColor,
-                    size = RefDetailSize,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.End,
-                )
-            }
+            RefTopState(data)
         }
 
         // 2) الشعارات والأسماء والنتيجة.
@@ -267,6 +255,62 @@ internal fun RefMatchCard(
 }
 
 /** 0.90.43: شارة القناة داخل الكارت — رسمة غير قابلة للفوكس عشان الكارت يفضل عنصر فوكس واحد. */
+/** 0.92.3: the top-line state ticks once a second in its own restartable scope. */
+@Composable
+private fun RefTopState(data: RefCardData) {
+    val active = data.countdownActive || data.liveNow
+    val nowMs = rememberRefNow(active, data.kickoffMs, data.liveNow, data.topLiveTimer, data.stateLabel)
+    val liveTimer = data.topLiveTimer?.takeIf { it.isNotBlank() }
+    val countdown = if (data.countdownActive) {
+        refTopCountdown(data.kickoffMs, nowMs)?.takeIf { it.isNotBlank() }
+    } else {
+        data.topCountdown?.takeIf { it.isNotBlank() }
+    }
+    val topExtra = liveTimer ?: countdown
+    if (topExtra != null) {
+        RefLine(
+            text = topExtra,
+            color = if (liveTimer != null) Live else Gold,
+            size = RefDetailSize,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+        )
+    } else {
+        RefLine(
+            text = data.stateLabel,
+            color = data.stateColor,
+            size = RefDetailSize,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+        )
+    }
+}
+
+/** 0.92.3: home card top line - the countdown ticks here alone instead of the whole Home screen. */
+@Composable
+internal fun CardTopCenterLineLive(
+    data: RefCardData,
+    dateSize: TextUnit,
+    extraSize: TextUnit,
+    modifier: Modifier = Modifier,
+) {
+    val active = data.countdownActive || data.liveNow
+    val nowMs = rememberRefNow(active, data.kickoffMs, data.liveNow, data.topLiveTimer, data.stateLabel)
+    val countdown = if (data.countdownActive) {
+        refTopCountdown(data.kickoffMs, nowMs)?.takeIf { it.isNotBlank() }
+    } else {
+        data.topCountdown?.takeIf { it.isNotBlank() }
+    }
+    CardTopCenterLine(
+        date = data.topDate,
+        countdown = countdown,
+        liveTimer = data.topLiveTimer,
+        dateSize = dateSize,
+        extraSize = extraSize,
+        modifier = modifier,
+    )
+}
+
 @Composable
 private fun CardChannelBadge(name: String?, nameEn: String?) {
     val label = channelArabicLabel(name) ?: cleanName(nameEn) ?: return
@@ -633,15 +677,7 @@ internal fun refCardForFixture(
         listOf(fixture.homeAr, fixture.home),
         listOf(fixture.awayAr, fixture.away),
     )
-    val nowMs = rememberRefNow(
-        live || soon || tick?.isLive == true,
-        fixture.gameId,
-        fixture.status,
-        fixture.gameTime,
-        fixture.kickoff,
-        tick?.minute,
-        tick?.statusGroup,
-    )
+    val nowMs = System.currentTimeMillis()
     val baseFinished = fixture.status.equals("finished", ignoreCase = true)
     val rawOverlay = tick?.overlay(fixture.homeScore, fixture.awayScore, nowMs)
     // 0.90.9: مباراة خلصت ما يرجّعهاش تيك جاري لـ«بين الشوطين» — النهاية من المصدر الأحدث.
@@ -724,6 +760,9 @@ internal fun refCardForFixture(
         topDate = refTopDate(kickoffMs),
         topCountdown = if (!liveNow && !finishedNow) refTopCountdown(kickoffMs, nowMs) else null,
         topLiveTimer = if (liveNow) liveTimerText else null,
+        kickoffMs = kickoffMs,
+        liveNow = liveNow,
+        countdownActive = !liveNow && !finishedNow && soon,
     )
 }
 
@@ -746,16 +785,7 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         listOf(match.homeNameAr, match.home),
         listOf(match.awayNameAr, match.away),
     )
-    val nowMs = rememberRefNow(
-        live || soon || tick?.isLive == true,
-        match.home,
-        match.away,
-        match.status,
-        match.minute,
-        match.kickoff,
-        tick?.minute,
-        tick?.statusGroup,
-    )
+    val nowMs = System.currentTimeMillis()
     val rawOverlay = tick?.overlay(match.homeScore, match.awayScore, nowMs)
     // 0.90.9: مباراة خلصت ما يرجّعهاش تيك جاري لـ«بين الشوطين» — النهاية من المصدر الأحدث.
     val overlay = if (finished && rawOverlay?.live == true) null else rawOverlay
@@ -825,6 +855,9 @@ internal fun refCardForFollowed(match: ClubMatch, photos: Map<String, String>): 
         topDate = refTopDate(kickoffMs),
         topCountdown = if (!liveNow && !finishedNow) refTopCountdown(kickoffMs, nowMs) else null,
         topLiveTimer = if (liveNow) liveTimerText else null,
+        kickoffMs = kickoffMs,
+        liveNow = liveNow,
+        countdownActive = !liveNow && !finishedNow && soon,
     )
 }
 

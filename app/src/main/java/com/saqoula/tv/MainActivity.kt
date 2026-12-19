@@ -726,13 +726,6 @@ private fun SaqoulaApp() {
     }
     var matches by remember { mutableStateOf(SeedRepository.matches(context)) }
     // 0.90.9: نبضة كل دقيقة عشان الحالة والنتيجة تتحدث على الكارت.
-    var minuteTick by remember { mutableStateOf(0) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(60_000L)
-            minuteTick += 1
-        }
-    }
     // 0.55.0: قايمة «كل المباريات» — كارت الرئيسية بيفتح منها الصفحة الكاملة لو لقى مباراة مطابقة.
     var fixtures by remember { mutableStateOf<List<Fixture>>(emptyList()) }
     val reducedMotion = LocalReducedMotion.current
@@ -746,10 +739,10 @@ private fun SaqoulaApp() {
 
     // نسخة واحدة من قايمة المباريات بتتقرا من الشبكة مرة واحدة وبتتشارك بين الشاشات.
     // 0.25.0: المفتاح فيه RefreshBus.tick عشان زرار «تحديث» يجبر تنزيل جديد للمباريات.
-    LaunchedEffect(RefreshBus.tick, minuteTick) {
+    LaunchedEffect(RefreshBus.tick) {
         val fresh = RemoteData.matches()
         if (!fresh.isNullOrEmpty()) {
-            matches = fresh
+            if (fresh != matches) matches = fresh
             // تنضيف تنبيهات المباريات: اللي فات أو اتلغى بيتشال، واللي جاي بيتجدول تاني.
             MatchAlerts.reconcile(context, fresh)
         } else {
@@ -758,9 +751,9 @@ private fun SaqoulaApp() {
     }
 
     // 0.55.0: نفس قايمة fixtures.json اللي صفحة FixtureDetails بتقرا منها.
-    LaunchedEffect(RefreshBus.tick, minuteTick) {
+    LaunchedEffect(RefreshBus.tick) {
         val freshFixtures = RemoteData.fixtures()
-        if (!freshFixtures.isNullOrEmpty()) fixtures = freshFixtures
+        if (!freshFixtures.isNullOrEmpty() && freshFixtures != fixtures) fixtures = freshFixtures
     }
 
     // 0.91.x: الدمج بقى على Dispatchers.Default بفهرس للتاريخ — قبل كده كان

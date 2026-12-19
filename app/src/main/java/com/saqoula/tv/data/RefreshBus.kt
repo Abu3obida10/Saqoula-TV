@@ -1,5 +1,7 @@
 package com.saqoula.tv.data
 
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,12 +21,19 @@ object RefreshBus {
     var working by mutableStateOf(false)
         private set
 
-    fun request() {
+    private val main = Handler(Looper.getMainLooper())
+
+    private fun onMain(block: () -> Unit) {
+        if (Looper.myLooper() == Looper.getMainLooper()) block() else main.post(block)
+    }
+
+    // 0.92.3: also called from the background seeds - state changes on the main thread only.
+    fun request() = onMain {
         tick += 1
         working = true
     }
 
-    fun done() {
+    fun done() = onMain {
         working = false
     }
 }
