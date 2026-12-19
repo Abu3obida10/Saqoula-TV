@@ -61,6 +61,7 @@ import com.saqoula.tv.data.AppPrefs
 import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.HdmiAppsStore
+import com.saqoula.tv.data.IslandSettings
 import com.saqoula.tv.data.IslandTestAlert
 import com.saqoula.tv.data.MediaLibrary
 import com.saqoula.tv.data.PrayerSettings
@@ -131,6 +132,7 @@ fun SettingsScreen(
             "prayer_settings" -> "الإعدادات › إعدادات الصلوات"
             "home" -> "الإعدادات › الشاشة الرئيسية"
             "hdmi" -> "الإعدادات › HDMI"
+            "island" -> "الإعدادات › الجزيرة الديناميكية"
             "alerts" -> "الإعدادات › التنبيهات"
             "update" -> "الإعدادات › التحديث"
             else -> "الإعدادات › عن التطبيق"
@@ -142,6 +144,7 @@ fun SettingsScreen(
         when (destination) {
             "main" -> onBack()
             "prayer_settings" -> destination = "prayer"
+            "island" -> destination = "home"
             "hdmi" -> destination = "home"
             else -> destination = "main"
         }
@@ -162,8 +165,14 @@ fun SettingsScreen(
             onBack = { destination = "main" },
             onOpenIptv = onOpenIptv,
             onOpenHomeSetup = onOpenHomeSetup,
-            onOpenIslandTest = onOpenIslandTest,
+            onOpenIslandSettings = { destination = "island" },
             onOpenHdmi = { destination = "hdmi" },
+        )
+        "island" -> IslandSubScreen(
+            note = note,
+            onNote = onNote,
+            onBack = { destination = "home" },
+            onOpenIslandTest = onOpenIslandTest,
         )
         "hdmi" -> HdmiSubScreen(
             note = note,
@@ -618,7 +627,7 @@ private fun HomeSubScreen(
     onBack: () -> Unit,
     onOpenIptv: () -> Unit,
     onOpenHomeSetup: () -> Unit,
-    onOpenIslandTest: () -> Unit,
+    onOpenIslandSettings: () -> Unit,
     onOpenHdmi: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -940,6 +949,13 @@ private fun HomeSubScreen(
                 }
 
                 item(key = "island_header") { GroupLabel("الجزيرة الديناميكية") }
+                item(key = "island_settings") {
+                    SectionNavRow(
+                        title = "إعدادات الجزيرة الديناميكية",
+                        hint = "مدة الظهور " + IslandSettings.state.seconds + " ثواني · الحجم · شكل البيل",
+                        onClick = onOpenIslandSettings,
+                    )
+                }
                 item(key = "island_status") {
                     val accessibility = HomeLauncher.accessibilityActive
                     val overlayAllowed = HomeLauncher.overlayAllowed
@@ -952,6 +968,110 @@ private fun HomeSubScreen(
                         },
                     )
                 }
+
+                item(key = "hdmi_entry") {
+                    SectionNavRow(
+                        title = "HDMI 1 و2",
+                        hint = "اختار التطبيق اللي يفتح مع كل مدخل والتجربة",
+                        onClick = onOpenHdmi,
+                    )
+                }
+
+                item(key = "home_setup") {
+                    SectionNavRow(
+                        title = "إعدادات الشاشة الرئيسية",
+                        hint = "Espi TV لانشر التلفزيون والرجوع للنظام",
+                        onClick = onOpenHomeSetup,
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ----------------------------------------------------------------------
+// 2أ) الجزيرة الديناميكية — المدة (3–5 ثواني) والحجم وشفافية الخلفية
+// ----------------------------------------------------------------------
+
+@Composable
+private fun IslandSubScreen(
+    note: String?,
+    onNote: (String?) -> Unit,
+    onBack: () -> Unit,
+    onOpenIslandTest: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val prefs = IslandSettings.state
+    val firstFocus = rememberInitialFocus()
+    val listState = rememberLazyListState()
+    rememberTvListFocus(listState)
+
+    GradientBackdrop {
+        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+            SubHeader(title = "الجزيرة الديناميكية", note = note, onBack = onBack)
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                contentPadding = PaddingValues(top = 4.dp, bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(SaqoulaSpace.S4),
+            ) {
+                item(key = "island_duration_header") { GroupLabel("مدة الظهور") }
+                item(key = "island_duration_hint") {
+                    SimpleRow(
+                        title = "مدة الجزيرة",
+                        value = prefs.seconds.toString() + " ثواني",
+                        hint = "نفس المدة للتنبيه العادي وهدف المباراة اللايف — من 3 لـ5 ثواني",
+                    )
+                }
+                items(IslandSettings.SECONDS_OPTIONS, key = { seconds -> "island_sec_" + seconds }) { seconds ->
+                    SelectRow(
+                        label = seconds.toString() + " ثواني",
+                        selected = prefs.seconds == seconds,
+                        modifier = if (seconds == IslandSettings.SECONDS_OPTIONS.first()) {
+                            Modifier.focusRequester(firstFocus)
+                        } else {
+                            Modifier
+                        },
+                        onClick = {
+                            IslandSettings.setSeconds(context, seconds)
+                            onNote("مدة الجزيرة بقت " + seconds + " ثواني")
+                        },
+                    )
+                }
+
+                item(key = "island_size_header") { GroupLabel("الحجم") }
+                items(IslandSettings.SIZE_OPTIONS, key = { option -> "island_size_" + option.first }) { option ->
+                    SelectRow(
+                        label = option.second,
+                        selected = prefs.size == option.first,
+                        onClick = {
+                            IslandSettings.setSize(context, option.first)
+                            onNote("حجم الجزيرة بقى " + option.second)
+                        },
+                    )
+                }
+
+                item(key = "island_bg_header") { GroupLabel("شفافية الخلفية") }
+                items(IslandSettings.BACKGROUND_OPTIONS, key = { option -> "island_bg_" + option.first }) { option ->
+                    SelectRow(
+                        label = option.second,
+                        selected = prefs.background == option.first,
+                        onClick = {
+                            IslandSettings.setBackground(context, option.first)
+                            onNote("خلفية الجزيرة بقت " + option.second)
+                        },
+                    )
+                }
+
+                item(key = "island_look_hint") {
+                    SimpleRow(
+                        title = "شكل الجزيرة",
+                        hint = "بيل بحواف دايرة كاملة، خلفية داكنة شفافة، حد ذهبي رفيع، صور اللاعبين دائرية، والدقيقة بالأحمر",
+                    )
+                }
+
+                item(key = "island_test_header") { GroupLabel("تجربة") }
                 item(key = "island_test") {
                     SimpleRow(
                         title = "تجربة الجزيرة 45 ثانية",
@@ -980,22 +1100,6 @@ private fun HomeSubScreen(
                     SimpleRow(
                         title = "تفعيل إمكانية الدخول",
                         onClick = { HomeLauncher.requestAccessibility(context) },
-                    )
-                }
-
-                item(key = "hdmi_entry") {
-                    SectionNavRow(
-                        title = "HDMI 1 و2",
-                        hint = "اختار التطبيق اللي يفتح مع كل مدخل والتجربة",
-                        onClick = onOpenHdmi,
-                    )
-                }
-
-                item(key = "home_setup") {
-                    SectionNavRow(
-                        title = "إعدادات الشاشة الرئيسية",
-                        hint = "Espi TV لانشر التلفزيون والرجوع للنظام",
-                        onClick = onOpenHomeSetup,
                     )
                 }
             }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -51,11 +53,13 @@ import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.IslandAlert
+import com.saqoula.tv.data.IslandCore
 import com.saqoula.tv.data.IslandEngine
 import com.saqoula.tv.data.IslandFixture
 import com.saqoula.tv.data.IslandFixtures
 import com.saqoula.tv.data.IslandKind
 import com.saqoula.tv.data.IslandPresenter
+import com.saqoula.tv.data.IslandSettings
 import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.SaqoulaSettings
@@ -64,46 +68,36 @@ import com.saqoula.tv.data.WeatherRepository
 import com.saqoula.tv.image.RemoteImage
 import com.saqoula.tv.net.RemoteData
 import com.saqoula.tv.ui.theme.Gold
+import com.saqoula.tv.ui.theme.Live
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 
-/** خلفية الجزيرة الداكنة — نفس درجة المواصفة #0E1626. */
+/** 0.90.53: هوية الجزيرة — خلفية داكنة شفافة (#0E1626) وحد ذهبي رفيع ونص فاتح. */
 private val IslandNavy = Color(0xFF0E1626)
 private val IslandInk = Color(0xFFF5F1E6)
+private val IslandAvatarBg = Color(0xFF1B2638)
 
 /**
  * 0.65.0: الجزيرة بقت بيل صغير في وسط أعلى الشاشة (زي Dynamic Island في iOS):
  * أقصى عرض 560dp أو 34% من عرض الشاشة أيهما أصغر، وارتفاع 48dp (58dp لحدث لايف)،
- * والحواف الدائرية = نصف الارتفاع، ونص واحد 14sp بسطر واحد وellipsis.
+ * والحواف الدائرية = نصف الارتفاع.
  *
- * بتظهر 6 ثواني لما ييجي حدث جديد وبعدها تختفي (انزلاق لأعلى + fade 300ms)،
- * وبترجع تاني لما ييجي حدث جديد. لو المستخدم وقّف عليها بالريموت بتفضل مفتوحة
- * لحد ما يسيبها. ولما مفيش حالة مفيش أي أثر ليها ولا مساحة محجوزة.
+ * 0.90.53: المدة بقت من إعدادات «الجزيرة الديناميكية» (3–5 ثواني، افتراضي 5) —
+ * نفس المفتاح للتنبيه العادي وللهدف اللايف. الشكل: حواف دايرة كاملة، خلفية داكنة
+ * شفافة، حد ذهبي رفيع، صور لاعبين دائرية، اسم الهداف + الدقيقة بالأحمر + النتيجة
+ * في كبسولة ذهبية + الاسيست في سطر تاني، وAutoSize من غير أي قص.
  */
 private val IslandMaxWidth = 560.dp
 private val IslandWidthFraction = 0.34f
-private val IslandHeightSmall = 48.dp
-private val IslandHeightLive = 58.dp
 private val IslandTopGap = 6.dp
 private val IslandLogoSize = 20.dp
 private val IslandMarkSize = 18.dp
+private val IslandAvatarSize = 22.dp
 
 /** طبقة الجزيرة فوق كل حاجة في أي شاشة (overlay مش بياخد مساحة). */
 const val ISLAND_Z_INDEX = 60f
 
-/** مدة ظهور الحدث: 6 ثواني افتراضيًا، وبتتقرا من إعدادات «الجزيرة الديناميكية». */
-private const val SHOW_DEFAULT_SECONDS = 6
-private const val ISLAND_PREFS = "saqoula_island"
-private const val ISLAND_SECONDS_KEY = "seconds"
-
-private fun showMillis(context: Context): Long {
-    val seconds = runCatching {
-        context.getSharedPreferences(ISLAND_PREFS, Context.MODE_PRIVATE)
-            .getInt(ISLAND_SECONDS_KEY, SHOW_DEFAULT_SECONDS)
-    }.getOrDefault(SHOW_DEFAULT_SECONDS)
-    return seconds.coerceIn(3, 30).toLong() * 1_000L
-}
 private const val TICK_MS = 60_000L
 private const val PRESENTER_TICK_MS = 1_000L
 private const val FIXTURES_REFRESH_MS = 5 * 60_000L
@@ -114,8 +108,9 @@ private const val PRAYER_REFRESH_MS = 30 * 60_000L
 /**
  * الجزيرة الديناميكية: بيل عائم صغير في وسط أعلى الشاشة فوق أي شاشة.
  *
- * بتتحسب كل دقيقة من IslandEngine (مع تيك داخلي كل ثانية للتقليب)، وبتظهر 6 ثواني
- * على كل تنبيه جديد وبس. الفوكس عليها بيفتح صفحة المباراة/التشكيل/الأذان/تفاصيل الطقس.
+ * بتتحسب كل دقيقة من IslandEngine (مع تيك داخلي كل ثانية للتقليب)، وبتظهر مدة
+ * إعدادات الجزيرة (3–5 ثواني) على كل تنبيه جديد وبس. الفوكس عليها بيفتح صفحة
+ * المباراة/التشكيل/الأذان/تفاصيل الطقس.
  */
 @Composable
 fun SaqoulaIsland(
@@ -129,17 +124,18 @@ fun SaqoulaIsland(
     var shown by remember { mutableStateOf<IslandAlert?>(null) }
     var visible by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
-    val dwellMs = remember { showMillis(context.applicationContext) }
+    // 0.90.53: مدة الظهور من الإعدادات (3–5 ثواني) — بتتحدث فورًا من غير إعادة تشغيل.
+    val dwellMs = IslandSettings.state.dwellMs
+    val latestDwell by rememberUpdatedState(dwellMs)
     var weatherMarkedFor by remember { mutableStateOf<String?>(null) }
 
-    // المخرج بيتحدّث كل ثانية عشان التقليب والاختفاء بعد dwell والحدث اللايف اللي بيفضل 45 ثانية.
-    // 0.90.29: بيقف وهو في الخلفية.
+    // المخرج بيتحدّث كل ثانية عشان التقليب والاختفاء بعد dwell. بيقف وهو في الخلفية.
     val appActive by LiveTicks.foreground.collectAsState()
     LaunchedEffect(appActive) {
         if (!appActive) return@LaunchedEffect
         while (true) {
             val nowMs = System.currentTimeMillis()
-            presenter.update(latestAlerts, nowMs, dwellMs)
+            presenter.update(latestAlerts, nowMs, latestDwell)
             shown = presenter.current
             visible = presenter.visible
             val current = shown
@@ -157,14 +153,14 @@ fun SaqoulaIsland(
     }
 
     // التنبيهات الجديدة تظهر فورًا من غير انتظار التيك.
-    LaunchedEffect(alerts) {
+    LaunchedEffect(alerts, dwellMs) {
         presenter.update(alerts, System.currentTimeMillis(), dwellMs)
         shown = presenter.current
         visible = presenter.visible
     }
 
     // الفوكس على الجزيرة بيخليها مفتوحة لحد ما يسيبها.
-    LaunchedEffect(focused) {
+    LaunchedEffect(focused, dwellMs) {
         presenter.onFocus(focused)
         presenter.update(latestAlerts, System.currentTimeMillis(), dwellMs)
         shown = presenter.current
@@ -283,7 +279,7 @@ private fun rememberIslandAlerts(context: Context): List<IslandAlert> {
     return alerts
 }
 
-/** البيل الصغير: خلفية داكنة، إطار ذهبي، وسطر واحد بس. */
+/** 0.90.53: البيل — حواف دايرة كاملة، خلفية داكنة شفافة، حد ذهبي رفيع، من غير قص. */
 @Composable
 private fun IslandPill(
     alert: IslandAlert,
@@ -292,12 +288,14 @@ private fun IslandPill(
     onOpen: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
+    val prefs = IslandSettings.state
+    val scale = prefs.scale
     val live = alert.kind == IslandKind.GOAL || alert.kind == IslandKind.SUBSTITUTION
-    val height = if (live) IslandHeightLive else IslandHeightSmall
+    val height = (if (live) IslandSettings.HEIGHT_LIVE_DP else IslandSettings.HEIGHT_SMALL_DP).dp * scale
     val shape = RoundedCornerShape(height / 2)
     val glow = if (focused) Gold.copy(alpha = 0.55f) else Gold.copy(alpha = 0.16f)
-    val borderColor = if (focused) Gold else Gold.copy(alpha = 0.5f)
-    val line = ltrNumbersIn(listOfNotNull(alert.title, alert.detail).joinToString(" · "))
+    val borderColor = if (focused) Gold else Gold.copy(alpha = 0.55f)
+    val background = IslandNavy.copy(alpha = prefs.backgroundAlpha)
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Row(
@@ -312,48 +310,56 @@ private fun IslandPill(
                     spotColor = glow,
                 )
                 .clip(shape)
-                .background(IslandNavy)
+                .background(background)
                 .border(width = if (focused) 2.dp else 1.dp, color = borderColor, shape = shape)
                 .onFocusChanged {
                     focused = it.isFocused
                     onFocusChange(it.isFocused)
                 }
                 .clickable(onClick = onOpen)
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 10.dp * scale),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp * scale),
         ) {
-            IslandMark(alert)
+            IslandMark(alert = alert, scale = scale)
 
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                AutoFitIslandLine(text = line)
+                if (live && alert.detail.orEmpty().isNotBlank()) {
+                    IslandLiveLines(alert = alert, scale = scale)
+                } else {
+                    IslandSingleLine(alert = alert, scale = scale)
+                }
             }
 
-            val score = alert.score
-            if (score != null) {
-                Text(
-                    text = ltr(score),
-                    color = Gold,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    softWrap = false,
-                )
+            val score = alert.score?.trim().orEmpty()
+            if (score.isNotEmpty()) {
+                IslandScoreBadge(score = score, scale = scale)
             }
         }
     }
 }
 
-/** الأيقونة على اليمين: شعارين 20dp، أو صور اللاعبين، وإلا أيقونة الحالة 18dp. */
+/** الصور الدائرية: صور اللاعبين أو شعارات الفريقين، وإلا أيقونة الحالة. */
 @Composable
-private fun IslandMark(alert: IslandAlert) {
+private fun IslandMark(alert: IslandAlert, scale: Float) {
     val people = alert.kind == IslandKind.GOAL || alert.kind == IslandKind.SUBSTITUTION
     if (people && (alert.player != null || alert.partner != null)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            Avatar(photo = alert.playerPhoto, letter = alert.player.orEmpty())
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            IslandAvatar(
+                url = alert.playerPhoto,
+                letter = alert.player.orEmpty(),
+                size = IslandAvatarSize * scale,
+            )
             val partner = alert.partner
             if (partner != null) {
-                Avatar(photo = alert.partnerPhoto, letter = partner)
+                IslandAvatar(
+                    url = alert.partnerPhoto,
+                    letter = partner,
+                    size = IslandAvatarSize * scale,
+                )
             }
         }
         return
@@ -361,21 +367,31 @@ private fun IslandMark(alert: IslandAlert) {
     if (alert.homeLogo != null || alert.awayLogo != null) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            RemoteImage(url = alert.homeLogo, size = IslandLogoSize, letter = alert.title.take(1))
-            RemoteImage(url = alert.awayLogo, size = IslandLogoSize, letter = alert.title.take(1))
+            IslandAvatar(
+                url = alert.homeLogo,
+                letter = alert.title.take(1),
+                size = IslandLogoSize * scale,
+            )
+            if (alert.awayLogo != null) {
+                IslandAvatar(
+                    url = alert.awayLogo,
+                    letter = alert.title.take(1),
+                    size = IslandLogoSize * scale,
+                )
+            }
         }
         return
     }
     Box(
-        modifier = Modifier.size(IslandMarkSize),
+        modifier = Modifier.size(IslandMarkSize * scale),
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = alert.player?.take(1) ?: markOf(alert),
+            text = markOf(alert),
             color = Gold,
-            fontSize = 13.sp,
+            fontSize = (13f * scale).sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             softWrap = false,
@@ -383,46 +399,143 @@ private fun IslandMark(alert: IslandAlert) {
     }
 }
 
+/** صورة لاعب/شعار في دايرة كاملة بإطار ذهبي رفيع. */
 @Composable
-private fun Avatar(photo: String?, letter: String) {
-    RemoteImage(url = photo, size = IslandLogoSize, letter = letter)
+private fun IslandAvatar(url: String?, letter: String, size: Dp) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(IslandAvatarBg)
+            .border(1.dp, Gold.copy(alpha = 0.6f), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        RemoteImage(url = url, size = size, letter = letter)
+    }
+}
+
+/** النتيجة في كبسولة ذهبية صغيرة. */
+@Composable
+private fun IslandScoreBadge(score: String, scale: Float) {
+    val shape = RoundedCornerShape(percent = 50)
+    Box(
+        modifier = Modifier
+            .clip(shape)
+            .background(Gold.copy(alpha = 0.16f))
+            .border(1.dp, Gold.copy(alpha = 0.55f), shape)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = ltr(score),
+            color = Gold,
+            fontSize = (13f * scale).sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+/** حدث لايف: سطر الهداف + الدقيقة الحمرا، وسطر الفريق + الاسيست — الاتنين AutoSize. */
+@Composable
+private fun IslandLiveLines(alert: IslandAlert, scale: Float) {
+    val (head, minute) = IslandCore.splitTitleMinute(alert.title)
+    val detail = ltrNumbersIn(alert.detail.orEmpty().trim())
+    Column {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            AutoFitIslandText(
+                text = ltrNumbersIn(head),
+                color = IslandInk,
+                maxSp = 15f * scale,
+                minSp = 9.5f * scale,
+                weight = FontWeight.Bold,
+                modifier = Modifier.weight(1f),
+            )
+            if (minute != null) {
+                Text(
+                    text = ltrNumbersIn(minute),
+                    color = Live,
+                    fontSize = (12.5f * scale).sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
+        if (detail.isNotEmpty()) {
+            AutoFitIslandText(
+                text = detail,
+                color = IslandInk.copy(alpha = 0.78f),
+                maxSp = 11.5f * scale,
+                minSp = 8.5f * scale,
+                weight = FontWeight.Medium,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+/** باقي التنبيهات: سطر واحد AutoSize. */
+@Composable
+private fun IslandSingleLine(alert: IslandAlert, scale: Float) {
+    val line = ltrNumbersIn(listOfNotNull(alert.title, alert.detail).joinToString(" · ").trim())
+    AutoFitIslandText(
+        text = line,
+        color = IslandInk,
+        maxSp = 15f * scale,
+        minSp = 9f * scale,
+        weight = FontWeight.SemiBold,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 /**
  * 0.90.24: سطر واحد بيصغّر خطه لوحده (AutoSize) لحد ما النص يدخل كامل — مفيش
- * ellipsis ولا قطع. بيبدأ من 15sp وينزل لحد 9sp بس لما النص يطول.
+ * ellipsis ولا قطع. بيبدأ من maxSp وينزل لحد minSp بس لما النص يطول.
  */
 @Composable
-private fun AutoFitIslandLine(text: String) {
+private fun AutoFitIslandText(
+    text: String,
+    color: Color,
+    maxSp: Float,
+    minSp: Float,
+    weight: FontWeight,
+    modifier: Modifier = Modifier,
+) {
     val shown = text.trim()
     if (shown.isEmpty()) return
     val measurer = rememberTextMeasurer()
     val baseStyle = LocalTextStyle.current
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier = modifier) {
         val maxWidthPx = constraints.maxWidth
-        val fitted = remember(shown, maxWidthPx, baseStyle) {
+        val fitted = remember(shown, maxWidthPx, baseStyle, maxSp, minSp, weight) {
             if (maxWidthPx <= 0 || maxWidthPx == Int.MAX_VALUE) {
-                15f
+                maxSp
             } else {
-                var size = 15f
-                while (size > 9f) {
+                var size = maxSp
+                while (size > minSp) {
                     val width = measurer.measure(
                         text = shown,
-                        style = baseStyle.copy(fontSize = size.sp, fontWeight = FontWeight.SemiBold),
+                        style = baseStyle.copy(fontSize = size.sp, fontWeight = weight),
                         maxLines = 1,
                         softWrap = false,
                     ).size.width
                     if (width <= maxWidthPx) break
                     size -= 0.5f
                 }
-                size.coerceAtLeast(9f)
+                size.coerceAtLeast(minSp)
             }
         }
         Text(
             text = shown,
-            color = IslandInk,
+            color = color,
             fontSize = fitted.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = weight,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Clip,

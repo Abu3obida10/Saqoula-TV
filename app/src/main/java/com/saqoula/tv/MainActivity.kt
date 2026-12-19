@@ -77,6 +77,7 @@ import com.saqoula.tv.data.DataCache
 import com.saqoula.tv.data.FavoritesRepository
 import com.saqoula.tv.data.HdmiAppsStore
 import com.saqoula.tv.data.HomeAppsStore
+import com.saqoula.tv.data.IslandSettings
 import com.saqoula.tv.data.Fixture
 import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.PrayerSettings
@@ -463,6 +464,7 @@ class MainActivity : ComponentActivity() {
         }
         // الإعدادات والمفضلة والثيم والخط بتتقرأ قبل أول رسم عشان كل حاجة تبقى جاهزة.
         SaqoulaSettings.load(this)
+        IslandSettings.load(this)
         ScreenZoom.load(this)
         SaqoulaLook.load(this)
         FavoritesRepository.load(this)

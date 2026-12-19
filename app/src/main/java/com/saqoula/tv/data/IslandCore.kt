@@ -237,6 +237,7 @@ object IslandCore {
         scoreMemory: MutableMap<Long, Pair<Int?, Int?>>,
         arabicName: (String?) -> String? = { raw -> raw?.trim()?.takeIf { it.isNotEmpty() } },
         prayerEnabled: (String) -> Boolean = { true },
+        liveHoldMs: Long = LIVE_HOLD_MS,
         zone: ZoneId = ZoneId.systemDefault(),
     ): List<IslandAlert> {
         val out = mutableListOf<IslandAlert>()
@@ -270,9 +271,9 @@ object IslandCore {
             val finished = tick?.isFinished == true || isFinished(fixture)
             val justStarted = startMs != null && nowMs >= startMs && nowMs - startMs <= 3 * 60_000L
 
-            // 1) لايف: هدف أو تبديل — بيظهر فورًا وبيفضل 45 ثانية.
+            // 1) لايف: هدف أو تبديل — بيظهر فورًا وبيفضل نفس مدة إعدادات الجزيرة (3–5 ثواني).
             if (live || halftime) {
-                liveAlert(store, scoreMemory, fixture, tick, events, matchId, nowMs, arabicName)?.let { out += it }
+                liveAlert(store, scoreMemory, fixture, tick, events, matchId, nowMs, arabicName, liveHoldMs)?.let { out += it }
             }
 
             // 1.5) نتيجة حية + الدقيقة الحمراء طول ما المباراة شغالة (ومش بين الشوطين).
@@ -432,6 +433,7 @@ object IslandCore {
         matchId: String,
         nowMs: Long,
         arabicName: (String?) -> String?,
+        liveHoldMs: Long,
     ): IslandAlert? {
         val scoreText = scoreText(tick, fixture)
         val route = "fixture/${fixture.key}"
@@ -447,7 +449,7 @@ object IslandCore {
                 .lastOrNull { !store.hasSeen(matchId, eventKey(it)) }
             if (fresh != null) {
                 store.markSeen(matchId, eventKey(fresh))
-                return feedAlert(fixture, fresh, scoreText, route, nowMs, arabicName)
+                return feedAlert(fixture, fresh, scoreText, route, nowMs, arabicName, liveHoldMs)
             }
             return null
         }
@@ -470,7 +472,7 @@ object IslandCore {
         val eventId = "goal_${goal.minute}"
         if (store.hasSeen(matchId, eventId)) return null
         store.markSeen(matchId, eventId)
-        return goalAlert(fixture, goal, scoreText, route, nowMs, arabicName)
+        return goalAlert(fixture, goal, scoreText, route, nowMs, arabicName, liveHoldMs)
     }
 
     private fun eventKey(event: MatchEvent): String = when (event.kind) {
@@ -486,6 +488,7 @@ object IslandCore {
         route: String,
         nowMs: Long,
         arabicName: (String?) -> String?,
+        liveHoldMs: Long,
     ): IslandAlert {
         if (event.kind == MatchEventKind.SUBSTITUTION) {
             val inside = arabicName(event.player) ?: arabic(event.player)
@@ -505,7 +508,7 @@ object IslandCore {
                 playerPhoto = event.playerPhoto ?: photoOf(fixture, event.player),
                 partnerPhoto = event.partnerPhoto ?: photoOf(fixture, event.partner),
                 route = route,
-                holdUntil = nowMs + LIVE_HOLD_MS,
+                holdUntil = nowMs + liveHoldMs,
             )
         }
         val scorer = arabicName(event.player) ?: arabic(event.player)
@@ -526,7 +529,7 @@ object IslandCore {
             playerPhoto = event.playerPhoto ?: photoOf(fixture, event.player),
             partnerPhoto = event.partnerPhoto ?: photoOf(fixture, event.partner),
             route = route,
-            holdUntil = nowMs + LIVE_HOLD_MS,
+            holdUntil = nowMs + liveHoldMs,
         )
     }
 
@@ -537,6 +540,7 @@ object IslandCore {
         route: String,
         nowMs: Long,
         arabicName: (String?) -> String?,
+        liveHoldMs: Long,
     ): IslandAlert {
         val scorer = arabic(goal.playerAr) ?: arabicName(goal.player) ?: arabic(goal.player)
         val assist = arabic(goal.assistAr) ?: arabicName(goal.assist) ?: arabic(goal.assist)
@@ -556,7 +560,7 @@ object IslandCore {
             playerPhoto = goal.image ?: photoOf(fixture, goal.player),
             partnerPhoto = photoOf(fixture, goal.assist),
             route = route,
-            holdUntil = nowMs + LIVE_HOLD_MS,
+            holdUntil = nowMs + liveHoldMs,
         )
     }
 
@@ -680,6 +684,24 @@ object IslandCore {
 
     private fun timeText(fixture: IslandFixture, zone: ZoneId): String? =
         fixture.kickoff?.atZoneSameInstant(zone)?.toLocalTime()?.format(clock)
+
+    /**
+     * 0.90.53: يقسّم عنوان التنبيه لـ(النص، الدقيقة) عشان الدقيقة تترسم حمرا لوحدها
+     * زي «هدف! ⚽ كيليان مبابي» + «د 67».
+     */
+    fun splitTitleMinute(title: String): Pair<String, String?> {
+        val trimmed = title.trim()
+        val open = trimmed.lastIndexOf('(')
+        val close = trimmed.lastIndexOf(')')
+        if (open > 0 && close == trimmed.lastIndex && close > open) {
+            val inside = trimmed.substring(open + 1, close).trim()
+            if (inside.startsWith("د") && inside.length <= 12) {
+                val head = trimmed.substring(0, open).trimEnd()
+                if (head.isNotEmpty()) return head to inside
+            }
+        }
+        return trimmed to null
+    }
 
     private fun arabic(value: String?): String? {
         val text = value?.trim().orEmpty()

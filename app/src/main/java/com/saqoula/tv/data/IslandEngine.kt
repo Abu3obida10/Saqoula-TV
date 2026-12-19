@@ -178,6 +178,8 @@ object IslandEngine {
         val nowMs = System.currentTimeMillis()
         val test = IslandTestAlert.alerts(nowMs)
         if (test.isNotEmpty()) return test
+        // 0.90.53: نفس مدة إعدادات الجزيرة (3–5 ثواني) للتنبيهات العادية والهدف اللايف.
+        val liveHoldMs = IslandSettings.dwellMillis()
         return IslandCore.alerts(
         now = now,
         nowMs = nowMs,
@@ -192,6 +194,7 @@ object IslandEngine {
         scoreMemory = scoreMemory,
         arabicName = { PlayerNames.arabic(it) },
         prayerEnabled = { name -> SaqoulaSettings.state.prayerEnabled(name) },
+        liveHoldMs = liveHoldMs,
         )
     }
 

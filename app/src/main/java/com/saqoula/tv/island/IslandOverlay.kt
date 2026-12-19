@@ -17,6 +17,7 @@ import com.saqoula.tv.data.IslandFixture
 import com.saqoula.tv.data.IslandFixtures
 import com.saqoula.tv.data.IslandKind
 import com.saqoula.tv.data.IslandPresenter
+import com.saqoula.tv.data.IslandSettings
 import com.saqoula.tv.data.LiveTicks
 import com.saqoula.tv.data.MatchEventsFeed
 import com.saqoula.tv.data.PrayerTimes
@@ -73,7 +74,7 @@ object IslandOverlay {
     private var pillView: IslandPillView? = null
     private var windowAdded = false
     private var currentHeightDp = 0
-    private var dwellMs = 6_000L
+    private var dwellMs = IslandSettings.DEFAULT_SECONDS * 1_000L
 
     fun canShow(context: Context): Boolean {
         val app = context.applicationContext
@@ -125,10 +126,13 @@ object IslandOverlay {
         windowAdded = false
         pillView = null
         currentHeightDp = 0
-        dwellMs = dwellMillis(app)
         attached = true
         runCatching {
             SaqoulaSettings.load(app)
+            IslandSettings.load(app)
+        }
+        dwellMs = IslandSettings.dwellMillis()
+        runCatching {
             FavoritesRepository.load(app)
             PlayerNames.ensureLoaded(app)
             LiveTicks.start(app)
@@ -161,12 +165,7 @@ object IslandOverlay {
         if (attached) attached = false
     }
 
-    private fun dwellMillis(app: Context): Long {
-        val seconds = runCatching {
-            app.getSharedPreferences("saqoula_island", Context.MODE_PRIVATE).getInt("seconds", 6)
-        }.getOrDefault(6)
-        return seconds.coerceIn(3, 30) * 1_000L
-    }
+    private fun dwellMillis(): Long = IslandSettings.dwellMillis()
 
     private fun startTicker() {
         job?.cancel()
@@ -219,6 +218,7 @@ object IslandOverlay {
                         weatherUntil = weatherUntil,
                     )
                 }.getOrDefault(emptyList())
+                dwellMs = IslandSettings.dwellMillis()
                 presenter.update(alerts, nowMs, dwellMs)
                 render(presenter.visible, presenter.current)
                 val delayMs = when {
@@ -235,7 +235,8 @@ object IslandOverlay {
         val wm = windowManager ?: return
         val owner = ownerContext ?: return
         if (show && alert != null) {
-            val heightDp = if (isLiveAlert(alert)) 58 else 48
+            // 0.90.53: الارتفاع بيتبع إعداد حجم الجزيرة (عادي 48/58dp · كبير ×1.18).
+            val heightDp = kotlin.math.round(IslandSettings.heightDp(isLiveAlert(alert))).toInt()
             val view = pillView ?: IslandPillView(owner).also { pillView = it }
             view.setAlert(alert)
             if (windowAdded) {

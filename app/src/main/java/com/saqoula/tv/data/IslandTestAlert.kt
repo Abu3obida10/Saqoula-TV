@@ -37,7 +37,7 @@ object IslandTestAlert {
                 id = "test_goal",
                 kind = IslandKind.GOAL,
                 priority = 0,
-                title = "🔴 د 67 · هدف! ⚽ كيليان مبابي",
+                title = "🔴 هدف! ⚽ كيليان مبابي (د 67)",
                 detail = "ريال مدريد 2 - 1 برشلونة · صناعة: فينيسيوس جونيور",
                 icon = "⚽",
                 score = "2 - 1",
