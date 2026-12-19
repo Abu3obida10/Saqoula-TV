@@ -1,35 +1,27 @@
 {
-  "updated_at": "2026-12-19T07:40:23.143435+02:00",
+  "updated_at": "2026-12-19T12:21:59.939261+02:00",
   "matches_total": 75,
-  "commentator_before": 33,
+  "commentator_before": 36,
   "commentator_after": 36,
   "referee_before": 31,
-  "referee_after": 32,
+  "referee_after": 31,
   "referee_arabic_before": 0,
-  "referee_arabic_after": 2,
+  "referee_arabic_after": 1,
   "venue_before": 68,
   "venue_after": 68,
   "venue_arabic_before": 29,
   "venue_arabic_after": 29,
   "arabic_names_filled": 0,
   "matches_json_cards_linked": 3,
-  "game_details_fields_filled": 75,
+  "game_details_fields_filled": 73,
   "added_this_run": {
-    "commentator_ar": 2,
-    "referee_ar": 2,
+    "commentator_ar": 1,
+    "referee_ar": 1,
     "venue_ar": 0
   },
   "conflicts_skipped": [],
   "skipped_unmatched": [],
   "telegram_samples": [
-    {
-      "channel": "YSMSPRZ72",
-      "post": "https://t.me/YSMSPRZ72/124743",
-      "name": "علي محمد علي",
-      "field": "commentator",
-      "matched": true,
-      "text": "يــوم الـمـبـاراة | دوري أبطال أفريقيا 🏆 🔥 ⚽ الزمالك 🆚 يانج أفريكانز 🏆 البطولة: دوري أبطال أفريقيا – دور المجموعات (الجو"
-    },
     {
       "channel": "RealMadridWorldHD",
       "post": "https://t.me/RealMadridWorldHD/75328",
@@ -41,7 +33,7 @@
     {
       "channel": "Akhbar_Alkora",
       "post": "https://t.me/Akhbar_Alkora/240579",
-      "name": "خوسيه أنطونيو لوبيز",
+      "name": "فرانسيسكو خوسيه هيرنانديز",
       "field": "referee",
       "matched": true,
       "text": "⚽️ ⚽️ • فرانسيسكو خوسيه هيرنانديز حكم مباراة برشلونة وريال سوسيداد. 📺 حكم الـVAR : خوسيه أنطونيو لوبيز ."
@@ -73,7 +65,7 @@
       "name": "telegram (27 قناة شغالة)",
       "kind": "telegram",
       "status": "ok",
-      "note": "26 قناة، 442 بوست، 10 فيهم كلمة معلق/حكم، 4 فيهم اسم، 4 اتطبقوا"
+      "note": "26 قناة، 447 بوست، 9 فيهم كلمة معلق/حكم، 3 فيهم اسم، 3 اتطبقوا"
     },
     {
       "name": "yallakora.com (صفحة المباراة: الملعب والحكم)",
@@ -84,15 +76,6 @@
   ],
   "evidence": [
     {
-      "game_id": 4886674,
-      "match": "Zamalek SC x Young Africans",
-      "kickoff": "2026-12-19T18:00:00+02:00",
-      "field": "commentator_ar",
-      "value": "علي محمد علي",
-      "source": "telegram:@YSMSPRZ72",
-      "proof": "https://t.me/YSMSPRZ72/124743"
-    },
-    {
       "game_id": 4750748,
       "match": "Deportivo A Coruña x Real Madrid",
       "kickoff": "2026-12-20T22:00:00+02:00",
@@ -102,27 +85,13 @@
       "proof": "https://t.me/RealMadridWorldHD/75328"
     },
     {
-      "game_id": 4750748,
-      "match": "Deportivo A Coruña x Real Madrid",
-      "kickoff": "2026-12-20T22:00:00+02:00",
-      "field": "referee_ar",
-      "value": null,
-      "source": "telegram:@RealMadridWorldHD",
-      "proof": "https://t.me/RealMadridWorldHD/75328",
-      "old_value": "لم يحدد",
-      "status": "removed_placeholder"
-    },
-    {
       "game_id": 4750747,
       "match": "FC Barcelona x Real Sociedad",
       "kickoff": "2026-12-19T22:00:00+02:00",
       "field": "referee_ar",
       "value": "فرانسيسكو خوسيه هيرنانديز",
       "source": "telegram:@Akhbar_Alkora",
-      "proof": "https://t.me/Akhbar_Alkora/240579",
-      "old_value": "خوسيه أنطونيو لوبيز",
-      "status": "corrected",
-      "note": "الاسم القديم كان حكم الـVAR في نفس البوست؛ الحكم هو فرانسيسكو خوسيه هيرنانديز"
+      "proof": "https://t.me/Akhbar_Alkora/240579"
     }
   ],
   "blocked_sources": [
@@ -150,11 +119,6 @@
       "name": "ml3bcom1",
       "kind": "telegram",
       "status": "empty"
-    },
-    {
-      "name": "liveonsat.com",
-      "kind": "site",
-      "status": "error"
     },
     {
       "name": "live-feed.net",
@@ -251,141 +215,5 @@
       "kind": "x",
       "status": "blocked"
     }
-  ],
-  "corrected_at": "2026-12-19T08:25:12.900647+02:00",
-  "corrections": {
-    "at": "2026-12-19T08:25:12.900647+02:00",
-    "summary": "تنضيف قيم placeholder (لم يحدد) من حقول الحكام وتصحيح اسم حكم مباراة برشلونة × ريال سوسيداد اللي كان متاخد من سطر حكم الـVAR",
-    "files_changed": 5,
-    "rows_changed": 8,
-    "field_values_changed": 12,
-    "placeholders_removed": 9,
-    "names_corrected": 3,
-    "changes": [
-      {
-        "file": "docs/data/fixtures.json",
-        "game_id": 4750748,
-        "field": "referee",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة"
-      },
-      {
-        "file": "docs/data/fixtures.json",
-        "game_id": 4750748,
-        "field": "referee_ar",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة"
-      },
-      {
-        "file": "docs/data/fixtures.json",
-        "game_id": 4750747,
-        "field": "referee_ar",
-        "old": "خوسيه أنطونيو لوبيز",
-        "new": "فرانسيسكو خوسيه هيرنانديز",
-        "why": "القديم حكم الـVAR مش حكم المباراة (نفس بوست تليجرام)"
-      },
-      {
-        "file": "docs/data/fixtures_upcoming.json",
-        "game_id": 4750748,
-        "field": "referee",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة"
-      },
-      {
-        "file": "docs/data/fixtures_upcoming.json",
-        "game_id": 4750748,
-        "field": "referee_ar",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة"
-      },
-      {
-        "file": "docs/data/game_details.json",
-        "game_id": 4750748,
-        "field": "referee",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة"
-      },
-      {
-        "file": "docs/data/game_details.json",
-        "game_id": 4750748,
-        "field": "referee_ar",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة"
-      },
-      {
-        "file": "docs/data/game_details.json",
-        "game_id": 4750747,
-        "field": "referee_ar",
-        "old": "خوسيه أنطونيو لوبيز",
-        "new": "فرانسيسكو خوسيه هيرنانديز",
-        "why": "القديم حكم الـVAR مش حكم المباراة (نفس بوست تليجرام)"
-      },
-      {
-        "file": "docs/data/officials.json",
-        "game_id": 4750748,
-        "field": "referee_ar",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة (اتشال مع source/proof)"
-      },
-      {
-        "file": "docs/data/officials.json",
-        "game_id": 4750747,
-        "field": "referee_ar",
-        "old": "خوسيه أنطونيو لوبيز",
-        "new": "فرانسيسكو خوسيه هيرنانديز",
-        "why": "القديم حكم الـVAR مش حكم المباراة (نفس بوست تليجرام)"
-      },
-      {
-        "file": "docs/data/matches.json",
-        "game_id": null,
-        "match": "Deportivo A Coruña x Real Madrid",
-        "field": "referee",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة في كارت الرئيسية"
-      },
-      {
-        "file": "docs/data/matches.json",
-        "game_id": null,
-        "match": "Deportivo A Coruña x Real Madrid",
-        "field": "referee_ar",
-        "old": "لم يحدد",
-        "new": null,
-        "why": "قيمة placeholder ممنوعة في كارت الرئيسية"
-      }
-    ],
-    "scan": {
-      "fixtures.json": 2,
-      "fixtures_upcoming.json": 2,
-      "results_recent.json": 0,
-      "game_details.json": 2,
-      "officials.json": 1,
-      "matches.json": 2,
-      "match_previews.json": 0,
-      "results_details.json": 0,
-      "match_center.json": 0,
-      "telegram_matches.json": 0
-    },
-    "script_fixes": [
-      {
-        "file": "scripts/collect_officials.py",
-        "what": "رفض قيم placeholder (لم يحدد/لم يُعلن/—/-/null/0...) في is_arabic_name وname_from_words وadd()، وتجاهل سطور «حكم الـVAR/الفار/الفيديو/تقني/مساعد/رابع» كحكم مباراة (مع تطبيع الهمزات والتشكيل والطول)، وإضافة نمط «<اسم> حكم مباراة» لاستخراج الحكم الصحيح"
-      },
-      {
-        "file": "scripts/sanitize_fixtures.py",
-        "what": "is_placeholder وحذف/تصفير قيم placeholder من حقول referee/referee_ar/commentator/commentator_ar/venue/venue_ar/coach في fixtures وmatches وكاش officials (مع source/proof)"
-      }
-    ],
-    "build": {
-      "status": "dispatched_after_cleanup",
-      "workflow": "build.yml"
-    }
-  }
+  ]
 }

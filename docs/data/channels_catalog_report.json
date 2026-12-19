@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-19T05:41:11Z",
+  "generated_at_utc": "2026-12-19T10:22:52Z",
   "sources": {
     "channels_frequencies.json": {
       "ok": true,
@@ -28,22 +28,22 @@
   },
   "catalog": {
     "channels": 949,
-    "with_frequency": 945,
-    "frequency_lines": 2813,
-    "kind_tv": 693,
-    "kind_discovered": 185,
+    "with_frequency": 762,
+    "frequency_lines": 1069,
+    "kind_tv": 694,
+    "kind_discovered": 184,
     "app_only": 8,
     "kind_app": 8,
     "kind_both": 3,
     "kind_terrestrial": 3
   },
-  "satellites_covered": 50,
+  "satellites_covered": 29,
   "fixtures": {
     "total": 75,
     "with_channels": 67,
-    "with_satellites": 67,
+    "with_satellites": 60,
     "without_channels": 8,
-    "channel_entries": 274,
+    "channel_entries": 279,
     "matched_by_worker": {
       "exact": 45,
       "unmatched": 28,
@@ -55,7 +55,7 @@
     }
   },
   "channels_resolution": {
-    "exact": 267,
+    "exact": 272,
     "none": 7
   },
   "without_channel": [
@@ -120,27 +120,34 @@
     "الأردن الرياضية",
     "Starz Play App"
   ],
+  "fixtures_channels": {
+    "channels": 279,
+    "with_satellites": 153,
+    "unknown_platform": 0,
+    "cleaned_fields": 185
+  },
   "satellites_completed": {
     "before": {
       "channels": 949,
-      "with_satellites": 758,
-      "satellite_lines": 950,
+      "with_satellites": 759,
+      "satellite_lines": 951,
       "distinct_satellites": 28
     },
     "after": {
       "channels": 949,
-      "with_satellites": 945,
-      "satellite_lines": 2813,
-      "distinct_satellites": 49
+      "with_satellites": 762,
+      "satellite_lines": 1069,
+      "distinct_satellites": 28
     },
     "sources": [
       "channels_frequencies",
-      "channel_sat_map",
+      "channel_sat_map"
+    ],
+    "blocked_sources": [
       "match_channels",
       "match_satellite",
-      "sat_frequencies",
-      "satellites"
+      "sat_frequencies"
     ],
-    "note": "كل سطر قمر عليه source و sources؛ مفيش حذف لسطر موجود ولا اختراع قيمة."
+    "note": "سطور القناة من جدولها هي بس — مفيش سطر من مستوى المباراة بيتكتب على صف قناة."
   }
 }

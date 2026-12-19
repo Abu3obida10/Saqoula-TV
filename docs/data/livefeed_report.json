@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:40:53.639642+02:00",
+  "updated_at": "2026-12-19T12:22:28.043371+02:00",
   "page": "https://live-feed.net/tv-guide",
   "page_date": null,
   "server_offset_hours": 3.0,
@@ -16,7 +16,7 @@
   "with_channel_ar": 67,
   "with_platform_after": 0,
   "with_platform_ar": 0,
-  "with_satellites_after": 67,
+  "with_satellites_after": 60,
   "with_commentator_ar": 36,
   "added_this_run": {
     "channel": 0,

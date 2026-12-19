@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:41:13.700260+02:00",
+  "updated_at": "2026-12-19T12:22:53.605143+02:00",
   "results": {
     "window_days": 4,
     "window_from": "2026-12-15",
@@ -106,7 +106,7 @@
     "with_expected_lineups": 24,
     "with_starters": 24,
     "with_venue": 42,
-    "with_referee": 15,
+    "with_referee": 14,
     "with_logos": 49,
     "first_kickoff": "2026-12-20T13:30:00+02:00",
     "last_kickoff": "2026-12-26T22:00:00+02:00",

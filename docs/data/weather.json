@@ -3,9 +3,9 @@
   "latitude": 28.4993,
   "longitude": 30.7996,
   "source": "open-meteo.com",
-  "fetched_at": "2026-12-19T07:36:11.240428+02:00",
+  "fetched_at": "2026-12-19T12:18:16.692428+02:00",
   "now": {
-    "temp_c": 8,
+    "temp_c": 19,
     "condition": "صافي"
   },
   "forecast": [

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:37:00.462807+02:00",
+  "updated_at": "2026-12-19T12:19:16.371349+02:00",
   "games": {
     "4741924": {
       "status": "scheduled",
@@ -13,7 +13,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00"
     },
     "4741934": {
       "status": "scheduled",
@@ -27,7 +27,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00"
     },
     "4741950": {
       "status": "scheduled",
@@ -41,7 +41,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -282,6 +282,16 @@
             "rating": null
           },
           {
+            "id": 63474167,
+            "name": "Cristhian Mosquera",
+            "name_ar": "كريستيان موسكيرا",
+            "number": 3,
+            "position": "Defender",
+            "position_ar": "الدفاع",
+            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/102562",
+            "rating": null
+          },
+          {
             "id": 50457607,
             "name": "Piero Hincapie",
             "name_ar": "بييرو هينكابي",
@@ -309,16 +319,6 @@
             "position": "Defender",
             "position_ar": "الدفاع",
             "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/44434",
-            "rating": null
-          },
-          {
-            "id": 47426590,
-            "name": "Martín Zubimendi",
-            "name_ar": "مارتن زوبيمندي",
-            "number": 36,
-            "position": "Midfielder",
-            "position_ar": "الوسط",
-            "image": "https://imagecache.365scores.com/image/upload/v8/Athletes/73639",
             "rating": null
           },
           {
@@ -457,7 +457,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "علي سعيد الكعبي",
@@ -1997,7 +1997,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00"
     },
     "4750748": {
       "status": "scheduled",
@@ -2011,7 +2011,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -2457,7 +2457,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حسن العيدروس",
@@ -4245,7 +4245,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4804924": {
       "status": "scheduled",
@@ -4259,7 +4261,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00"
     },
     "4828397": {
       "status": "finished",
@@ -4891,7 +4893,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886728": {
       "status": "finished",
@@ -5270,7 +5274,7 @@
         "home_status": null,
         "away_status": "confirmed",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com"
     },
@@ -5286,7 +5290,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -5702,7 +5706,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عصام الشوالي",
@@ -5720,7 +5724,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -6156,7 +6160,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "باسم الزير",
@@ -6174,7 +6178,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -6600,7 +6604,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عبدالله الغامدي",
@@ -6618,7 +6622,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -7044,7 +7048,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حسن العيدروس",
@@ -7062,7 +7066,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -7528,9 +7532,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4732583": {
       "status": "scheduled",
@@ -7544,7 +7550,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-3-3",
         "home": [
@@ -8070,7 +8076,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد الخير",
@@ -8088,7 +8094,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -8484,9 +8490,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4755306": {
       "status": "scheduled",
@@ -8500,7 +8508,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -8936,7 +8944,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد الخامسي",
@@ -8954,7 +8962,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -9370,9 +9378,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4755303": {
       "status": "scheduled",
@@ -9386,7 +9396,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-5-2",
         "home": [
@@ -9782,9 +9792,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886717": {
       "status": "scheduled",
@@ -9798,7 +9810,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4741945": {
       "status": "scheduled",
@@ -9812,7 +9826,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -10228,7 +10242,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حفيظ دراجي",
@@ -10246,7 +10260,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -10742,7 +10756,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "منتصر الأزهري",
@@ -10760,7 +10774,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -11256,7 +11270,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد السعدي",
@@ -11274,7 +11288,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-3-3",
         "home": [
@@ -11760,7 +11774,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "علي سعيد الكعبي",
@@ -11778,7 +11792,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-1-1",
         "home": [
@@ -12274,7 +12288,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد الشامسي",
@@ -12292,7 +12306,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -12728,7 +12742,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "فارس عوض",
@@ -12746,7 +12760,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -13182,7 +13196,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد حسين",
@@ -13200,7 +13214,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -13626,7 +13640,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "علي محمد علي",
@@ -13644,7 +13658,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -14050,7 +14064,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد فوزي",
@@ -14068,7 +14082,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -14474,9 +14488,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886672": {
       "status": "scheduled",
@@ -14490,7 +14506,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -14886,7 +14902,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "جواد بدة",
@@ -14904,7 +14920,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4876356": {
       "status": "scheduled",
@@ -14918,7 +14936,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-5-2",
         "home": [
@@ -15334,7 +15352,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "فهد العتيبي",
@@ -15352,7 +15370,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-3-2-1",
         "home": [
@@ -15768,7 +15786,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد الشامسي",
@@ -15786,7 +15804,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886719": {
       "status": "scheduled",
@@ -15800,7 +15820,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4741948": {
       "status": "scheduled",
@@ -15814,7 +15836,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -16230,9 +16252,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4741943": {
       "status": "scheduled",
@@ -16246,7 +16270,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -16662,7 +16686,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد المبروكي",
@@ -16680,7 +16704,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -17086,7 +17110,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد المبروكي",
@@ -17104,7 +17128,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-3-3",
         "home": [
@@ -17570,7 +17594,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "محمد بركات",
@@ -17588,7 +17612,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-3",
         "home": [
@@ -18044,7 +18068,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "نوفل باشي",
@@ -18062,7 +18086,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-1-2",
         "home": [
@@ -18518,7 +18542,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عبدالله الغامدي",
@@ -18536,7 +18560,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -18952,7 +18976,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "سمير اليعقوبي",
@@ -18970,7 +18994,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -19466,7 +19490,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد الحامد",
@@ -19484,7 +19508,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-5-2",
         "home": [
@@ -20020,9 +20044,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4732587": {
       "status": "scheduled",
@@ -20036,7 +20062,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-5-1-1",
         "home": [
@@ -20562,7 +20588,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "فيصل الهندي",
@@ -20580,7 +20606,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -21026,7 +21052,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "عيسى الحربي",
@@ -21044,7 +21070,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -21470,7 +21496,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد النفيسة",
@@ -21488,7 +21514,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-5-2",
         "home": [
@@ -21894,7 +21920,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "أحمد إبراهيم",
@@ -21912,7 +21938,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -22328,9 +22354,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886673": {
       "status": "scheduled",
@@ -22344,7 +22372,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -22760,9 +22788,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886677": {
       "status": "scheduled",
@@ -22776,7 +22806,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -23212,9 +23242,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4886716": {
       "status": "scheduled",
@@ -23228,7 +23260,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "commentator": "جواد بدة",
       "commentator_ar": "جواد بدة"
     },
@@ -23244,7 +23276,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "commentator": "محمد بركات",
       "commentator_ar": "محمد بركات"
     },
@@ -23260,7 +23292,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "3-4-2-1",
         "home": [
@@ -23666,7 +23698,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "حفيظ دراجي",
@@ -23684,7 +23716,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-4-2",
         "home": [
@@ -24090,9 +24122,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4876160": {
       "status": "scheduled",
@@ -24106,7 +24140,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -24512,9 +24546,11 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
-      "lineup_source": "365scores.com"
+      "lineup_source": "365scores.com",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4876357": {
       "status": "scheduled",
@@ -24528,7 +24564,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -24924,7 +24960,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "مشاري القرني",
@@ -24942,7 +24978,7 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00"
     },
     "4750750": {
       "status": "scheduled",
@@ -24956,7 +24992,7 @@
       "lineups_available": true,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00",
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
       "lineups": {
         "formation": "4-2-3-1",
         "home": [
@@ -25422,7 +25458,7 @@
         "home_status": "ليس مؤكد",
         "away_status": "ليس مؤكد",
         "source": "365scores.com",
-        "checked_at": "2026-12-19T07:37:28.742383+02:00"
+        "checked_at": "2026-12-19T12:19:41.996635+02:00"
       },
       "lineup_source": "365scores.com",
       "commentator": "باسم الزير",
@@ -25440,7 +25476,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4804815": {
       "status": "scheduled",
@@ -25454,7 +25492,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4804816": {
       "status": "scheduled",
@@ -25468,7 +25508,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4804817": {
       "status": "scheduled",
@@ -25482,7 +25524,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4804818": {
       "status": "scheduled",
@@ -25496,7 +25540,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4892083": {
       "status": "scheduled",
@@ -25510,7 +25556,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     },
     "4892089": {
       "status": "scheduled",
@@ -25524,7 +25572,9 @@
       "lineups_available": null,
       "goals": [],
       "source": "365scores.com",
-      "checked_at": "2026-12-19T07:37:00.462807+02:00"
+      "checked_at": "2026-12-19T12:19:16.371349+02:00",
+      "commentator": null,
+      "commentator_ar": null
     }
   },
   "players": {

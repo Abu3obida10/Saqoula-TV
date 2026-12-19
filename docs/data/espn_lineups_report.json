@@ -1,14 +1,59 @@
 {
-  "updated_at": "2026-12-19T07:37:28.645924+02:00",
+  "updated_at": "2026-12-19T12:19:40.984909+02:00",
   "window_hours": {
     "before": 6.0,
     "after": 4.0
   },
-  "candidates": 0,
-  "matched": 0,
-  "summaries": 0,
+  "candidates": 3,
+  "matched": 3,
+  "summaries": 3,
   "filled": 0,
   "complete": 0,
-  "http_statuses": [],
-  "endpoints": []
+  "http_statuses": [
+    200
+  ],
+  "endpoints": [
+    {
+      "endpoint": "scoreboard:eng.1:20261219",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261219",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"leagues\":[{\"id\":\"700\",\"uid\":\"s:600~l:700\",\"name\":\"English Premier League\",\"abbreviation\":\"Premier League\",\"midsizeName\":\"ENG.1\",\"slug\":\"eng.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 English Premier League\",\"type\":{\"id\":\"1\",\"type\":"
+    },
+    {
+      "endpoint": "summary:eng.1:401879203",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/summary?event=401879203",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"337\",\"uid\":\"s:600~t:337\",\"slug\":\"eng.brentford\",\"location\":\"Brentford\",\"name\":\"Brentford\",\"abbreviation\":\"BRE\",\"displayName\":\"Brentford\",\"shortDisplayName\":\"Brentford\",\"color\":\"f42727\",\"alternateColor\":\"0f1c3f\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500"
+    },
+    {
+      "endpoint": "scoreboard:esp.1:20261219",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261219",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"leagues\":[{\"id\":\"740\",\"uid\":\"s:600~l:740\",\"name\":\"Spanish LALIGA\",\"abbreviation\":\"LALIGA\",\"midsizeName\":\"ESP.1\",\"slug\":\"esp.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-01T04:00Z\",\"endDate\":\"2027-06-01T03:59Z\",\"displayName\":\"2026-27 Spanish LALIGA\",\"type\":{\"id\":\"1\",\"type\":14357,\"name\":\"2026-27 LA"
+    },
+    {
+      "endpoint": "summary:esp.1:401882758",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882758",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"243\",\"uid\":\"s:600~t:243\",\"slug\":\"esp.fc_sevilla\",\"location\":\"Sevilla\",\"name\":\"Sevilla\",\"abbreviation\":\"SEV\",\"displayName\":\"Sevilla\",\"shortDisplayName\":\"Sevilla\",\"color\":\"ffffff\",\"alternateColor\":\"d81022\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/243.pn"
+    },
+    {
+      "endpoint": "scoreboard:ita.1:20261219",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261219",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"leagues\":[{\"id\":\"730\",\"uid\":\"s:600~l:730\",\"name\":\"Italian Serie A\",\"abbreviation\":\"Serie A\",\"midsizeName\":\"ITA.1\",\"slug\":\"ita.1\",\"season\":{\"year\":2026,\"startDate\":\"2026-06-05T04:00Z\",\"endDate\":\"2027-07-01T03:59Z\",\"displayName\":\"2026-27 Italian Serie A\",\"type\":{\"id\":\"1\",\"type\":14240,\"name\":\"2026-27"
+    },
+    {
+      "endpoint": "summary:ita.1:401874973",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874973",
+      "status": 200,
+      "json": true,
+      "body_head": "{\"boxscore\":{\"teams\":[{\"team\":{\"id\":\"3997\",\"uid\":\"s:600~t:3997\",\"slug\":\"ita.sassuolo\",\"location\":\"Sassuolo\",\"name\":\"Sassuolo\",\"abbreviation\":\"SAS\",\"displayName\":\"Sassuolo\",\"shortDisplayName\":\"Sassuolo\",\"color\":\"0fa653\",\"alternateColor\":\"ADAEB0\",\"logo\":\"https://a.espncdn.com/i/teamlogos/soccer/500/39"
+    }
+  ]
 }
