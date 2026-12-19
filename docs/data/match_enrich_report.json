@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T12:24:06+02:00",
+ "updated_at": "2026-12-19T13:35:41+02:00",
  "rule": "القناة بتتربط بتردداتها وأقمارها من docs/data/channels.json بس. الحقول العربية بتتعبّى من مصدر حقيقي بس (officials / live-feed / match_previews / worker match_center+match_channels / قيمة عربية موجودة أصلاً في نفس الصف أو لنفس الاستاد). مفيش تأليف ولا تخمين.",
  "sources": {
   "channels.json": "docs/data/channels.json",
