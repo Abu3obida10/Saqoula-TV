@@ -74,6 +74,9 @@ object IptvSources {
     /** مكان كلمة سر Xtream جوه الـURL المحفوظ — بتتبدل وقت التشغيل من الخزنة. */
     const val PWD_PLACEHOLDER = "__pally_pwd__"
 
+    // Max hits collected from one source when searching.
+    private const val SEARCH_PER_SOURCE = 2_000
+
     private const val ROOT = "iptv-index"
     private const val FILE = "iptv-sources.json"
     private const val META = "meta.json"
@@ -306,7 +309,7 @@ object IptvSources {
                 groupIds = null,
                 query = query,
                 start = 0,
-                size = IptvRepository.MAX_SEARCH_HITS,
+                size = SEARCH_PER_SOURCE,
             )
             if (page.searchCapped) capped = true
             page.channels.forEach { collected.add(IptvRow(it, source.id, source.slot)) }

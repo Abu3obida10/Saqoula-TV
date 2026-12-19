@@ -1106,23 +1106,34 @@ private suspend fun siblingSources(
         row.channel.name,
         IptvSources.playUrl(context, row),
     )
-    val page = runCatching {
-        IptvRepository.page(
-            context = context,
-            sourceId = row.sourceId,
-            groupId = IptvRepository.ALL_GROUPS,
-            query = base,
-            start = 0,
-            size = 60,
-        )
-    }.getOrNull() ?: return listOf(primary)
-    val out = ArrayList<com.saqoula.tv.data.PlayerSource>(4)
-    page.channels.forEach { channel ->
-        if (channelBaseName(channel.name) != base) return@forEach
-        val url = IptvSources.playUrl(context, IptvRow(channel, row.sourceId, row.slot))
-        if (url.isNotBlank() && out.none { it.url == url }) {
-            out.add(com.saqoula.tv.data.PlayerSource(channel.name, url))
+    // 0.92.0: same channel from every active source, current source first.
+    val out = ArrayList<com.saqoula.tv.data.PlayerSource>(8)
+    val order = ArrayList<String>(8)
+    order.add(row.sourceId)
+    runCatching {
+        IptvSources.list(context)
+            .filter { it.active && it.id != row.sourceId }
+            .forEach { order.add(it.id) }
+    }
+    for (sourceId in order) {
+        val page = runCatching {
+            IptvRepository.page(
+                context = context,
+                sourceId = sourceId,
+                groupId = IptvRepository.ALL_GROUPS,
+                query = base,
+                start = 0,
+                size = 40,
+            )
+        }.getOrNull() ?: continue
+        page.channels.forEach { channel ->
+            if (channelBaseName(channel.name) != base) return@forEach
+            val url = IptvSources.playUrl(context, IptvRow(channel, sourceId, row.slot))
+            if (url.isNotBlank() && out.none { it.url == url }) {
+                out.add(com.saqoula.tv.data.PlayerSource(channel.name, url))
+            }
         }
+        if (out.size >= 12) break
     }
     if (out.isEmpty()) out.add(primary)
     return out

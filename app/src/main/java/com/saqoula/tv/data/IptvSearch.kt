@@ -11,7 +11,16 @@ import java.util.Locale
  */
 object IptvSearch {
 
-    private val diacritics = Regex("[\\u064B-\\u065F\\u0670\\u0640]")
+    private val spaces = Regex("\\s+")
+
+    // Diacritics check by code point instead of a Regex per character.
+    private fun isDiacritic(code: Int): Boolean =
+        code in 0x064B..0x065F || code == 0x0670 || code == 0x0640
+
+    private fun isLatin(text: String): Boolean {
+        for (ch in text) if (ch.code > 0x7F) return false
+        return true
+    }
     private val arabicDigits = "٠١٢٣٤٥٦٧٨٩"
     private val persianDigits = "۰۱۲۳۴۵۶۷۸۹"
 
@@ -28,7 +37,7 @@ object IptvSearch {
                 'ی' -> 'ي'
                 else -> ch
             }
-            if (diacritics.matches(mapped.toString())) continue
+            if (isDiacritic(ch.code)) continue
             val ai = arabicDigits.indexOf(ch)
             if (ai >= 0) {
                 out.append(('0'.code + ai).toChar())
@@ -41,7 +50,7 @@ object IptvSearch {
             }
             if (mapped.isLetterOrDigit()) out.append(mapped) else out.append(' ')
         }
-        return out.toString().replace(Regex("\\s+"), " ").trim()
+        return out.toString().replace(spaces, " ").trim()
     }
 
     /** كلمات البحث بعد التنطبيع (نفس مفاتيح ChannelIptvBridge.keyOf). */
@@ -59,13 +68,24 @@ object IptvSearch {
         if (name.isEmpty()) return false
         if (query.isEmpty()) return true
         if (name.contains(query, ignoreCase = true)) return true
+        // Latin names: plain comparison, no Arabic folding, no regex.
+        if (isLatin(name) && isLatin(query)) {
+            val plain = name.lowercase(Locale.ROOT)
+                .replace('-', ' ').replace('_', ' ').replace('/', ' ')
+            if (plain.contains(query.lowercase(Locale.ROOT))) return true
+            if (queryTokens.isEmpty()) return false
+            val words = plain.split(' ').filter { it.isNotBlank() }
+            return queryTokens.all { tok ->
+                words.any { w -> w == tok || w.startsWith(tok) || (tok.length >= 3 && tok.startsWith(w)) }
+            }
+        }
         val foldedName = fold(name)
         val foldedQuery = fold(query)
         if (foldedQuery.isNotEmpty() && foldedName.contains(foldedQuery)) return true
         if (queryTokens.isEmpty()) return false
         val lowerName = name.lowercase(Locale.ROOT).replace('-', ' ').replace('_', ' ')
         if (queryTokens.all { tok -> lowerName.contains(tok) }) return true
-        val nameKeyTokens = ChannelIptvBridge.keyOf(name).split(' ').filter { it.isNotBlank() }
+        val nameKeyTokens = foldedName.split(' ').filter { it.isNotBlank() }
         if (nameKeyTokens.isEmpty()) return false
         return queryTokens.all { tok ->
             nameKeyTokens.any { nt -> nt == tok || nt.startsWith(tok) || tok.startsWith(nt) && nt.length >= 3 }

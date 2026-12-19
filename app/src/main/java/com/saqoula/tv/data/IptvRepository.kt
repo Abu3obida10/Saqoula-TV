@@ -77,7 +77,7 @@ object IptvRepository {
 
     const val MAX_CHANNELS = 1_500_000
     const val PAGE_SIZE = 200
-    const val MAX_SEARCH_HITS = MAX_CHANNELS
+    const val MAX_SEARCH_HITS = 20_000
     const val ALL_GROUPS = -1
 
     /** معرّف المصدر القديم (القائمة الواحدة اللي كانت على الجهاز). */
@@ -570,7 +570,9 @@ object IptvRepository {
         val gids = File(dir, GROUP_IDS)
         if (!data.isFile || !offsets.isFile || !gids.isFile) return null
         val json = JSONObject(meta.readText())
-        val total = json.optInt("total")
+        // Shown count = records actually in the index (offsets file: 8 bytes each).
+        val indexedTotal = (offsets.length() / 8L).toInt()
+        val total = if (indexedTotal > 0) indexedTotal else json.optInt("total")
         val array = json.optJSONArray("groups") ?: JSONArray()
         val groups = ArrayList<IptvGroup>(array.length())
         for (index in 0 until array.length()) {

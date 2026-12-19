@@ -156,8 +156,36 @@ private const val DEFAULT_ERROR_HINT = "مفيش صورة وصلت من المص
 
 /** 0.63.0: رسالة مهلة التحميل — 15 ثانية من غير أول فريم. */
 private const val ATTEMPT_SECONDS = 10
-private const val MAX_ATTEMPTS = 6
+private const val MAX_ATTEMPTS = 12
 private const val SLOW_SOURCE_TEXT = "القناة مش بترد (المصدر بطيء)"
+
+// 0.92.0: shown while another server for the same channel is being tried.
+private const val TRYING_OTHER_SOURCE = "القناة مش شغالة دلوقتي — بندوّر على سيرفر تاني"
+
+// 0.92.0: real player user agent instead of the app name alone.
+private const val PLAYER_USER_AGENT =
+    "Mozilla/5.0 (Linux; Android 11; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) " +
+        "Chrome/120.0.0.0 Safari/537.36 SaqoulaTV/0.92"
+
+// Referer/Origin from the same host as the stream URL.
+private fun refererHeaders(raw: String): Map<String, String> {
+    val uri = runCatching { Uri.parse(raw.trim()) }.getOrNull() ?: return emptyMap()
+    val scheme = uri.scheme ?: return emptyMap()
+    val host = uri.host ?: return emptyMap()
+    if (!scheme.startsWith("http") || host.isBlank()) return emptyMap()
+    val origin = scheme + "://" + host
+    return mapOf("Referer" to origin + "/", "Origin" to origin)
+}
+
+// Same URL over the other scheme (http <-> https).
+private fun swappedScheme(raw: String): String? {
+    val url = raw.trim()
+    return when {
+        url.startsWith("http://", ignoreCase = true) -> "https://" + url.substring(7)
+        url.startsWith("https://", ignoreCase = true) -> "http://" + url.substring(8)
+        else -> null
+    }
+}
 
 private data class PlayerOption(val label: String, val group: TrackGroup?, val index: Int)
 
@@ -335,7 +363,17 @@ fun TvPlayerScreen(
         } else {
             sources.filter { it.url.isNotBlank() }
         }
-        StreamHealth.rank(context, base.distinctBy { it.url })
+        val ranked = StreamHealth.rank(context, base.distinctBy { it.url })
+        val expanded = ArrayList<PlayerSource>(ranked.size * 2)
+        ranked.forEach { item ->
+            expanded.add(item)
+            swappedScheme(item.url)?.let { alt ->
+                if (expanded.none { it.url == alt }) {
+                    expanded.add(PlayerSource(item.label + " " + alt.substringBefore(":"), alt))
+                }
+            }
+        }
+        expanded
     }
     val maxTries = remember(plan) {
         kotlin.math.min(plan.size, MAX_ATTEMPTS).coerceAtLeast(1)
@@ -735,7 +773,8 @@ fun TvPlayerScreen(
             return@LaunchedEffect
         }
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("SaqoulaTV/0.63")
+            .setUserAgent(PLAYER_USER_AGENT)
+            .setDefaultRequestProperties(refererHeaders(clean))
             .setConnectTimeoutMs(15_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(true)
@@ -872,6 +911,16 @@ fun TvPlayerScreen(
                 }
 
                 // 0.63.0: مفيش إعادة تحميل تلقائية — الرسالة بس، وإعادة المحاولة بضغطة.
+                // 0.92.0: network/HTTP errors (403...) try the other servers first.
+                val moreTries = sourceIndex + 1 < plan.size && sourceIndex + 1 < maxTries
+                if (!codec && moreTries) {
+                    failedSource(
+                        if (httpStatus != null) "HTTP " + httpStatus else playbackErrorText(error),
+                    )
+                    errorText = TRYING_OTHER_SOURCE
+                    errorHint = "بندوّر على سيرفر تاني لنفس القناة"
+                    return
+                }
                 if (overlayAllowed()) {
                     errorHint = DEFAULT_ERROR_HINT
                     errorText = playbackErrorText(error)
