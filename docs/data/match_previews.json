@@ -1,53 +1,10 @@
 {
-  "updated_at": "2026-12-19T03:59:39+02:00",
+  "updated_at": "2026-12-19T09:45:57+02:00",
   "window_hours": 48,
   "fixtures_source": "fixtures_upcoming.json + fixtures.json",
-  "count": 52,
+  "count": 51,
   "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
   "matches": [
-    {
-      "game_id": "espn-401938809",
-      "competition": "MLS",
-      "competition_ar": "الدوري الأمريكي لكرة القدم",
-      "kickoff": "2026-12-19T04:00:00+02:00",
-      "status": "scheduled",
-      "home": "فانكوفر وايتكابس",
-      "away": "نيو إنجلاند ريفولوشن",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9727.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/189.png",
-      "channel": null,
-      "venue_ar": "BC Place",
-      "form_home": null,
-      "form_away": null,
-      "table": {
-        "home": {
-          "position": 1,
-          "points": 64,
-          "played": 34,
-          "points_per_game": 1.88
-        },
-        "away": {
-          "position": 3,
-          "points": 58,
-          "played": 34,
-          "points_per_game": 1.71
-        }
-      },
-      "head_to_head": [],
-      "absences": {
-        "home": [],
-        "away": []
-      },
-      "prediction": {
-        "home_win_pct": 42,
-        "draw_pct": 26,
-        "away_win_pct": 32,
-        "basis": "متوسط النقاط لكل مباراة + نقاط الفورمة (آخر ٥) + ميزة أرض الملعب",
-        "label_ar": "تقدير آلي — مش حقيقة",
-        "note_ar": "تقدير آلي مبني على فورمة آخر ٥ مباريات ونقاط كل فريق في جدول بطولته، مش حقيقة ولا نتيجة مؤكدة ولا نصيحة مراهنات — بيتغير مع كل تحديث بيانات.",
-        "favourite": "home"
-      }
-    },
     {
       "game_id": 4741949,
       "competition": "Premier League",
@@ -1441,7 +1398,7 @@
       "away": "أهلي طرابلس",
       "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/82528",
       "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8259",
-      "channel": "بي إن سبورت 6",
+      "channel": null,
       "venue_ar": "11 June Stadium",
       "form_home": "WWWLL",
       "form_away": "WWWWW",
@@ -1799,12 +1756,6 @@
             "source": "كووورة",
             "link": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%81%D9%84%D9%8A%D9%83-%D9%8A%D8%AC%D8%AB%D9%88-%D8%B9%D9%84%D9%89-%D8%B1%D9%83%D8%A8%D8%AA%D9%8A%D9%87-%D8%A7%D9%94%D9%85%D8%A7%D9%85-%D8%AC%D8%A7%D9%81%D9%8A--%D9%88%D8%A7%D9%84%D8%B3%D8%B1-%D8%B9%D8%A7%D8%AF%D8%A9-%D8%BA%D8%B1%D9%8A%D8%A8%D8%A9/bltd9aab875e1d2f307?utm_medium=feed&utm_id=6p5bsxot7te8yick&utm_source_platform=none&utm_source=none_ar",
             "published_at": "2026-12-19T00:22:52+02:00"
-          },
-          {
-            "title": "إيقاف كانسيلو لاعب برشلونة مباراتين في كأس الملك",
-            "source": "اليوم السابع",
-            "link": "https://news.google.com/rss/articles/CBMirANBVV95cUxOQ2J1cUJ4R3BOa0RfMXhnM1FueVVVRjhJVVU2T1pTeXVtLTkyZUcyYUR1RzlzTlFBbndobXg1YjZYU1c4dnZDc2R2R0VIN3lhMDdlS3Z4SHRIQUZsWDZja2haazFZalVCcmpBZE1ESEZ5X1NOejE3NjNjMWd4dkdZRkF0SGVjeFNYUkxzSEtjOW9ZVlFyR2VzSWlBZkxHbW5uU3ozdVNYOVRFOVp0WFNVOHZMdF9iTXY4ejRKZXZWV2lxb0NlWHc0RHZtUXJialBSZ1VmWjBybFlCVE5iRGFLYTl2NkRoRENUODIyRWpqbUtqR3FINmZ0ZVlranprUG5PVFFkMjFDeDZfczdYN0Y0ZWVfSnc2S2M4aVpNMDBya0M5Mk80eHR3UkFtN0N6SUN1aEw0Z2VsMW4yMGxhY21teTF6OEFZbkVYUTFJN2RWZ3d5X3VvZFpKdmFRTVd6clVXZmRybThxVDg3aUpiQmJzUmNyaGpBOTBGdzh1RU91TmdiUXgxOWo5bkpJVV82UGk2X082QjcyaVNsWnkwREpnSlI5TVJKUEdEdFFMVdIBpwNBVV95cUxPaUF2RmFxdE9kMHVDd1RmZ3A1NjFXaGoySWhWamNhRkhfcTZUZVNyR2ltQmt5WkZRa1d2dDZLdnNNUXJjSmxBSkNZQkRxOWk2cExmTlRCbF9fUjkzZlVrbDR4MXIza21CaGRlaVRJcm1lQXZ0eHJyMzBOSHg3N0ZrYVYxWUczMTBuV1JoWk9sUFp3WndTTlFrOGFqYUtiTDByZkpxTEx0OW4zekFNZ3BtSFRJaHRqVlRsbEZWYVB5MmNXOW5Md1puVnRUM1FTRGZJZFVyOG95Z1dPR2NEdmxGVkZHWWRwRnhSY3ZmQkJhOTFVTGR6bUR1NEI4Tk1peENGbHBPa2pyOHFPazdRU0xzUWhxM1cxNWc5X2NmYjVUbHpkRkRQSkpJdTFOSl9pMDMzdTBiMEVGajFLV2RxSGhEZjd5cTRiWjhGZUU3VjA0YWo5V1l6TF9lQmdjWmpZZHotbldkQUpxZGNTTGdHeGdVc1pOdlZzb1VUWGx0TmxxQnhGV3hHS3VIVGNBOVA0V0NtNERJZlRKMW5DaDJKUmFMSE1tLWowUnc?oc=5",
-            "published_at": "2026-12-18T21:01:00+02:00"
           }
         ],
         "away": []
@@ -1842,7 +1793,7 @@
           "points_per_game": 0.8
         },
         "away": {
-          "position": 9,
+          "position": 8,
           "points": 22,
           "played": 15,
           "points_per_game": 1.47
@@ -2053,7 +2004,7 @@
           "points_per_game": 1.07
         },
         "away": {
-          "position": 11,
+          "position": 12,
           "points": 17,
           "played": 15,
           "points_per_game": 1.13
@@ -2271,15 +2222,7 @@
       ],
       "absences": {
         "home": [],
-        "away": [
-          {
-            "title": "Everton latest: Hackney faces late fitness test before Forest trip",
-            "source": "Sky Sports",
-            "link": "https://www.skysports.com/football/live-blog/12040/13279303/everton-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
-            "published_at": "2026-12-18T16:25:00+02:00",
-            "title_ar": "آخر أخبار إيفرتون: يواجه هاكني اختبار اللياقة المتأخر قبل رحلة فورست"
-          }
-        ]
+        "away": []
       },
       "prediction": {
         "home_win_pct": 45,
@@ -2873,7 +2816,7 @@
       "form_away": "LDWLL",
       "table": {
         "home": {
-          "position": 12,
+          "position": 11,
           "points": 17,
           "played": 15,
           "points_per_game": 1.13
@@ -3211,7 +3154,7 @@
       "form_away": "DWDLD",
       "table": {
         "home": {
-          "position": 8,
+          "position": 9,
           "points": 22,
           "played": 15,
           "points_per_game": 1.47
