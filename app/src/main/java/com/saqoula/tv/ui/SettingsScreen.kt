@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -102,6 +103,8 @@ fun SettingsScreen(
     var destination by rememberSaveable { mutableStateOf("main") }
     var note by remember { mutableStateOf<String?>(null) }
     var hdmiPickerFor by remember { mutableStateOf<String?>(null) }
+    var prayerEditorFor by rememberSaveable { mutableStateOf("") }
+    val prayerListState = rememberLazyListState()
     val onNote: (String?) -> Unit = remember { { value: String? -> note = value } }
     LaunchedEffect(destination) {
         PerfWatchdog.setScreen(screenLabelFor(destination))
@@ -112,7 +115,7 @@ fun SettingsScreen(
                 onBack()
                 "main"
             }
-            "prayer_settings" -> "prayer"
+            "prayer_settings", "prayer_editor" -> "prayer"
             "hdmi", "island" -> "account"
             else -> "main"
         }
@@ -144,8 +147,17 @@ fun SettingsScreen(
                 onNote = onNote,
                 onBack = { destination = "main" },
                 onOpenPrayerSettings = { destination = "prayer_settings" },
+                onOpenPrayer = { name ->
+                    prayerEditorFor = name
+                    destination = "prayer_editor"
+                },
+                listState = prayerListState,
             )
             "prayer_settings" -> PrayerSettingsScreen(onBack = { destination = "prayer" })
+            "prayer_editor" -> PrayerEditorScreen(
+                prayer = prayerEditorFor.ifBlank { PrayerSettings.PRAYERS.first() },
+                onBack = { destination = "prayer" },
+            )
             "matches" -> MatchesSubScreen(
                 note = note,
                 onNote = onNote,
@@ -206,6 +218,7 @@ private fun screenLabelFor(destination: String): String = when (destination) {
     "island" -> "الإعدادات › الجزيرة الديناميكية"
     "prayer" -> "الإعدادات › الصلاة والأذان"
     "prayer_settings" -> "الإعدادات › إعدادات الصلوات"
+    "prayer_editor" -> "الإعدادات › إعدادات صلاة"
     "matches" -> "الإعدادات › المباريات والتنبيهات"
     "channels" -> "الإعدادات › القنوات و IPTV"
     "news" -> "الإعدادات › الأخبار واللغة"
@@ -879,13 +892,14 @@ private fun PrayerSubScreen(
     onNote: (String?) -> Unit,
     onBack: () -> Unit,
     onOpenPrayerSettings: () -> Unit,
+    onOpenPrayer: (String) -> Unit,
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state = PrayerSettings.state
     var soundLabels by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     val firstFocus = rememberInitialFocus()
-    val listState = rememberLazyListState()
     rememberTvListFocus(listState)
     LaunchedEffect(Unit) {
         val snapshot = PrayerSettings.state
@@ -912,7 +926,11 @@ private fun PrayerSubScreen(
                         hint = "تنبيه قبل، أذان، إقامة، وصوت لكل صلاة",
                         icon = "🕌",
                         value = "5 صلوات",
-                        modifier = Modifier.focusRequester(firstFocus),
+                        modifier = if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) {
+                            Modifier.focusRequester(firstFocus)
+                        } else {
+                            Modifier
+                        },
                         onClick = onOpenPrayerSettings,
                     )
                 }
@@ -944,6 +962,7 @@ private fun PrayerSubScreen(
                         hint = "تنبيه " + (if (rule.preMinutes > 0) "${rule.preMinutes} د" else "مقفول") +
                             " • إقامة " + (if (rule.iqamaOn) "${rule.iqamaMinutes} د" else "مقفولة") +
                             " • " + (soundLabels[name] ?: defaultSoundLabel(rule.soundId)),
+                        onClick = { onOpenPrayer(name) },
                     )
                 }
             }
