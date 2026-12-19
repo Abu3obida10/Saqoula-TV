@@ -26109,19 +26109,34 @@
     "commentator": "x:@mnbrQadsiah (post 2133640792430232049)",
     "last5_home": "browser-365scores",
     "last5_away": "browser-365scores",
-    "h2h": "browser-365scores"
+    "h2h": "browser-365scores",
+    "referee": "browser-ysscores"
    },
    "field_proofs": {
     "last5_home": "https://webws.365scores.com/web/games/results/?competitors=8947&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
     "last5_away": "https://webws.365scores.com/web/games/results/?competitors=8946&appTypeId=5&langId=27&timezoneName=Africa/Cairo&userCountryId=63",
-    "h2h": "https://www.365scores.com/ar/football/match/4876356"
+    "h2h": "https://www.365scores.com/ar/football/match/4876356",
+    "referee": "https://www.ysscores.com/ar/match/6141482/Qadsia-SC-vs-Al-Sahel-SC"
    },
    "home_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8947",
    "away_logo": "https://imagecache.365scores.com/image/upload/v8/Competitors/8946",
-   "referee": null,
+   "referee": "عبدالله جمالي. سجل الأهداف: حمزة خابا (د 4)، عبد الرحمن الدبحاني (د 1",
    "referee_ar": null,
    "goals": [],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "h2h": [
+    {
+     "game_id": 4788287,
+     "home": "القادسية",
+     "away": "الأهلي",
+     "home_score": 3,
+     "away_score": 2,
+     "kickoff": "2026-09-08T21:00:00+03:00",
+     "status": "finished",
+     "competition": "الدوري السعودي",
+     "round": 6
+    }
+   ]
   },
   {
    "game_id": 4886674,
@@ -72005,7 +72020,7 @@
  "upcoming_7d_count": 49,
  "upcoming_7d_from": "2026-12-20",
  "upcoming_7d_to": "2026-12-26",
- "browser_details_updated_at": "2026-12-19T01:06:22Z",
+ "browser_details_updated_at": "2026-12-19T02:25:10Z",
  "field_sources": {
   "channels.satellites": "channels.json + match_channels + fixtures.json",
   "channels.satellites.source": "source على كل سطر قمر",
