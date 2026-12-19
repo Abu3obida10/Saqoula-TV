@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19T07:43:12+02:00",
+ "updated_at": "2026-12-19T09:52:02+02:00",
  "rule": "المعلق بيتكتب بس لو موجود في مصدر حقيقي (worker match_channels أو live-feed). مفيش تأليف، ومفيش كتابة فوق قيمة موجودة مخالفة — التضارب بيتسجل هنا وبس.",
  "sources": {
   "worker:match_channels": "https://madrid-live.mostafahassan1582000.workers.dev/v1/file/match_channels.json",
@@ -8,23 +8,23 @@
  "fetch": [
   "worker: fetched"
  ],
- "cache_entries": 644,
+ "cache_entries": 647,
  "cache": {
-  "worker_entries": 595,
+  "worker_entries": 598,
   "livefeed_entries": 43
  },
- "fixtures_rows": 75,
- "upcoming_rows": 49,
+ "fixtures_rows": 80,
+ "upcoming_rows": 51,
  "coverage_week": {
   "before": {
    "window_from": "2026-12-19",
    "window_to": "2026-12-26",
-   "matches": 75,
+   "matches": 80,
    "with_commentator": 38,
-   "percent": 50.7,
+   "percent": 47.5,
    "by_day": {
     "2026-12-19": {
-     "matches": 26,
+     "matches": 29,
      "with": 19
     },
     "2026-12-20": {
@@ -32,7 +32,7 @@
      "with": 17
     },
     "2026-12-21": {
-     "matches": 4,
+     "matches": 5,
      "with": 2
     },
     "2026-12-22": {
@@ -52,7 +52,7 @@
      "with": 0
     },
     "2026-12-26": {
-     "matches": 8,
+     "matches": 9,
      "with": 0
     }
    }
@@ -60,20 +60,20 @@
   "after": {
    "window_from": "2026-12-19",
    "window_to": "2026-12-26",
-   "matches": 75,
-   "with_commentator": 38,
-   "percent": 50.7,
+   "matches": 80,
+   "with_commentator": 39,
+   "percent": 48.8,
    "by_day": {
     "2026-12-19": {
-     "matches": 26,
-     "with": 19
+     "matches": 29,
+     "with": 20
     },
     "2026-12-20": {
      "matches": 23,
      "with": 17
     },
     "2026-12-21": {
-     "matches": 4,
+     "matches": 5,
      "with": 2
     },
     "2026-12-22": {
@@ -93,15 +93,15 @@
      "with": 0
     },
     "2026-12-26": {
-     "matches": 8,
+     "matches": 9,
      "with": 0
     }
    }
   }
  },
- "added": 0,
- "already_had": 40,
- "matched_rows": 49,
+ "added": 1,
+ "already_had": 44,
+ "matched_rows": 54,
  "conflicts": [
   {
    "match": "سندرلاند × كريستال بالاس",
@@ -118,19 +118,23 @@
    "source": "ys:ysscores"
   }
  ],
- "added_by_source": {},
+ "added_by_source": {
+  "x:@mi2040mim (post 2133906320545685590)": 1
+ },
  "per_file": {
   "fixtures": {
-   "added": 0,
-   "already": 25,
-   "matched": 33,
-   "unmatched": 42,
-   "added_by_source": {}
+   "added": 1,
+   "already": 27,
+   "matched": 36,
+   "unmatched": 44,
+   "added_by_source": {
+    "x:@mi2040mim (post 2133906320545685590)": 1
+   }
   },
   "upcoming": {
    "added": 0,
-   "already": 15,
-   "matched": 16,
+   "already": 17,
+   "matched": 18,
    "unmatched": 33,
    "added_by_source": {}
   }

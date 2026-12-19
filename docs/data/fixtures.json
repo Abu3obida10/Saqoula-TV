@@ -2,7 +2,7 @@
  "updated_at": "2026-12-19T08:27:53.540791+02:00",
  "window_days": 7,
  "source": "365scores.com + yallakora.com + madrid-live worker (channels + satellites)",
- "count": 80,
+ "count": 61,
  "competitions": [
   "الدوري المصري",
   "الدوري الإنجليزي",
@@ -31140,27 +31140,6 @@
    "espn_id": "401882757"
   },
   {
-   "game_id": "espn-401879200",
-   "espn_id": "401879200",
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Liverpool",
-   "away": "Tottenham Hotspur",
-   "home_ar": "ليفربول",
-   "away_ar": "توتنهام",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-   "kickoff": "2026-12-19T17:30:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "Anfield",
-   "venue_ar": "أنفيلد",
-   "channel": null,
-   "source": "espn"
-  },
-  {
    "game_id": 4876356,
    "competition": "Super Cup - Semi Finals",
    "competition_ar": "كأس السوبر السعودي",
@@ -32241,8 +32220,8 @@
    "away_ar": "أهلي طرابلس",
    "kickoff": "2026-12-19T18:00:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "beIN SPORTS 6",
    "channel_ar": "بي إن سبورت 6",
    "channel_en": "beIN Sports MENA 6",
@@ -32925,7 +32904,9 @@
    "referee_ar": null,
    "lineups_available": null,
    "goals": [],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "espn_id": "401932117",
+   "source": "espn"
   },
   {
    "game_id": 4886721,
@@ -33362,27 +33343,6 @@
    "goals": [],
    "satellites_source": "channels.json + match_channels + fixtures.json",
    "espn_id": "401932100"
-  },
-  {
-   "game_id": "espn-401932117",
-   "espn_id": "401932117",
-   "competition": "CAF Confederation Cup",
-   "competition_ar": "كأس الكونفدرالية الأفريقية",
-   "country_ar": "أفريقيا",
-   "home": "Durban City",
-   "away": "Al Ahli Tripoli",
-   "home_ar": "ديربان سيتي",
-   "away_ar": "أهلي طرابلس",
-   "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22348.png",
-   "away_logo": null,
-   "kickoff": "2026-12-19T19:00:00+00:00",
-   "status": "scheduled",
-   "home_score": 0,
-   "away_score": 0,
-   "venue": "11 June Stadium",
-   "venue_ar": null,
-   "channel": null,
-   "source": "espn"
   },
   {
    "game_id": 4732585,
@@ -40347,8 +40307,8 @@
    "away_ar": "توتنهام",
    "kickoff": "2026-12-19T19:30:00+02:00",
    "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
+   "home_score": 0,
+   "away_score": 0,
    "channel": "beIN SPORTS 1",
    "channel_ar": "بي إن سبورت 1",
    "channel_en": "beIN Sports MENA 1",
@@ -40935,7 +40895,10 @@
     "source": "sportmonks"
    },
    "goals": [],
-   "satellites_source": "channels.json + match_channels + fixtures.json"
+   "satellites_source": "channels.json + match_channels + fixtures.json",
+   "espn_id": "401879200",
+   "source": "espn",
+   "commentator_source": "x:@mi2040mim (post 2133906320545685590)"
   },
   {
    "game_id": 4750745,
@@ -67823,25 +67786,7 @@
    "venue": "Tottenham Hotspur Stadium",
    "venue_ar": "ملعب توتنهام هوتسبير",
    "channel": null,
-   "source": "espn"
-  },
-  {
-   "game_id": 4741932,
-   "competition": "Premier League",
-   "competition_ar": "الدوري الإنجليزي",
-   "country_ar": "إنجلترا",
-   "home": "Tottenham",
-   "away": "Bournemouth",
-   "home_ar": "توتنهام",
-   "away_ar": "بورنموث",
-   "kickoff": "2026-12-26T17:00:00+02:00",
-   "status": "scheduled",
-   "home_score": null,
-   "away_score": null,
-   "channel": null,
-   "venue": "Tottenham Hotspur Stadium",
-   "venue_ar": "ملعب توتنهام هوتسبير",
-   "channels": [],
+   "source": "espn",
    "channels_updated_at": "2026-12-19T05:41:09Z",
    "field_sources": {
     "sportmonks": "sportmonks"
