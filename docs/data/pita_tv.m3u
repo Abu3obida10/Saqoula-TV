@@ -1,0 +1,265 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="قناة-الجزائرية-الثالثة" tvg-name="قناة الجزائرية الثالثة" group-title="جزائرية",الجزائرية الثالثة
+https://pita-proxy.khaled26101992.workers.dev/?c=link-nbe0x3
+#EXTINF:-1 tvg-id="قناة-al24news-الجزائرية" tvg-name="قناة AL24News الجزائرية" group-title="جزائرية",AL24News
+https://pita-proxy.khaled26101992.workers.dev/?c=al24news-server-0-5c8ysb
+#EXTINF:-1 tvg-id="one-الجزائرية" tvg-name="ONE الجزائرية" group-title="جزائرية",قناة الجزائرية ONE
+https://pita-proxy.khaled26101992.workers.dev/?c=one-hgco4a
+#EXTINF:-1 tvg-id="2m-monde" tvg-name="2M monde" group-title="مغربية",2M monde
+https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8
+#EXTINF:-1 tvg-id="mbc-masr" tvg-name="MBC Masr" group-title="مصرية",MBC Masr
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-masr-server-0-2
+#EXTINF:-1 tvg-id="mbc-masr-drama" tvg-name="MBC Masr Drama" group-title="مصرية",MBC Masr Drama
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-masr-drama-ecudad
+#EXTINF:-1 tvg-id="alwathaeqya-الوثائقية-المصرية" tvg-name="Alwathaeqya الوثائقية المصرية" group-title="مصرية",الوثائقية المصرية
+https://pita-proxy.khaled26101992.workers.dev/?c=link-a1w8tn
+#EXTINF:-1 tvg-id="cima-tv" tvg-name="Cima TV" group-title="مصرية",Cima TV
+https://pita-proxy.khaled26101992.workers.dev/?c=cima-tv-3fcv0n
+#EXTINF:-1 tvg-id="el-sharq" tvg-name="El Sharq" group-title="مصرية",El Sharq
+https://pita-proxy.khaled26101992.workers.dev/?c=el-sharq-c3597u
+#EXTINF:-1 tvg-id="alfath-tv" tvg-name="Alfath TV" group-title="مصرية",Alfath TV
+https://pita-proxy.khaled26101992.workers.dev/?c=alfath-tv-7071u7
+#EXTINF:-1 tvg-id="watan-tv" tvg-name="Watan TV" group-title="مصرية",Watan TV
+https://pita-proxy.khaled26101992.workers.dev/?c=watan-tv-sbipt3
+#EXTINF:-1 tvg-id="mekameleen" tvg-name="Mekameleen" group-title="مصرية",Mekameleen
+https://pita-proxy.khaled26101992.workers.dev/?c=mekameleen-zqjma8
+#EXTINF:-1 tvg-id="قناة-الأقصى-الفلسطينية" tvg-name="قناة الأقصى الفلسطينية" group-title="فلسطينية",الأقصى
+https://pita-proxy.khaled26101992.workers.dev/?c=link-hbcdey
+#EXTINF:-1 tvg-id="alwataniya-الوطنية-التونسية-1" tvg-name="alWataniya الوطنية التونسية 1" group-title="تونسية",الوطنية 1
+https://pita-proxy.khaled26101992.workers.dev/?c=1-server-0-e1db42
+#EXTINF:-1 tvg-id="alwataniya-الوطنية-التونسية-2" tvg-name="alWataniya الوطنية التونسية 2" group-title="تونسية",الوطنية 2
+https://pita-proxy.khaled26101992.workers.dev/?c=2-server-0-69e540
+#EXTINF:-1 tvg-id="tf1" tvg-name="TF1" group-title="فرنسية",TF1
+https://pita-proxy.khaled26101992.workers.dev/?c=tf1-yqeinw
+#EXTINF:-1 tvg-id="tf1-series-films" tvg-name="TF1 Series Films" group-title="فرنسية",TF1 Series Films
+https://pita-proxy.khaled26101992.workers.dev/?c=tf1-series-films-s7a639
+#EXTINF:-1 tvg-id="france-2" tvg-name="France 2" group-title="فرنسية",France 2
+https://pita-proxy.khaled26101992.workers.dev/?c=france-2-server-0-2
+#EXTINF:-1 tvg-id="france-3" tvg-name="France 3" group-title="فرنسية",France 3
+https://pita-proxy.khaled26101992.workers.dev/?c=france-3-server-0-2
+#EXTINF:-1 tvg-id="france-4" tvg-name="France 4" group-title="فرنسية",France 4
+https://pita-proxy.khaled26101992.workers.dev/?c=france-4-server-0-2
+#EXTINF:-1 tvg-id="france-5" tvg-name="France 5" group-title="فرنسية",France 5
+https://pita-proxy.khaled26101992.workers.dev/?c=france-5-server-0-2
+#EXTINF:-1 tvg-id="m6" tvg-name="M6" group-title="فرنسية",M6
+https://pita-proxy.khaled26101992.workers.dev/?c=m6-server-0-2
+#EXTINF:-1 tvg-id="w9" tvg-name="W9" group-title="فرنسية",W9
+https://pita-proxy.khaled26101992.workers.dev/?c=w9-server-0-2
+#EXTINF:-1 tvg-id="arte" tvg-name="ARTE" group-title="فرنسية",ARTE
+https://pita-proxy.khaled26101992.workers.dev/?c=arte-server-0-2
+#EXTINF:-1 tvg-id="cnews" tvg-name="CNEWS" group-title="فرنسية",CNEWS
+https://pita-proxy.khaled26101992.workers.dev/?c=cnews-server-0-2
+#EXTINF:-1 tvg-id="l-equipe" tvg-name="L'Equipe" group-title="فرنسية",L'Equipe
+https://pita-proxy.khaled26101992.workers.dev/?c=l-equipe-server-0-2
+#EXTINF:-1 tvg-id="l-equipe" tvg-name="L'Equipe" group-title="فرنسية",L'Equipe — سيرفر 1
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/l_equipe/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="chasse-et-pêche" tvg-name="Chasse et pêche" group-title="فرنسية",Chasse et pêche
+https://pita-proxy.khaled26101992.workers.dev/?c=chasse-et-pe-che-geapgm
+#EXTINF:-1 tvg-id="القرآن-الكريم" tvg-name="القرآن الكريم" group-title="سعودية",القرآن الكريم
+https://pita-proxy.khaled26101992.workers.dev/?c=link-2akhqr
+#EXTINF:-1 tvg-id="قناة-اقرأ" tvg-name="قناة اقرأ" group-title="سعودية",قناة اقرأ
+https://pita-proxy.khaled26101992.workers.dev/?c=link-8novir
+#EXTINF:-1 tvg-id="mbc-1" tvg-name="MBC 1" group-title="سعودية",MBC 1
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-1-server-0-2
+#EXTINF:-1 tvg-id="mbc-1" tvg-name="MBC 1" group-title="سعودية",MBC 1 — سيرفر 1
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-1-server-1-2
+#EXTINF:-1 tvg-id="mbc-4" tvg-name="MBC 4" group-title="سعودية",MBC 4
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-4-server-0
+#EXTINF:-1 tvg-id="mbc-drama" tvg-name="MBC Drama" group-title="سعودية",MBC Drama
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-drama-server-0-2
+#EXTINF:-1 tvg-id="mbc-action" tvg-name="MBC Action" group-title="سعودية",MBC Action
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-3
+#EXTINF:-1 tvg-id="mbc-iraq" tvg-name="MBC Iraq" group-title="عراقية",MBC Iraq
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-iraq-server-0-x16e4f
+#EXTINF:-1 tvg-id="قناة-الجزيرة-الإخبارية" tvg-name="قناة الجزيرة الإخبارية" group-title="أخبار",الجزيرة
+https://pita-proxy.khaled26101992.workers.dev/?c=server-1-7b87bd
+#EXTINF:-1 tvg-id="قناة-الجزيرة-الإخبارية" tvg-name="قناة الجزيرة الإخبارية" group-title="أخبار",الجزيرة — سيرفر 2
+https://pita-proxy.khaled26101992.workers.dev/?c=server-2-7e87c1
+#EXTINF:-1 tvg-id="قناة-bbc-العربية" tvg-name="قناة BBC العربية" group-title="أخبار",BBC العربية
+https://pita-proxy.khaled26101992.workers.dev/?c=bbc-server-0
+#EXTINF:-1 tvg-id="dw-arabic-tv" tvg-name="DW Arabic TV" group-title="أخبار",DW Arabic TV
+https://pita-proxy.khaled26101992.workers.dev/?c=dw-arabic-tv-server-1-2
+#EXTINF:-1 tvg-id="france-24-arabic" tvg-name="France 24 Arabic" group-title="أخبار",France 24 Arabic
+https://pita-proxy.khaled26101992.workers.dev/?c=france-24-arabic-br4v0o
+#EXTINF:-1 tvg-id="al-ghad-tv" tvg-name="Al Ghad TV" group-title="أخبار",Al Ghad TV
+https://pita-proxy.khaled26101992.workers.dev/?c=al-ghad-tv-server-0
+#EXTINF:-1 tvg-id="rt-روسيا-اليوم" tvg-name="RT روسيا اليوم" group-title="أخبار",RT روسيا اليوم
+https://pita-proxy.khaled26101992.workers.dev/?c=rt-server-0
+#EXTINF:-1 tvg-id="almayadeen" tvg-name="Almayadeen" group-title="أخبار",Al Mayadeen
+https://pita-proxy.khaled26101992.workers.dev/?c=al-mayadeen-server-0
+#EXTINF:-1 tvg-id="alaraby-tv" tvg-name="Alaraby TV" group-title="أخبار",التلفزيون العربي
+https://pita-proxy.khaled26101992.workers.dev/?c=server-1-24741d
+#EXTINF:-1 tvg-id="bein-sport-news" tvg-name="Bein Sport News" group-title="رياضة",Bein Sport News
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-news-uviea4
+#EXTINF:-1 tvg-id="bein-sport-global" tvg-name="Bein Sport Global" group-title="رياضة",Bein Sport Global
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="bein-sport-global" tvg-name="Bein Sport Global" group-title="رياضة",Bein Sport Global — سيرفر 2 FHD
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_fhd/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="bein-sport-1" tvg-name="Bein Sport 1" group-title="رياضة",Bein Sport 1
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-1" tvg-name="Bein Sport 1" group-title="رياضة",Bein Sport 1 — سيرفر 1 FHD
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-1" tvg-name="Bein Sport 1" group-title="رياضة",Bein Sport 1 — سيرفر 2
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-server-1
+#EXTINF:-1 tvg-id="bein-sport-1" tvg-name="Bein Sport 1" group-title="رياضة",Bein Sport 1 — سيرفر 3
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-server-2-99ko5e
+#EXTINF:-1 tvg-id="bein-sport-2" tvg-name="Bein Sport 2" group-title="رياضة",Bein Sport 2
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-2" tvg-name="Bein Sport 2" group-title="رياضة",Bein Sport 2 — سيرفر 2 FHD
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-3" tvg-name="Bein Sport 3" group-title="رياضة",Bein Sport 3
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-4" tvg-name="Bein Sport 4" group-title="رياضة",Bein Sport 4
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-4" tvg-name="Bein Sport 4" group-title="رياضة",Bein Sport 4 — سيرفر 2 FHD
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-5" tvg-name="Bein Sport 5" group-title="رياضة",Bein Sport 5
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-5" tvg-name="Bein Sport 5" group-title="رياضة",Bein Sport 5 — سيرفر 2 FHD
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-6" tvg-name="Bein Sport 6" group-title="رياضة",Bein Sport 6
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-7" tvg-name="Bein Sport 7" group-title="رياضة",Bein Sport 7
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-8" tvg-name="Bein Sport 8" group-title="رياضة",Bein Sport 8
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sport-9" tvg-name="Bein Sport 9" group-title="رياضة",Bein Sport 9
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="bein-sports-xtra-1-ar" tvg-name="Bein Sports Xtra 1 AR" group-title="رياضة",Bein Sports Xtra 1 AR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sports-xtra-1-ar-0x3jzk
+#EXTINF:-1 tvg-id="bein-sports-xtra-2-ar" tvg-name="Bein Sports Xtra 2 AR" group-title="رياضة",Bein Sports Xtra 2 AR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sports-xtra-2-ar-79k7rt
+#EXTINF:-1 tvg-id="sport-1" tvg-name="Sport 1" group-title="رياضة",Sport 1
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_1_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-2" tvg-name="Sport 2" group-title="رياضة",Sport 2
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_2_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-3" tvg-name="Sport 3" group-title="رياضة",Sport 3
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_3_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-4" tvg-name="Sport 4" group-title="رياضة",Sport 4
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_4_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-5" tvg-name="Sport 5" group-title="رياضة",Sport 5
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_5_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-6" tvg-name="Sport 6" group-title="رياضة",Sport 6
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_6_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-7" tvg-name="Sport 7" group-title="رياضة",Sport 7
+https://pita-proxy.khaled26101992.workers.dev/?u=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Far%2Fqa%2Fbein%2Fbein_sport_7_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-id="sport-8" tvg-name="Sport 8" group-title="رياضة",Sport 8
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fdf11.mp4.ir%2Fvideo%2F2026%2F11%2F321750-569311593%2Fm3u8%2F360p%2Fout.m3u8
+#EXTINF:-1 tvg-id="ava-sport" tvg-name="AVA SPORT" group-title="رياضة",AVA SPORT
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Favasport.m3u8
+#EXTINF:-1 tvg-id="ava-sport" tvg-name="AVA SPORT" group-title="رياضة",AVA SPORT — سيرفر 1
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fsmall-mouse-6148.yusfhaval131.workers.dev%2Fchanles8%2Fplaylist.m3u8
+#EXTINF:-1 tvg-id="nrt-sport" tvg-name="NRT SPORT" group-title="رياضة",NRT SPORT
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstoresportvip.ai.studio%2Fapi%2Fch%2Fhhs-live.m3u8
+#EXTINF:-1 tvg-id="aso-sport" tvg-name="ASO SPORT" group-title="رياضة",ASO SPORT
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Fasosport.m3u8
+#EXTINF:-1 tvg-id="alwan-sports-1" tvg-name="ALWAN SPORTS 1" group-title="رياضة",ALWAN SPORTS 1
+https://andam.uk/ytlive/alwansport/index.m3u8
+#EXTINF:-1 tvg-id="alwan-sports-2" tvg-name="ALWAN SPORTS 2" group-title="رياضة",ALWAN SPORTS 2
+https://andam.uk/ytlive/sport1you/index.m3u8
+#EXTINF:-1 tvg-id="alkass-1" tvg-name="Alkass 1" group-title="رياضة",Alkass 1
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass1
+#EXTINF:-1 tvg-id="alkass-2" tvg-name="Alkass 2" group-title="رياضة",Alkass 2
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass2
+#EXTINF:-1 tvg-id="alkass-3" tvg-name="Alkass 3" group-title="رياضة",Alkass 3
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass3
+#EXTINF:-1 tvg-id="alkass-4" tvg-name="Alkass 4" group-title="رياضة",Alkass 4
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass4
+#EXTINF:-1 tvg-id="alkass-5" tvg-name="Alkass 5" group-title="رياضة",Alkass 5
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass5
+#EXTINF:-1 tvg-id="alkass-6" tvg-name="Alkass 6" group-title="رياضة",Alkass 6
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass6
+#EXTINF:-1 tvg-id="alkass-7" tvg-name="Alkass 7" group-title="رياضة",Alkass 7
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass7
+#EXTINF:-1 tvg-id="alkass-8" tvg-name="Alkass 8" group-title="رياضة",Alkass 8
+https://pita-proxy.khaled26101992.workers.dev/?r=alkass8
+#EXTINF:-1 tvg-id="sports-shahid" tvg-name="Sports Shahid" group-title="رياضة",Sports Shahid
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Fmbc1.m3u8
+#EXTINF:-1 tvg-id="sports-shahid-2" tvg-name="Sports Shahid 2" group-title="رياضة",Sports Shahid 2
+https://pita-proxy.khaled26101992.workers.dev/?u=https://yusfstore.ai.studio/live/mbc2.m3u8
+#EXTINF:-1 tvg-id="sports-shahid-3" tvg-name="Sports Shahid 3" group-title="رياضة",Sports Shahid 3
+https://pita-proxy.khaled26101992.workers.dev/?u=https://yusfstore.ai.studio/live/mbc3.m3u8
+#EXTINF:-1 tvg-id="thmanyah-1" tvg-name="Thmanyah 1" group-title="رياضة",Thmanyah 1
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/sa/thamanya/thamanya_1hevc/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="thmanyah-2" tvg-name="Thmanyah 2" group-title="رياضة",Thmanyah 2
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/sa/thamanya/thamanya_2hevc/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="thmanyah-3" tvg-name="Thmanyah 3" group-title="رياضة",Thmanyah 3
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ar/sa/thamanya/thamanya_3hevc/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="falcon-eye-1" tvg-name="FALCON EYE 1" group-title="رياضة",FALCON EYE 1
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Ffalcone1.m3u8
+#EXTINF:-1 tvg-id="falcon-eye-2" tvg-name="FALCON EYE 2" group-title="رياضة",FALCON EYE 2
+https://pita-proxy.khaled26101992.workers.dev/?u=https%3A%2F%2Fyusfstore.ai.studio%2Flive%2Ffalcone2.m3u8
+#EXTINF:-1 tvg-id="falcon-eye-3" tvg-name="FALCON EYE 3" group-title="رياضة",FALCON EYE 3
+https://pita-proxy.khaled26101992.workers.dev/?u=http://edge01.cdn.omxx.net/live/ku/ku/mtv/mtv_sport/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="قناة-السلام-الفلسطينية" tvg-name="قناة السلام الفلسطينية" group-title="فلسطينية",السلام
+https://pita-proxy.khaled26101992.workers.dev/?c=link-97l80w
+#EXTINF:-1 tvg-id="ajyal-tv" tvg-name="Ajyal TV" group-title="فلسطينية",Ajyal TV
+https://pita-proxy.khaled26101992.workers.dev/?c=ajyal-tv-8piakw
+#EXTINF:-1 tvg-id="irib-varzesh" tvg-name="IRIB VARZESH" group-title="رياضة",IRIB Varzesh
+https://pita-proxy.khaled26101992.workers.dev/?c=irib-varzesh-server-0
+#EXTINF:-1 tvg-id="irib-3" tvg-name="IRIB 3" group-title="رياضة",IRIB 3
+https://pita-proxy.khaled26101992.workers.dev/?c=irib-3-server-0
+#EXTINF:-1 tvg-id="mbc_action" tvg-name="MBC_ACTION" group-title="رياضة",MBC_ACTION
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-action-server-0-2
+#EXTINF:-1 tvg-id="ad-sport-1-hd" tvg-name="AD SPORT 1 HD" group-title="رياضة",AD SPORT 1 HD
+https://pita-proxy.khaled26101992.workers.dev/?u=http://vlcdc.org:80/lYG1EKR6m8/uXcRu8sQ2S/222
+#EXTINF:-1 tvg-id="ad-sport-1-hd" tvg-name="AD SPORT 1 HD" group-title="رياضة",AD SPORT 1 HD — سيرفر 1
+https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-1-hd-server-1-2
+#EXTINF:-1 tvg-id="ad-sport-2-hd" tvg-name="AD SPORT 2 HD" group-title="رياضة",AD SPORT 2 HD
+https://pita-proxy.khaled26101992.workers.dev/?c=ad-sport-2-hd-server-0-2
+#EXTINF:-1 tvg-id="bein-sport-1-fr" tvg-name="BEIN SPORT 1 FR" group-title="رياضة فرنسية",BEIN SPORT 1 FR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-fr-server-0
+#EXTINF:-1 tvg-id="bein-sport-1-fr" tvg-name="BEIN SPORT 1 FR" group-title="رياضة فرنسية",BEIN SPORT 1 FR — سيرفر 1
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-1-fr-server-1
+#EXTINF:-1 tvg-id="bein-sport-2-fr" tvg-name="BEIN SPORT 2 FR" group-title="رياضة فرنسية",BEIN SPORT 2 FR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-2-fr-server-0
+#EXTINF:-1 tvg-id="bein-sport-2-fr" tvg-name="BEIN SPORT 2 FR" group-title="رياضة فرنسية",BEIN SPORT 2 FR — سيرفر 1
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-2-fr-server-1
+#EXTINF:-1 tvg-id="bein-sport-3-fr" tvg-name="BEIN SPORT 3 FR" group-title="رياضة فرنسية",BEIN SPORT 3 FR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-3-fr-server2-7pfyuc
+#EXTINF:-1 tvg-id="bein-sport-3-fr" tvg-name="BEIN SPORT 3 FR" group-title="رياضة فرنسية",BEIN SPORT 3 FR — سيرفر 1
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-3-fr-5ppwbc
+#EXTINF:-1 tvg-id="bein-sport-4-max-fr" tvg-name="BEIN SPORT 4 MAX FR" group-title="رياضة فرنسية",BEIN SPORT 4 MAX FR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-4-fr-server-0
+#EXTINF:-1 tvg-id="bein-sport-5-max-fr" tvg-name="BEIN SPORT 5 MAX FR" group-title="رياضة فرنسية",BEIN SPORT 5 MAX FR
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sport-5-fr-server-0
+#EXTINF:-1 tvg-id="ligue-1" tvg-name="ligue 1+" group-title="رياضة فرنسية",ligue 1+
+https://pita-proxy.khaled26101992.workers.dev/?c=ligue-1-48iufa
+#EXTINF:-1 tvg-id="canal-sport" tvg-name="CANAL+ SPORT" group-title="رياضة فرنسية",CANAL+ SPORT
+https://pita-proxy.khaled26101992.workers.dev/?c=canal-sport-server-0
+#EXTINF:-1 tvg-id="canal-sport-360" tvg-name="CANAL+ SPORT 360" group-title="رياضة فرنسية",CANAL+ SPORT 360
+https://pita-proxy.khaled26101992.workers.dev/?c=canal-sport-360-server-0
+#EXTINF:-1 tvg-id="rmc-sport-1-fr" tvg-name="RMC SPORT 1 FR" group-title="رياضة فرنسية",RMC SPORT 1 FR
+https://pita-proxy.khaled26101992.workers.dev/?c=rmc-sport-1-fr-server-0
+#EXTINF:-1 tvg-id="bein-sports-eng-xtra-720p" tvg-name="Bein Sports ENG Xtra (720p)" group-title="رياضة فرنسية",Bein Sports ENG Xtra (720p)
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-sports-eng-xtra-720p-hw76h5
+#EXTINF:-1 tvg-id="iqraa-quran" tvg-name="Iqraa Quran" group-title="إسلامية",Iqraa Quran
+https://pita-proxy.khaled26101992.workers.dev/?c=iqraa-quran-w1gesk
+#EXTINF:-1 tvg-id="ad-nat-geo-hd" tvg-name="AD NAT GEO HD" group-title="وثائقية",AD NAT GEO HD
+https://pita-proxy.khaled26101992.workers.dev/?c=ad-nat-geo-hd-server-0-htfe7j
+#EXTINF:-1 tvg-id="al-jazeera-documentary" tvg-name="Al Jazeera Documentary" group-title="وثائقية",Al Jazeera Documentary
+https://pita-proxy.khaled26101992.workers.dev/?c=al-jazeera-documentary-5tw2kf
+#EXTINF:-1 tvg-id="asharq-documentary" tvg-name="Asharq Documentary" group-title="وثائقية",Asharq Documentary
+https://pita-proxy.khaled26101992.workers.dev/?c=asharq-documentary-bo05pl
+#EXTINF:-1 tvg-id="bein-movies-1-premiere" tvg-name="Bein Movies 1 Premiere" group-title="أفلام ومسلسلات",Bein Movies 1 Premiere
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-1-premiere-720p-ojo18f
+#EXTINF:-1 tvg-id="bein-movies-2-action" tvg-name="Bein Movies 2 Action" group-title="أفلام ومسلسلات",Bein Movies 2 Action
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-2-action-1w2j10
+#EXTINF:-1 tvg-id="bein-movies-3-drama" tvg-name="Bein Movies 3 Drama" group-title="أفلام ومسلسلات",Bein Movies 3 Drama
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-3-drama-6g1xko
+#EXTINF:-1 tvg-id="bein-movies-4-family" tvg-name="Bein Movies 4 Family" group-title="أفلام ومسلسلات",Bein Movies 4 Family
+https://pita-proxy.khaled26101992.workers.dev/?c=bein-movies-4-family-ufgso1
+#EXTINF:-1 tvg-id="aflam" tvg-name="Aflam" group-title="أفلام ومسلسلات",Aflam
+https://pita-proxy.khaled26101992.workers.dev/?c=aflam-vzrj7t
+#EXTINF:-1 tvg-id="mbc-3" tvg-name="MBC 3" group-title="أطفال",MBC 3
+https://pita-proxy.khaled26101992.workers.dev/?c=mbc-3-server-0-2
+#EXTINF:-1 tvg-id="spacetoon" tvg-name="Spacetoon" group-title="أطفال",Spacetoon
+https://pita-proxy.khaled26101992.workers.dev/?c=spacetoon-server-0-2
+#EXTINF:-1 tvg-id="4kids_tv-algeria" tvg-name="4Kids_TV Algeria" group-title="أطفال",4Kids_TV Algeria
+https://pita-proxy.khaled26101992.workers.dev/?c=4kids-tv-n6euix
+#EXTINF:-1 tvg-id="babytv-mena" tvg-name="BabyTV MENA" group-title="أطفال",BabyTV MENA
+https://pita-proxy.khaled26101992.workers.dev/?c=babytv-mena-z7opa4
+#EXTINF:-1 tvg-id="أطفال-ومواهب" tvg-name="أطفال ومواهب" group-title="أطفال",أطفال ومواهب
+https://pita-proxy.khaled26101992.workers.dev/?c=server-0-33f3c5
+#EXTINF:-1 tvg-id="amou-yazid-tv" tvg-name="Amou Yazid TV" group-title="أطفال",Amou Yazid TV
+https://pita-proxy.khaled26101992.workers.dev/?c=amou-yazid-tv-server-0

@@ -656,11 +656,20 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
     }
 
     val play: (IptvRow) -> Unit = { row ->
+        val primary = IptvSources.playUrl(context, row)
         playing = IptvPlay(
             title = row.channel.name,
             subtitle = groupLabel(row.channel.group),
-            url = IptvSources.playUrl(context, row),
+            url = primary,
         )
+        // 0.91.x: القناة اللي ليها أكتر من سيرفر في نفس المصدر — المشغل يجربهم ورا بعض.
+        scope.launch {
+            val siblings = withContext(Dispatchers.IO) { siblingSources(context, row) }
+            val current = playing
+            if (current != null && current.url == primary && siblings.size > 1) {
+                playing = current.copy(sources = siblings)
+            }
+        }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -1064,6 +1073,7 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
                 subtitle = movie.subtitle,
                 url = movie.url,
                 isLive = true,
+                sources = movie.sources,
                 onClose = { playing = null },
             )
         }
@@ -1074,7 +1084,54 @@ fun IptvScreen(onBack: () -> Unit, initialQuery: String? = null) {
 
 private enum class IptvMode { Playlists, Browser, AddM3u, AddXtream, Import, Qr }
 
-private data class IptvPlay(val title: String, val subtitle: String, val url: String)
+private data class IptvPlay(
+    val title: String,
+    val subtitle: String,
+    val url: String,
+    val sources: List<com.saqoula.tv.data.PlayerSource> = emptyList(),
+)
+
+/**
+ * 0.91.x: كل سيرفرات نفس القناة في المصدر المفتوح — القنوات اللي ليها أكتر من سيرفر
+ * بتتسجل في M3U بأكتر من سطر بنفس الاسم (أو «الاسم — سيرفر N») والمشغل بيبدل بينهم
+ * تلقائيًا لو الأول ما اشتغلش (TvPlayerScreen).
+ */
+private suspend fun siblingSources(
+    context: Context,
+    row: IptvRow,
+): List<com.saqoula.tv.data.PlayerSource> {
+    val base = channelBaseName(row.channel.name)
+    val primary = com.saqoula.tv.data.PlayerSource(
+        row.channel.name,
+        IptvSources.playUrl(context, row),
+    )
+    val page = runCatching {
+        IptvRepository.page(
+            context = context,
+            sourceId = row.sourceId,
+            groupId = IptvRepository.ALL_GROUPS,
+            query = base,
+            start = 0,
+            size = 60,
+        )
+    }.getOrNull() ?: return listOf(primary)
+    val out = ArrayList<com.saqoula.tv.data.PlayerSource>(4)
+    page.channels.forEach { channel ->
+        if (channelBaseName(channel.name) != base) return@forEach
+        val url = IptvSources.playUrl(context, IptvRow(channel, row.sourceId, row.slot))
+        if (url.isNotBlank() && out.none { it.url == url }) {
+            out.add(com.saqoula.tv.data.PlayerSource(channel.name, url))
+        }
+    }
+    if (out.isEmpty()) out.add(primary)
+    return out
+}
+
+/** اسم القناة بدون لاحقة السيرفر اللي في M3U («Bein Sport 1 — سيرفر 2» ← «Bein Sport 1»). */
+private fun channelBaseName(name: String): String {
+    val cut = name.indexOf(" — ")
+    return (if (cut > 0) name.substring(0, cut) else name).trim()
+}
 
 /** نتيجة قراءة أول صفحة: [present] = فيه فهرس على القرص، [rows] = القنوات (أو null). */
 private data class PageLoad(val rows: IptvRows?, val present: Boolean)
