@@ -307,7 +307,7 @@ private fun MatchChannelCard(
     modifier: Modifier = Modifier,
 ) {
     val isApp = channel.kind == "app"
-    val label = (channel.name ?: channel.nameAr ?: channel.nameEn)?.trim().orEmpty()
+    val label = (cleanName(channel.name) ?: cleanName(channel.nameAr) ?: cleanName(channel.nameEn)).orEmpty().ifBlank { "قناة الماتش" }
     val shape = RoundedCornerShape(SaqoulaRadius.M)
     Column(
         modifier = modifier
@@ -342,7 +342,7 @@ private fun MatchChannelCard(
             }
             val details = listOfNotNull(
                 cleanName(channel.commentator)?.let { "المعلق: $it" },
-                cleanName(channel.platform)?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
+                cleanName(channel.platform)?.takeIf { it.lowercase() != "unknown" }?.let { "المنصة: $it" } ?: if (isApp) "منصة" else null,
             ).joinToString(" · ")
             if (details.isNotBlank()) {
                 AutoSizeText(
@@ -351,16 +351,16 @@ private fun MatchChannelCard(
                     fontSize = 12.sp
                 )
             }
-            channel.satellites.forEach { satellite ->
-                val line = listOfNotNull(satellite.sat, satellite.tp)
-                    .filter { it.isNotBlank() }
+            val satLines = channel.satellites.mapNotNull { satellite ->
+                listOfNotNull(cleanName(satellite.sat), cleanName(satellite.tp))
                     .joinToString(" · ")
-                if (line.isNotBlank()) {
-                    AutoSizeText(
-                        text = refLtr(line),
-                        color = Muted,
-                        fontSize = 12.sp
-                    )
+                    .ifBlank { null }
+            }.distinct()
+            if (satLines.isEmpty()) {
+                AutoSizeText(text = "الترددات: غير متوفر", color = Muted, fontSize = 12.sp)
+            } else {
+                satLines.forEach { line ->
+                    AutoSizeText(text = refLtr(line), color = Muted, fontSize = 12.sp)
                 }
             }
             val matchInfo = matchInfoLines(fixture)
@@ -394,8 +394,8 @@ private fun MatchChannelCard(
 private fun matchInfoLines(fixture: Fixture?): List<String> {
     if (fixture == null) return emptyList()
     val out = ArrayList<String>()
-    cleanName(fixture.venue)?.let { out.add(refLtr("الملعب: $it")) }
-    cleanName(fixture.referee)?.let { out.add(refLtr("الحكم: $it")) }
+    cleanName(fixture.venue)?.takeIf { it.lowercase() != "unknown" }?.let { out.add(refLtr("الملعب: $it")) }
+    cleanName(fixture.referee)?.takeIf { it.lowercase() != "unknown" }?.let { out.add(refLtr("الحكم: $it")) }
     fixtureKickoffLine(fixture)?.let { out.add("الموعد: $it") }
     return out
 }

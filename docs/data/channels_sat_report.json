@@ -1,0 +1,247 @@
+{
+  "generated_at_utc": "2026-12-19T09:47:44Z",
+  "catalog": {
+    "lines_before": 2813,
+    "lines_after": 1069,
+    "with_before": 945,
+    "with_after": 762,
+    "samples": {
+      "arenapremium1srb": {
+        "before": 10,
+        "after": 1,
+        "lines": [
+          "Eutelsat 16D 11366.3 V"
+        ]
+      },
+      "diemasport2": {
+        "before": 8,
+        "after": 2,
+        "lines": [
+          "Hot Bird 13F 12666.5 V",
+          "Hot Bird 13F 12673.0 V"
+        ]
+      }
+    }
+  },
+  "fixtures": {
+    "before": {
+      "channels": 330,
+      "unknown": 182
+    },
+    "after": {
+      "channels": 569,
+      "unknown": 0
+    },
+    "sample": {
+      "mancity_hull": {
+        "before": [
+          "Arena Premium 1 SRB",
+          "Canal+ Extra 1",
+          "Diema Sport 2",
+          "Nova Sports Premier League",
+          "Sky Sport Austria 2",
+          "Sky Sport Premier League",
+          "Super Sport 3",
+          "V Sport Premier League",
+          "beIN SPORTS 1",
+          "بي إن سبورت 1",
+          "Arena Premium 1 BIH",
+          "Arena Premium 1 SLO",
+          "Arena Sport 1 HRV",
+          "CRTV Sports HD",
+          "DAZN 1 SPA",
+          "IRIB Varzesh",
+          "Persiana Sports 1",
+          "Premier Sports 1",
+          "Setanta Sports 1",
+          "Sky Sport Uno",
+          "Spiler TV 1",
+          "Sport 1 [Amos]",
+          "Sporty TV",
+          "Star Sports Select 1",
+          "SuperSport LaLiga",
+          "TVM",
+          "V Sport Premium",
+          "YTV"
+        ],
+        "after": [
+          "بي إن سبورت 1",
+          "Canal+ Extra 1",
+          "Diema Sport 2",
+          "Nova Sports Premier League",
+          "Sky Sport Uno",
+          "Arena Premium 1 BIH",
+          "Arena Premium 1 SLO",
+          "Arena Premium 1 SRB",
+          "Arena Sport 1 HRV",
+          "Super Sport 3",
+          "DAZN 1 SPA",
+          "Sky Sport Austria 2",
+          "Sky Sport Premier League",
+          "CRTV Sports HD",
+          "Sport 1 [Amos]",
+          "Spiler TV 1",
+          "V Sport Premier League",
+          "V Sport Premium",
+          "Premier Sports 1",
+          "Sporty TV",
+          "SuperSport LaLiga",
+          "TVM",
+          "Setanta Sports 1",
+          "YTV",
+          "Star Sports Select 1",
+          "IRIB Varzesh",
+          "Persiana Sports 1",
+          "DAZN 1 POR"
+        ],
+        "with_freq": 11,
+        "no_freq": 17,
+        "detail": [
+          {
+            "name": "بي إن سبورت 1",
+            "sats": [
+              "Eutelsat 7 West A 12245.2 V",
+              "Astra 1N 12168.7 V",
+              "Es'hail 2 10810 H 27500",
+              "Eutelsat 7 West A 12245.2 V 27500",
+              "Eutelsat 8 West B 11012.8 H",
+              "Eutelsat 8 West B 11013 H 27500"
+            ]
+          },
+          {
+            "name": "Canal+ Extra 1",
+            "sats": [
+              "Hot Bird 13G 10719 V",
+              "Hot Bird 13F 10719 V 27500"
+            ]
+          },
+          {
+            "name": "Diema Sport 2",
+            "sats": [
+              "Hot Bird 13F 12666.5 V",
+              "Hot Bird 13F 12673 V 30000"
+            ]
+          },
+          {
+            "name": "Nova Sports Premier League",
+            "sats": [
+              "Hot Bird 13F 11804.2 V 30000"
+            ]
+          },
+          {
+            "name": "Sky Sport Uno",
+            "sats": []
+          },
+          {
+            "name": "Arena Premium 1 BIH",
+            "sats": []
+          },
+          {
+            "name": "Arena Premium 1 SLO",
+            "sats": []
+          },
+          {
+            "name": "Arena Premium 1 SRB",
+            "sats": [
+              "Eutelsat 16D 11366.3 V 30000"
+            ]
+          },
+          {
+            "name": "Arena Sport 1 HRV",
+            "sats": []
+          },
+          {
+            "name": "Super Sport 3",
+            "sats": [
+              "Eutelsat 16D 10845.5 H 30000",
+              "Hellas Sat 4 10930 H 30000"
+            ]
+          },
+          {
+            "name": "DAZN 1 SPA",
+            "sats": []
+          },
+          {
+            "name": "Sky Sport Austria 2",
+            "sats": [
+              "Astra 1P 11993.2 H 27500"
+            ]
+          },
+          {
+            "name": "Sky Sport Premier League",
+            "sats": [
+              "Astra 1P 12032.2 H 27500",
+              "Astra 2E 12012 V"
+            ]
+          },
+          {
+            "name": "CRTV Sports HD",
+            "sats": [
+              "Eutelsat 8 West B 3832 L"
+            ]
+          },
+          {
+            "name": "Sport 1 [Amos]",
+            "sats": []
+          },
+          {
+            "name": "Spiler TV 1",
+            "sats": []
+          },
+          {
+            "name": "V Sport Premier League",
+            "sats": [
+              "Thor 6 10809.4 H 25000"
+            ]
+          },
+          {
+            "name": "V Sport Premium",
+            "sats": []
+          },
+          {
+            "name": "Premier Sports 1",
+            "sats": []
+          },
+          {
+            "name": "Sporty TV",
+            "sats": []
+          },
+          {
+            "name": "SuperSport LaLiga",
+            "sats": []
+          },
+          {
+            "name": "TVM",
+            "sats": []
+          },
+          {
+            "name": "Setanta Sports 1",
+            "sats": []
+          },
+          {
+            "name": "YTV",
+            "sats": []
+          },
+          {
+            "name": "Star Sports Select 1",
+            "sats": []
+          },
+          {
+            "name": "IRIB Varzesh",
+            "sats": []
+          },
+          {
+            "name": "Persiana Sports 1",
+            "sats": []
+          },
+          {
+            "name": "DAZN 1 POR",
+            "sats": [
+              "Hispasat 30W-5 12398.8 H 27500"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

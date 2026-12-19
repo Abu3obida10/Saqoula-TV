@@ -108,9 +108,6 @@ object ChannelIptvBridge {
             if (queries.isEmpty()) return@withContext ChannelMatch.Missing(emptyList())
 
             val exact = LinkedHashMap<String, ChannelHit>()
-            val partial = LinkedHashMap<String, ChannelHit>()
-            val near = LinkedHashMap<String, ChannelHit>()
-            var bestScore = -1
             for (source in sources) {
                 val file = File(IptvSources.dir(context, source.id), DATA)
                 if (!file.isFile) continue
@@ -127,13 +124,10 @@ object ChannelIptvBridge {
                             val name = parts[0].trim()
                             val url = parts[3].trim()
                             if (name.isEmpty() || url.isEmpty()) continue
-                            var score = -1
-                            for (i in queries.indices) {
-                                val value = IptvSearch.score(name, queries[i], queryTokens[i])
-                                if (value > score) score = value
-                            }
-                            if (score < 0) continue
-                            if (score > bestScore) bestScore = score
+                            val nameKey = keyOf(name)
+                            if (nameKey.isEmpty()) continue
+                            val nameTokens = nameKey.split(' ').filter { it.isNotBlank() }
+                            if (queries.indices.none { strictTokens(queryTokens[it], nameTokens) }) continue
                             val hit = ChannelHit(
                                 name = name,
                                 quality = qualityOf(name),
@@ -143,27 +137,57 @@ object ChannelIptvBridge {
                                 group = parts[1].trim(),
                                 url = url,
                             )
-                            val bucket = when {
-                                score >= 200 -> exact
-                                score >= MIN_COVERAGE -> partial
-                                else -> near
-                            }
-                            if (!bucket.containsKey(url)) bucket[url] = hit
+                            if (!exact.containsKey(url)) exact[url] = hit
                         }
                     }
                 }
             }
-            val all = LinkedHashMap<String, ChannelHit>()
-            exact.values.forEach { all[it.url] = it }
-            partial.values.forEach { all.putIfAbsent(it.url, it) }
-            near.values.forEach { all.putIfAbsent(it.url, it) }
-            val hits = ranked(all.values)
-            when {
-                exact.isNotEmpty() || partial.isNotEmpty() -> ChannelMatch.Found(hits)
-                hits.isNotEmpty() -> ChannelMatch.Missing(hits.take(30))
-                else -> ChannelMatch.Missing(emptyList())
-            }
+            val hits = ranked(exact.values)
+            if (hits.isNotEmpty()) ChannelMatch.Found(hits) else ChannelMatch.Missing(emptyList())
         }
+
+    private fun strictTokens(q: List<String>, n: List<String>): Boolean {
+        val extra = setOf(
+            "raw", "hq", "lq", "hevc", "h265", "h264", "fullhd", "fhd", "uhd", "4k", "8k",
+            "hd", "sd", "1080", "720", "2160", "1080p", "720p", "2160p", "backup", "alt", "ar", "en",
+        )
+        if (q.isEmpty() || n.size < q.size) return false
+        var s = 0
+        while (s < n.size && n[s] in extra) s++
+        if (n.size - s < q.size) return false
+        for (i in q.indices) {
+            val a = q[i]
+            val b = n[s + i]
+            if (a == b) continue
+            if (a.length < 4 || b.length < 4) return false
+            var d = 0
+            var x = 0
+            var y = 0
+            while (x < a.length && y < b.length) {
+                if (a[x] == b[y]) {
+                    x++
+                    y++
+                    continue
+                }
+                d++
+                if (d > 1) return false
+                if (a.length > b.length) x++ else if (b.length > a.length) y++ else {
+                    x++
+                    y++
+                }
+            }
+            if (d + (a.length - x) + (b.length - y) > 1) return false
+        }
+        var p = s + q.size
+        while (p < n.size) {
+            val t = n[p]
+            p++
+            if (t in extra) continue
+            if (t.length >= 3 && t.all { it.isDigit() }) continue
+            return false
+        }
+        return true
+    }
 
     /** جودة القناة من اسمها — «beIN Sports 1 FHD» ← FHD. */
     fun qualityOf(raw: String): ChannelQuality {

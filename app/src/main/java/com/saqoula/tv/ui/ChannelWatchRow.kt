@@ -539,7 +539,7 @@ private fun MissingDialog(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
-                    text = "القناة مش موجودة في قوايمك",
+                    text = "مفيش بدائل للقناة دي",
                     color = Gold,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
